@@ -1,0 +1,16 @@
+{
+  "name": "AI Instrumental Generator",
+  "short_name": "AI Instrumental Generato",
+  "description": "Compose vocal-free background music in your browser. Pick a mood and length, listen, adjust tracks, and download a WAV without signing in.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#531632",
+  "theme_color": "#531632",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

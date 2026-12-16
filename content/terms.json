@@ -1,0 +1,39 @@
+{
+  "title": "AI Instrumental Generator | Terms of Use",
+  "description": "Read the rules for using the composer and the limits on what the site promises about generated music.",
+  "h1": "Terms of Use",
+  "heroText": "AI Instrumental Generator is an independent site run by its owner and is not affiliated with the brands it names.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Use the composer lawfully and respect other people's rights when publishing a project. Do not interfere with the site or bypass account, payment or usage checks."
+    },
+    {
+      "id": "music-rights",
+      "title": "Using exported music",
+      "body": "Before publishing, check the rules for your project and distribution platform. The site does not guarantee copyright ownership, exclusivity, commercial clearance or freedom from claims."
+    },
+    {
+      "id": "service-limits",
+      "title": "Availability and liability",
+      "body": "The service is provided as available, without a promise of uninterrupted access or a particular result. Where the law allows, the site is not liable for indirect losses arising from use; rights that cannot be waived still apply."
+    },
+    {
+      "id": "ending-access",
+      "title": "Ending access",
+      "body": "You can stop using the composer at any time, and the site may suspend access for misuse. See the [refund policy](/refund/) for paid purchases or [contact the owner](/contact/) about an account issue."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Terms of Use",
+    "url": "https://aiinstrumentalgenerator.com/terms/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Instrumental Generator"
+    }
+  }
+}

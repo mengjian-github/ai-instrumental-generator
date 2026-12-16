@@ -1,0 +1,34 @@
+{
+  "title": "Refund Policy | AI Instrumental Generator",
+  "description": "Find out how to request a subscription refund, which details to include, and how cancellation differs from a refund.",
+  "h1": "Refund Policy",
+  "heroText": "If a subscription charge looks wrong or you did not receive the paid access you bought, ask for a review of the charge.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "request-refund",
+      "title": "Request a refund",
+      "body": "Use the [billing contact form](/contact/) and include the receipt or order reference, charge date and amount, and reason for your request. Do not send a password or full card number."
+    },
+    {
+      "id": "cancellation",
+      "title": "Stop future charges",
+      "body": "A refund request does not cancel a subscription. To stop future charges, follow the cancellation guidance under [subscription billing](/pricing/)."
+    },
+    {
+      "id": "refund-rights",
+      "title": "Your refund rights",
+      "body": "Nothing in this policy limits any refund or withdrawal rights that apply by law. Read the [Terms of Use](/terms/) for the terms that apply to the subscription."
+    },
+    {
+      "id": "operator",
+      "title": "Who reviews requests",
+      "body": "AI Instrumental Generator is an independent site run by its owner."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "url": "https://aiinstrumentalgenerator.com/refund/"
+  }
+}

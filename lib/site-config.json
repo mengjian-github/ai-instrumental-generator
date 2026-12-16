@@ -1,0 +1,983 @@
+{
+  "title": "AI Instrumental Generator",
+  "description": "Compose vocal-free background music in your browser. Pick a mood and length, listen, adjust tracks, and download a WAV without signing in.",
+  "brandName": "AI Instrumental Generator",
+  "domain": "aiinstrumentalgenerator.com",
+  "language": "en",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "AI Instrumental Generator — Free Music for Your Edit",
+    "description": "AI Instrumental Generator makes free background music with no vocals. Hear a complete example, compose to your runtime, and export a WAV.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "AI Instrumental Generator",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "1cf9b50c8fa816b479653202e18bf25683e6cd69404f3b8890606045bd28b3bb",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:6b6ce6ba5432870692ec4a04a1fd767aef130aa262c61a7b9bf02fbe0768a744",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-16"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "AI Instrumental Generator | Privacy Policy",
+    "description": "See what happens to browser compositions, offline files, account email and payment information.",
+    "index": false,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "131462561464ceb1e94a8d1c65435331bb3584e77e84c0ae67022e4a64a2f3d8",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:7dea3f8d17800d199834a5f99b0cd633cc583a6c95b7159a4e5ec1f70a5f60fa",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-16"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "AI Instrumental Generator | Terms of Use",
+    "description": "Read the rules for using the composer and the limits on what the site promises about generated music.",
+    "index": false,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "f326517a8b39eebf0e736f8fbcb658dcb2ead67ca2ab4264a981366239decb2a",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:f361dd3c625ec885dd7be6e93519ab4523a0c4a11b60e4601b1cf8cb23cfc3ae",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-16"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "AI Instrumental Generator | Contact",
+    "description": "Send a message about a composition, a WAV export, a paid plan or a privacy request.",
+    "index": false,
+    "canonical": "/contact/",
+    "navLabel": "AI Instrumental Generator | Contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "7bc75c5542b65ec04430a79fcdb8b9cd2d8c484b3beaaad2d242170a15ecd49b",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:97ca1f4c48d13bd343c97b9ae5c656af63984696ce03682cb9954da9e0f6ef49",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-16"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "AI Instrumental Generator Pricing",
+    "description": "Compare free browser composition with Creator and Studio subscriptions for making background music for video and podcasts.",
+    "index": false,
+    "canonical": "/https://aiinstrumentalgenerator.com/pricing/",
+    "navLabel": "AI Instrumental Generator Pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "218e051e602b4a0bc6f032e8e2f557905203fc040054fe8e329ebb6ba540caa2",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:e5eeedf0418244d0c76ab735632758ac97bc780cdf0be70ee69f496fc822184b",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-16"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Cookie Policy | AI Instrumental Generator",
+    "description": "See how browser storage relates to free music editing, sign-in and checkout, and how to clear site data.",
+    "index": false,
+    "canonical": "/https://aiinstrumentalgenerator.com/cookies/",
+    "navLabel": "Cookie Policy | AI Instrumental Generator",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/cookies/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "5a49c33996ae4d0735f76d2172501eff56217bce862fc32fb6cf5068c23d207b",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:acdf470bf110a345078d802e1178d5e892ca906b12be798ddd8ac2f88b3d975c",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-16"
+  },
+  {
+    "path": "/refund/",
+    "contentKey": "refund",
+    "title": "Refund Policy | AI Instrumental Generator",
+    "description": "Find out how to request a subscription refund, which details to include, and how cancellation differs from a refund.",
+    "index": false,
+    "canonical": "/https://aiinstrumentalgenerator.com/refund/",
+    "navLabel": "Refund Policy | AI Instrumental Generator",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/refund/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "2b38d16270d66c914ceb952c3a3eeb956d9f207dadc66f769a029073c96291fd",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:834659fedcc69013acdd51ae9a1f2882e0e82c74ffa82de38939579412100fb3",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-16"
+  }
+],
+  "nav": [
+  {
+    "label": "Composer",
+    "href": "/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  }
+],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+  "background": "#531632",
+  "surface": "#702344",
+  "text": "#fff5f7",
+  "accent": "#ffb2c1",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "",
+  "navigationModel": "",
+  "heroComposition": "",
+  "radiusFamily": "",
+  "buttonGeometry": "",
+  "surfaceTreatment": "",
+  "backgroundTexture": "",
+  "dataDisplay": "",
+  "iconLanguage": "",
+  "sectionSequence": [],
+  "density": "comfortable",
+  "motion": "responsive",
+  "motionMotifs": [
+    "",
+    "",
+    ""
+  ],
+  "typeScale": 1.25,
+  "headingWeight": 700,
+  "headingCase": "none",
+  "contentMeasure": 80,
+  "maxWidth": 1200,
+  "colors": {
+    "background": "#531632",
+    "surface": "#702344",
+    "text": "#fff5f7",
+    "accent": "#ffb2c1",
+    "secondary": "#ffd2d8",
+    "gradient": {
+      "angle": 195,
+      "from": "#682943",
+      "to": "#87455d"
+    },
+    "font": "'DM Sans', sans-serif",
+    "headingFont": "Epilogue, sans-serif"
+  },
+  "variantDefaults": {
+    "tool": "",
+    "cards": "",
+    "faq": "",
+    "table": "",
+    "actions": "",
+    "primary": "",
+    "secondary": "",
+    "input": "",
+    "select": "",
+    "slider": "",
+    "upload": ""
+  },
+  "aestheticDirection": "",
+  "customDialect": {
+    "space": {
+      "related": 1,
+      "group": 1.1,
+      "section": 1
+    },
+    "displayFloorBoost": 1,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 1,
+      "distance": 1,
+      "ease": "ease-out"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "Fit music to your cut",
+    "lede": "AI Instrumental Generator makes instrumental music for videos and podcasts."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "stack",
+        "variant": "定长作曲与原地试听",
+        "children": [
+          {
+            "type": "hero"
+          },
+          {
+            "type": "tool",
+            "variant": "齐尾短条按当前混音峰值绘制，实际播放才推进",
+            "capability": "compose"
+          },
+          {
+            "type": "prose"
+          }
+        ]
+      },
+      {
+        "type": "steps",
+        "source": "make-a-track"
+      },
+      {
+        "type": "group",
+        "children": [
+          {
+            "type": "prose",
+            "source": "edit-and-export"
+          },
+          {
+            "type": "cards",
+            "source": "edit-and-export"
+          }
+        ]
+      },
+      {
+        "type": "dataGrid",
+        "source": "how-it-works"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "steps",
+            "source": "mix-under-speech",
+            "span": 7
+          },
+          {
+            "type": "media",
+            "source": "mix-under-speech",
+            "span": 5
+          }
+        ]
+      },
+      {
+        "type": "faq"
+      },
+      {
+        "type": "group",
+        "source": "return-to-tool",
+        "children": [
+          {
+            "type": "prose"
+          },
+          {
+            "type": "actions"
+          }
+        ]
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "cards",
+          "source": "plans"
+        },
+        {
+          "type": "actions",
+          "source": "plans"
+        },
+        {
+          "type": "table",
+          "source": "comparison",
+          "mobilePresentation": "cards"
+        },
+        {
+          "type": "prose",
+          "source": "trust"
+        },
+        {
+          "type": "faq"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "actions",
+          "variant": "原生联系表单 data-shipsite-contact 与发送状态"
+        },
+        {
+          "type": "prose",
+          "source": "composer-messages"
+        },
+        {
+          "type": "prose",
+          "source": "account-messages"
+        },
+        {
+          "type": "prose",
+          "source": "support-scope"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose",
+          "source": "browser-data"
+        },
+        {
+          "type": "prose",
+          "source": "accounts-and-payments"
+        },
+        {
+          "type": "prose",
+          "source": "privacy-requests"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose",
+          "source": "acceptable-use"
+        },
+        {
+          "type": "prose",
+          "source": "music-rights"
+        },
+        {
+          "type": "prose",
+          "source": "service-limits"
+        },
+        {
+          "type": "prose",
+          "source": "ending-access"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/cookies/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose",
+          "source": "site-storage"
+        },
+        {
+          "type": "prose",
+          "source": "cookie-controls"
+        },
+        {
+          "type": "prose",
+          "source": "privacy"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/refund/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose",
+          "source": "request-refund"
+        },
+        {
+          "type": "prose",
+          "source": "cancellation"
+        },
+        {
+          "type": "prose",
+          "source": "refund-rights"
+        },
+        {
+          "type": "prose",
+          "source": "operator"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "stack",
+          "variant": "定长作曲与原地试听",
+          "children": [
+            {
+              "type": "hero"
+            },
+            {
+              "type": "tool",
+              "variant": "齐尾短条按当前混音峰值绘制，实际播放才推进",
+              "capability": "compose"
+            },
+            {
+              "type": "prose"
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "source": "make-a-track"
+        },
+        {
+          "type": "group",
+          "children": [
+            {
+              "type": "prose",
+              "source": "edit-and-export"
+            },
+            {
+              "type": "cards",
+              "source": "edit-and-export"
+            }
+          ]
+        },
+        {
+          "type": "dataGrid",
+          "source": "how-it-works"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "steps",
+              "source": "mix-under-speech",
+              "span": 7
+            },
+            {
+              "type": "media",
+              "source": "mix-under-speech",
+              "span": 5
+            }
+          ]
+        },
+        {
+          "type": "faq"
+        },
+        {
+          "type": "group",
+          "source": "return-to-tool",
+          "children": [
+            {
+              "type": "prose"
+            },
+            {
+              "type": "actions"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [],
+  "toolSpecs": [
+  {
+    "id": "compose",
+    "title": "AI Instrumental Generator",
+    "jtbd": "Compose a local vocal-free instrumental from mood, genre, BPM, seed and duration (15/30/60s or custom), preview it with track mutes, regenerate variations, audition a seamless loop and export an exact-frame WAV.",
+    "inputs": [
+      {
+        "id": "mood",
+        "kind": "select",
+        "label": "Mood",
+        "required": true,
+        "options": [
+          {
+            "value": "calm",
+            "label": "Calm"
+          },
+          {
+            "value": "bright",
+            "label": "Bright"
+          },
+          {
+            "value": "dark",
+            "label": "Dark"
+          },
+          {
+            "value": "energetic",
+            "label": "Energetic"
+          }
+        ]
+      },
+      {
+        "id": "genre",
+        "kind": "select",
+        "label": "Genre",
+        "required": true,
+        "options": [
+          {
+            "value": "lofi",
+            "label": "Lo-fi"
+          },
+          {
+            "value": "ambient",
+            "label": "Ambient"
+          },
+          {
+            "value": "house",
+            "label": "House"
+          },
+          {
+            "value": "synthwave",
+            "label": "Synthwave"
+          }
+        ]
+      },
+      {
+        "id": "bpm",
+        "kind": "number",
+        "label": "BPM"
+      },
+      {
+        "id": "seed",
+        "kind": "text",
+        "label": "Seed"
+      },
+      {
+        "id": "duration",
+        "kind": "select",
+        "label": "Duration",
+        "required": true,
+        "options": [
+          {
+            "value": "15",
+            "label": "15 seconds"
+          },
+          {
+            "value": "30",
+            "label": "30 seconds"
+          },
+          {
+            "value": "60",
+            "label": "60 seconds"
+          },
+          {
+            "value": "custom",
+            "label": "Custom"
+          }
+        ]
+      },
+      {
+        "id": "seconds",
+        "kind": "number",
+        "label": "Custom seconds"
+      }
+    ],
+    "output": {
+      "label": "WAV",
+      "description": "Stereo 48 kHz 16-bit PCM of the current mix, rounded to the nearest frame."
+    },
+    "acceptance": [
+      {
+        "id": "short-cut",
+        "given": {
+          "mood": "calm",
+          "genre": "lofi",
+          "duration": "15"
+        },
+        "expect": [],
+        "actions": [
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "click",
+            "target": "Play preview"
+          },
+          {
+            "do": "expect-audio"
+          },
+          {
+            "do": "click",
+            "target": "Pause preview"
+          },
+          {
+            "do": "download",
+            "target": "Export WAV",
+            "type": "wav",
+            "minSeconds": 15
+          }
+        ]
+      },
+      {
+        "id": "spoken-cut",
+        "given": {
+          "mood": "bright",
+          "genre": "house",
+          "duration": "custom",
+          "seconds": "23.25"
+        },
+        "expect": [],
+        "actions": [
+          {
+            "do": "click",
+            "target": "More options"
+          },
+          {
+            "do": "type",
+            "target": "#bpm",
+            "text": "120"
+          },
+          {
+            "do": "type",
+            "target": "#seed",
+            "text": "interview"
+          },
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "click",
+            "target": "Regenerate variation"
+          },
+          {
+            "do": "click",
+            "target": "Mute melody"
+          },
+          {
+            "do": "click",
+            "target": "Seamless loop"
+          },
+          {
+            "do": "click",
+            "target": "Play preview"
+          },
+          {
+            "do": "expect-audio"
+          },
+          {
+            "do": "download",
+            "target": "Export WAV",
+            "type": "wav",
+            "minSeconds": 23.25
+          }
+        ]
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Audio is synthesized and exported on this device. No audio is uploaded."
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Compose a local vocal-free instrumental from mood, genre, BPM, seed and duration (15/30/60s or custom), preview it with track mutes, regenerate variations, audition a seamless loop and export an exact-frame WAV."],"requiresAuth":true,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in"]},
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "bf7ffb26c396c4aca9e8abe0b2714c44435ace100f0ec9208509f19215bf38f8",
+  "assetPlan": [
+  {
+    "path": "/images/entities/production-volume.svg",
+    "subject": "Production volume",
+    "purpose": "",
+    "alt": "Production volume",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Production volume",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/reusing-a-setup.svg",
+    "subject": "Reusing a setup",
+    "purpose": "",
+    "alt": "Reusing a setup",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Reusing a setup",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/tracks-in-a-job.svg",
+    "subject": "Tracks in a job",
+    "purpose": "",
+    "alt": "Tracks in a job",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Tracks in a job",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/revisiting-earlier-cuts.svg",
+    "subject": "Revisiting earlier cuts",
+    "purpose": "",
+    "alt": "Revisiting earlier cuts",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Revisiting earlier cuts",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#531632;--surface:#702344;--surface-alt:#531632;--text:#fff5f7;--accent:#ffb2c1;--secondary:#ffd2d8;--on-accent:#341021;--line:#ffb2c1;--radius:22px;--ring:#fff5f7}body,.ss-header{background:var(--background);color:var(--text);font-family:'DM Sans',sans-serif;line-height:1.6}h1,h2,h3{font-family:Epilogue,sans-serif;letter-spacing:-.035em;text-wrap:balance}p{text-wrap:pretty}.ss-tool,.ss-plan,form[data-shipsite-contact]{--surface:#ffd2d8;--surface-alt:#fff5f7;--line:#8d5269;--text:#341021;--secondary:#65384a;--accent:#991344;--on-accent:#fff5f7;--ring:#341021;background:var(--surface);color:var(--text);border-radius:22px}input,select,textarea,.ss-secondary{box-sizing:border-box;background:#fff5f7;border:2px solid #8d5269;border-radius:12px;color:#341021;accent-color:#991344;font:inherit}.ss-secondary{background:transparent;border-color:currentColor;color:inherit}select{appearance:none;padding-inline-end:2.5em}.ss-field-control{position:relative}.ss-field-control:has(select)::after{content:'';position:absolute;right:1em;top:40%;inline-size:.5em;block-size:.5em;border:solid #531632;border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}input[type=number]{appearance:textfield}input::-webkit-inner-spin-button{appearance:none}label:has(input[type=checkbox]){display:inline-flex;align-items:center;gap:.5em;min-block-size:44px;cursor:pointer}.ss-primary{background:var(--accent);color:var(--on-accent);border-radius:12px;font-weight:700}.quiet,summary{font:inherit;font-weight:600;cursor:pointer;color:inherit;background:none;border:none;text-decoration:underline;text-underline-offset:.22em;min-block-size:44px}.ss-header a{color:inherit;text-decoration:none;font-weight:600}button,a,input,select,summary,textarea{transition:background-color .15s,color .15s,transform .15s}button:hover,select:hover,input:hover,summary:hover,textarea:hover,.ss-secondary:hover{background-color:#ffb2c1;color:#341021}.ss-primary:hover{background-color:#790d35;color:#fff5f7}button:active,.ss-primary:active,.ss-secondary:active,summary:active{background-color:#531632;color:#fff5f7;transform:translateY(2px)}:focus-visible{outline:3px solid var(--ring);outline-offset:4px}:disabled,[aria-disabled=true]{opacity:.62}a:hover,.ss-header a:hover,summary:hover{text-decoration:underline;text-decoration-thickness:3px}a,summary{text-underline-offset:.22em}output,td{font-variant-numeric:tabular-nums}.ss-tool button[aria-pressed=true]{color:#790d35;text-decoration-thickness:3px}.ss-tool button[aria-pressed=true]:active{color:#fff5f7}progress{accent-color:#991344}[data-tool-output] svg{animation:enter .18s ease-out}@keyframes enter{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}button:active,summary:active{transform:none!important}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "compose"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Epilogue:wght@400;700&display=swap"],
+  "ogImage": null,
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "Composer",
+    "links": [
+      {
+        "label": "AI Instrumental Generator",
+        "href": "/"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      }
+    ]
+  },
+  {
+    "title": "Policies",
+    "links": [
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookies",
+        "href": "/cookies/"
+      },
+      {
+        "label": "Refunds",
+        "href": "/refund/"
+      }
+    ]
+  }
+],
+  "footerNote": "Keep a copy of your WAV with your edit."
+}

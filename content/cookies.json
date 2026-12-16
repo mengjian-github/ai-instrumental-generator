@@ -1,0 +1,29 @@
+{
+  "title": "Cookie Policy | AI Instrumental Generator",
+  "description": "See how browser storage relates to free music editing, sign-in and checkout, and how to clear site data.",
+  "h1": "Cookie Policy",
+  "heroText": "You can make an instrumental without signing in. This policy explains what to consider when using account features or clearing site data.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "site-storage",
+      "title": "Sign-in and checkout",
+      "body": "Sign-in can use browser storage to keep your account session active. A payment service may also use cookies during checkout to keep the payment session together."
+    },
+    {
+      "id": "cookie-controls",
+      "title": "Manage browser storage",
+      "body": "Use your browser's site settings to block cookies or clear stored data for this domain. Doing so may sign you out or interrupt checkout."
+    },
+    {
+      "id": "privacy",
+      "title": "Account data",
+      "body": "Read the [Privacy Policy](/privacy/) for information about data sent to the site and how to make a privacy request. AI Instrumental Generator is an independent site run by its owner."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "url": "https://aiinstrumentalgenerator.com/cookies/"
+  }
+}

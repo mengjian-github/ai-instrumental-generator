@@ -1,0 +1,56 @@
+{
+  "title": "AI Instrumental Generator | Privacy Policy",
+  "description": "See what happens to browser compositions, offline files, account email and payment information.",
+  "h1": "Privacy Policy",
+  "heroText": "AI Instrumental Generator is an independent site run by its owner. This policy explains which information stays on your device and which information is handled when you visit, sign in or pay.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "browser-data",
+      "title": "Composition and offline files",
+      "body": "Your browser processes composition settings for the current request and does not upload your audio. Keep a copy of anything you want to retain by saving it yourself.",
+      "items": [
+        {
+          "title": "Offline resources",
+          "body": "The browser caches the composer and its example so they can load offline. You can remove them by clearing this site's stored data in your browser."
+        }
+      ]
+    },
+    {
+      "id": "accounts-and-payments",
+      "title": "Sign-in and payment data",
+      "body": "The sign-in provider handles your account email for access, purchases, receipts and notices. Your email is kept while the account is open and deleted on request after closure.",
+      "items": [
+        {
+          "title": "Hosted checkout",
+          "body": "The payment provider handles and holds payment details; this site does not store card details."
+        },
+        {
+          "title": "Cookies",
+          "body": "The site does not use advertising or tracking cookies. See the [cookie policy](/cookies/) for necessary cookies and how to clear them."
+        }
+      ]
+    },
+    {
+      "id": "privacy-requests",
+      "title": "Your privacy choices",
+      "body": "Use the [contact form](/contact/) to request access, correction or deletion of your data, or to ask about this policy. Any stronger privacy rights under your local law still apply.",
+      "items": [
+        {
+          "title": "Messages you send",
+          "body": "The site keeps your message and reply address so the owner can respond. Leave out passwords, payment details and any personal information that is not needed to answer your request."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy Policy",
+    "url": "https://aiinstrumentalgenerator.com/privacy/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Instrumental Generator"
+    }
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "title": "AI Instrumental Generator Pricing",
+  "description": "Compare free browser composition with Creator and Studio subscriptions for making background music for video and podcasts.",
+  "h1": "AI Instrumental Generator Pricing",
+  "heroText": "Make background music for an edit with the free composer, or choose a subscription for recurring production work.",
+  "ctas": [
+    {
+      "label": "Make a free instrumental",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Choose Creator monthly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "creator"
+    },
+    {
+      "label": "Choose Creator yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "creator-yearly"
+    },
+    {
+      "label": "Choose Studio monthly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio"
+    },
+    {
+      "label": "Choose Studio yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio-yearly"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Monthly · Yearly",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. Local composition with no account. Match the genre and BPM (beats per minute) to your edit, audition a seamless loop, and download a WAV."
+        },
+        {
+          "title": "Creator",
+          "body": "$9 a month. Save your settings so you can revisit a chord progression (a sequence of chords). Usage per month: 100. Saved recipes: 25. Tracks per job: 1."
+        },
+        {
+          "title": "Creator (yearly)",
+          "body": "$7.50/month equivalent. Billed $90 yearly. Save 17% versus monthly. Recipe saving. Usage per month: 100. Saved recipes: 25. Tracks per job: 1."
+        },
+        {
+          "title": "Studio",
+          "body": "$15 a month. Keep alternate versions for review. Usage per month: 400. Saved recipes: 100. Tracks per job: 4. Saved versions: 100."
+        },
+        {
+          "title": "Studio (yearly)",
+          "body": "$12.50/month equivalent. Billed $150 yearly. Save 17% versus monthly. Version saving. Usage per month: 400. Saved recipes: 100. Tracks per job: 4. Saved versions: 100."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "Compare workflows",
+      "body": "Choose by how you work across edits.",
+      "table": {
+        "caption": "What each plan is for",
+        "columns": [
+          "Workflow",
+          "Free",
+          "Creator",
+          "Studio"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Production volume",
+              "Compose on your device",
+              "Produce cues for a recurring show",
+              "Handle a larger monthly workload"
+            ]
+          },
+          {
+            "cells": [
+              "Reusing a setup",
+              "Make a cue for the current edit",
+              "Keep a recipe for the next episode",
+              "Keep separate recipes across recurring projects"
+            ]
+          },
+          {
+            "cells": [
+              "Tracks in a job",
+              "Audition a variation before export",
+              "Work on one candidate per job",
+              "Compare candidates from the same job"
+            ]
+          },
+          {
+            "cells": [
+              "Revisiting earlier cuts",
+              "Keep the export with your edit",
+              "Return to the saved settings",
+              "Go back to a saved version"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "trust",
+      "title": "Who runs the site",
+      "body": "AI Instrumental Generator is an independent site run by its owner."
+    }
+  ],
+  "faq": [
+    {
+      "question": "When does a subscription renew?",
+      "answer": "It renews at the end of the billing period you chose unless you cancel. Check the total and billing interval at checkout before confirming."
+    },
+    {
+      "question": "How do I stop renewal?",
+      "answer": "Cancel before your next renewal to avoid the next charge. If you need help finding the subscription, use the [billing contact form](/contact/)."
+    },
+    {
+      "question": "How do I ask for a refund?",
+      "answer": "See the [refund policy](/refund/) for what to send with your request."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": [
+      "WebPage",
+      "FAQPage"
+    ],
+    "url": "https://aiinstrumentalgenerator.com/pricing/",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "When does a subscription renew?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It renews at the end of the billing period you chose unless you cancel. Check the total and billing interval at checkout before confirming."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I stop renewal?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Cancel before your next renewal to avoid the next charge. If you need help finding the subscription, use the billing contact form."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I ask for a refund?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "See the refund policy for what to send with your request."
+        }
+      }
+    ]
+  }
+}

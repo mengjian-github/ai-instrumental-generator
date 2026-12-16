@@ -1,0 +1,35 @@
+{
+  "title": "AI Instrumental Generator | Contact",
+  "description": "Send a message about a composition, a WAV export, a paid plan or a privacy request.",
+  "h1": "Contact",
+  "heroText": "Write to the owner of AI Instrumental Generator using the form on this page. Leave an address where you can receive a reply; response times vary by request.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "composer-messages",
+      "title": "Composer feedback",
+      "body": "For a playback, composition or export problem, include your browser, device, settings and seed, plus what you heard or got instead of the result you expected.",
+      "items": [
+        {
+          "title": "Feature suggestions",
+          "body": "Tell us what you were trying to do in your video or podcast edit and where the current workflow fell short."
+        }
+      ]
+    },
+    {
+      "id": "account-messages",
+      "title": "Billing and privacy",
+      "body": "For a billing question, include your account email and the receipt reference, not your card number. For a [privacy request](/privacy/), say what information or account the request concerns."
+    },
+    {
+      "id": "support-scope",
+      "title": "What we can cover",
+      "body": "This form is for questions about the site, not for clearing music rights or editing recordings on your behalf."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "url": "https://aiinstrumentalgenerator.com/contact/"
+  }
+}

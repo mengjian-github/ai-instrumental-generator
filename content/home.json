@@ -1,0 +1,176 @@
+{
+  "title": "AI Instrumental Generator — Free Music for Your Edit",
+  "description": "AI Instrumental Generator makes free background music with no vocals. Hear a complete example, compose to your runtime, and export a WAV.",
+  "h1": "AI Instrumental Generator",
+  "heroText": "AI Instrumental Generator makes instrumental music for videos and podcasts. Compose and export one track at a time for free, without signing in. The example is a complete piece made with the same composer.",
+  "ctas": [
+    {
+      "label": "Hear the example",
+      "href": "/#example",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "make-a-track",
+      "title": "Fit music to your cut",
+      "body": "Make a cue for 15, 30 or 60 seconds, or use a custom duration when the cut falls between those lengths. Start with the point where the music should enter and the point where it should end.",
+      "steps": [
+        {
+          "title": "Measure the gap",
+          "body": "For a title sequence that begins at 4 seconds and hands off to an interview at 27.25, use 23.25 seconds. Measuring from the music entrance instead of the beginning of the video leaves the spoken opening alone."
+        },
+        {
+          "title": "Choose a musical direction",
+          "body": "Set a mood that matches the scene and a genre that suits the project. For a tutorial, try a restrained feel; for a reveal after the instructions, try a brighter cue."
+        },
+        {
+          "title": "Set the pace",
+          "body": "BPM means beats per minute. Try a slower pace for held shots or a quicker pace for a montage. Changing tempo alters the spacing between beats, not the length you set for the file."
+        }
+      ]
+    },
+    {
+      "id": "edit-and-export",
+      "title": "Listen before you export",
+      "body": "Use the preview to judge the arrangement rather than the waveform alone. Listen from the first beat through the ending, particularly if you want the last note to make room for the next scene.",
+      "steps": [
+        {
+          "title": "Strip back the mix",
+          "body": "Mute tracks to hear what each part contributes. If percussion competes with consonants or the tune pulls attention from a key line, compare the passage with that part out."
+        },
+        {
+          "title": "Compare another take",
+          "body": "Regenerate a variation if the overall direction is right but the notes or rhythms are not. The composer keeps your settings and uses a new seed, the value that guides its musical choices."
+        },
+        {
+          "title": "Check the join",
+          "body": "Audition a seamless loop if the cue needs to repeat. Listen across several joins, counting the beat through the transition; a join can sound awkward rhythmically even when there is no audible click."
+        },
+        {
+          "title": "Take the current mix",
+          "body": "The WAV download contains your chosen mix, with muted parts left out. Import it in place of a temporary soundtrack to hear how the new arrangement sits against your edit."
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "title": "How it composes",
+      "body": "The composer uses musical rules, not a trained model. Unlike a drum machine that makes a beat, it builds a full cue from a seeded chord progression, with bass, drums and melody across an intro, a build and an outro.",
+      "items": [
+        {
+          "title": "Synthesized sounds",
+          "body": "Notes and drum hits are synthesized from scratch rather than pulled from a sample library. There are no vocals, and you do not supply a recording for the tool to transform."
+        },
+        {
+          "title": "Audio stays on your device",
+          "body": "Your browser [renders the audio locally](https://developer.mozilla.org/en-US/docs/Web/API/OfflineAudioContext) (reference read December 16, 2026). See the [privacy policy](/privacy/) for what the site handles separately."
+        },
+        {
+          "title": "Who runs the site",
+          "body": "AI Instrumental Generator is an independent site run by its owner."
+        },
+        {
+          "title": "Work after the first load",
+          "body": "Once the page and its offline resources are ready, you can compose, edit, listen and export without a connection. If you clear site data, load the page online again before relying on it offline."
+        }
+      ]
+    },
+    {
+      "id": "mix-under-speech",
+      "title": "Leave room for speech",
+      "body": "Judge background music against the actual voiceover, not just on its own. The [Audacity narration and music tutorial](https://manual.audacityteam.org/man/tutorial_mixing_a_narration_with_background_music.html) (read December 16, 2026) walks through lowering music during speech.",
+      "steps": [
+        {
+          "title": "Place the cue under the recording",
+          "body": "Import the file onto a separate audio track in your editor. For a podcast introduction, try letting the opening play by itself, then lowering the music as the host begins speaking."
+        },
+        {
+          "title": "Check the quietest words",
+          "body": "Play the softest line with the music underneath it. If you have to concentrate to catch the words, lower the music there instead of setting the entire mix by its loudest section."
+        },
+        {
+          "title": "Listen to both sides of the cut",
+          "body": "Start playback a few seconds before the music comes in and keep listening into the next scene. That pass reveals whether the entrance crowds the dialogue or the ending distracts from the handoff."
+        }
+      ]
+    },
+    {
+      "id": "return-to-tool",
+      "title": "Make your cue",
+      "body": "[Compose a track](/#tool)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How precisely does the file match my cut?",
+      "answer": "The WAV is rendered to the requested duration, rounded to the nearest whole audio frame. A frame is one instant of recorded sound, so that rounding is much smaller than a video frame."
+    },
+    {
+      "question": "Can I publish a video using the music?",
+      "answer": "Check the [terms of use](/terms/) and the rules of the platform where you plan to publish. Generating a cue from scratch does not guarantee exclusive rights or prevent a platform claim."
+    },
+    {
+      "question": "What if the preview is silent?",
+      "answer": "Start playback yourself after the track is ready. Browsers can block sound before you interact with a page. If it is still silent, check whether your tab or device is muted; if the issue persists, [report the playback problem](/contact/)."
+    },
+    {
+      "question": "What does a paid plan add to the composer?",
+      "answer": "Paid plans are for reusing settings or delivering several lengths together, not for a different sound or better audio quality. Compare [plans and billing](/pricing/) if you need those workflows."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "AI Instrumental Generator",
+        "url": "https://aiinstrumentalgenerator.com/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How precisely does the file match my cut?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The WAV is rendered to the requested duration, rounded to the nearest whole audio frame. A frame is one instant of recorded sound, so that rounding is much smaller than a video frame."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I publish a video using the music?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Check the terms of use and the rules of the platform where you plan to publish. Generating a cue from scratch does not guarantee exclusive rights or prevent a platform claim."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if the preview is silent?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Start playback yourself after the track is ready. Browsers can block sound before you interact with a page. If it is still silent, check whether your tab or device is muted; if the issue persists, report the playback problem."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does a paid plan add to the composer?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Paid plans are for reusing settings or delivering several lengths together, not for a different sound or better audio quality. Compare plans and billing if you need those workflows."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
