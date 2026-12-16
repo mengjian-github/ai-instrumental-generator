@@ -1,18 +1,22 @@
 {
   "title": "AI Instrumental Generator | Privacy Policy",
-  "description": "See what happens to browser compositions, offline files, account email and payment information.",
+  "description": "AI Instrumental Generator composes music entirely in your browser. Saved WAVs stay on your device. The site records anonymous job summaries, not your audio.",
   "h1": "Privacy Policy",
-  "heroText": "AI Instrumental Generator is an independent site run by its owner. This policy explains which information stays on your device and which information is handled when you visit, sign in or pay.",
+  "heroText": "Your browser composes the music, and any WAV you download stays on your device. We record an anonymous summary of each job, not your audio or file name.",
   "ctas": [],
   "sections": [
     {
       "id": "browser-data",
       "title": "Composition and offline files",
-      "body": "The composer builds each arrangement in your browser. It uses the mood, genre, length, tempo and seed you choose. Save a WAV before leaving the page if you want to keep your mix.",
+      "body": "You can [compose an instrumental without uploading audio](/). The composer uses the mood, genre, length, tempo and seed you choose. Save a WAV before leaving the page if you want to keep your mix.",
       "items": [
         {
           "title": "Offline resources",
-          "body": "When you see “Ready for offline use”, this browser has cached the composer and the recipe for its example. Clearing site data removes that cache. It does not remove WAV files you saved separately."
+          "body": "When you see “Ready for offline use”, this browser has cached the composer and the recipe for its example. The cache does not include your mix."
+        },
+        {
+          "title": "On a shared computer",
+          "body": "Suppose you save a WAV in the Downloads folder at school. Clearing site data removes the offline cache but leaves the WAV in Downloads. Move the file to your own storage and delete any local copy before you sign out."
         }
       ]
     },
@@ -34,7 +38,7 @@
     {
       "id": "privacy-requests",
       "title": "Your privacy choices",
-      "body": "Use the [contact form](/contact/) to ask about this policy or to request access, correction or deletion of your data. Any stronger privacy rights under local law still apply.",
+      "body": "AI Instrumental Generator is an independent site run by its owner. Use the [contact form](/contact/) to ask about this policy or to request access, correction or deletion of your data. Any stronger privacy rights under local law still apply.",
       "items": [
         {
           "title": "Messages you send",
