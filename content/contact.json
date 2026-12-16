@@ -7,24 +7,24 @@
   "sections": [
     {
       "id": "composer-messages",
-      "title": "Composer feedback",
-      "body": "For a playback, composition or export problem, include your browser, device, settings and seed, plus what you heard or got instead of the result you expected.",
+      "title": "Playback or WAV problems",
+      "body": "Include your browser and device, mood, genre and duration. Open More options and copy the tempo and seed. Tell us whether you heard the problem in the browser, in the exported WAV or in both.",
       "items": [
         {
           "title": "Feature suggestions",
-          "body": "Tell us what you were trying to do in your video or podcast edit and where the current workflow fell short."
+          "body": "Describe the cut you’re scoring and what you wanted to change in the [composer](/)."
         }
       ]
     },
     {
       "id": "account-messages",
       "title": "Billing and privacy",
-      "body": "For a billing question, include your account email and the receipt reference, not your card number. For a [privacy request](/privacy/), say what information or account the request concerns."
+      "body": "For a billing question, send the receipt reference and account email, never your card details. For a [privacy request](/privacy/), tell us which information you want us to look up."
     },
     {
       "id": "support-scope",
       "title": "What we can cover",
-      "body": "This form is for questions about the site, not for clearing music rights or editing recordings on your behalf."
+      "body": "We can help with the site. We can’t edit recordings or clear music rights for you."
     }
   ],
   "schema": {

@@ -199,8 +199,23 @@ async function retainedStyle(request, response, env, ctx) {
 
 export default {
   async fetch(request, env, ctx) {
+    const response = await this.serve(request, env, ctx);
+    if (env.SHIPSITE_ENVIRONMENT === 'production' && env.NEXT_PUBLIC_SITE_URL && new URL(request.url).hostname === new URL(env.NEXT_PUBLIC_SITE_URL).hostname) return response;
+    const marked = new Response(response.body, response);
+    marked.headers.set('X-Robots-Tag','noindex, nofollow');
+    return marked;
+  },
+  async serve(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    const incoming = new URL(request.url);
+    if (env.SHIPSITE_ENVIRONMENT === 'production' && incoming.hostname.endsWith('.workers.dev') && env.NEXT_PUBLIC_SITE_URL && ['GET','HEAD'].includes(request.method)) {
+      const primary = new URL(env.NEXT_PUBLIC_SITE_URL);
+      if (primary.hostname !== incoming.hostname && primary.protocol === 'https:') {
+        incoming.host = primary.host;
+        return Response.redirect(incoming.href, 301);
+      }
+    }
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
     const response = new URL(request.url).pathname.startsWith("/api/") ? await api(request, env) : await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);

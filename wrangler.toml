@@ -77,5 +77,5 @@ database_id = "b101cbf8-edf0-45af-bddb-43cc4ae8d755"
 
 [env.production.vars]
 SHIPSITE_PROJECT_ID = "prj_94814080-688"
-NEXT_PUBLIC_SITE_URL = "https://prj-94814080-688-ai-instrumental.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://aiinstrumentalgenerator.com"
 SHIPSITE_ENVIRONMENT = "production"

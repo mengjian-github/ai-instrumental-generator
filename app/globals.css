@@ -58,3 +58,7 @@ main .ss-faq,main .ss-faq-item{border:none}main .ss-faq-item{padding:12px 20px;b
 .document-title h1,.pageintro h1{color:#fff3eb;font-weight:750;font-size:clamp(36px,5vw,68px);letter-spacing:-.04em;line-height:1.06;text-wrap:balance}
 .policy-index{color:#521735}.policy a:hover{color:#ffbea9}.policy-index a:hover{color:#8d0b43}.pageintro{padding-block:clamp(32px,5vw,72px);max-width:48rem;margin:auto;display:grid;gap:18px}
 .ss-scroll{overflow:auto}.ss-scroll table{min-width:680px}.ss-plan.tier{background:#74214a;border:0;padding:28px;border-radius:22px}.tier:first-child{background:#8b2655}.tier strong{font-size:1.6rem;font-weight:750;line-height:1.16}.tier h3{font-size:1.3rem;font-weight:bold}.tier ul{display:grid;gap:10px}.tier b,.tier a{margin-top:auto}.tier b{color:#ffcebc}.tier a{background:#ffb5a0;color:#521735;padding:14px;border-radius:12px;text-align:center;font-weight:bold}.tier a:hover{background:#ff9d88}
+.skip{position:absolute;top:12px;left:var(--ss-gutter);z-index:100;background:#fff3eb;color:#591030;border-radius:10px}
+.skip:focus{padding:12px 18px}
+.pageintro.ss-container{max-width:none}
+.pageintro p{max-width:76ch}

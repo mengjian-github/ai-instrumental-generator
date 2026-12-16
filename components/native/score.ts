@@ -89,6 +89,8 @@ function synth(v:Voice,L:Float32Array,R:Float32Array,s:Score){
   const harm=buzz?.34:s.mood==='dark'?.09:.16
   const inc=size*440*2**((midi-69)/12)/rate
   let last=0, n=v.salt, filter=0
+  // Longer ambient voices overlap; leave room for the transient layer.
+  const trim=air?(bass?.54:pad?.8:drums?3.55:1):(mel?1.67:bass||pad?.85:1.25)
   const stop=s.loop?length:Math.min(length,L.length-at)
   for(let j=0;j<stop;j++){
     const x=j/length, p=j*inc
@@ -108,7 +110,7 @@ function synth(v:Voice,L:Float32Array,R:Float32Array,s:Score){
       y=filter/(1+decay*x*2)
     }
     const k=at+j<L.length?at+j:(at+j)%L.length
-    const value=y*gain*env
+    const value=y*gain*env*trim
     L[k]+=value*(1-pan)
     R[k]+=value*(1+pan)
   }

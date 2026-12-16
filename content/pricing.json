@@ -14,34 +14,34 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Monthly · Yearly",
+      "body": "Compare monthly and yearly pricing.",
       "items": [
         {
           "title": "Free",
-          "body": "$0. Local composition with no account. Match the genre and BPM (beats per minute) to your edit, audition a seamless loop, and download a WAV."
+          "body": "$0. Compose without signing in. Adjust the length from 1 to 120 seconds. Mute parts and audition loops. Export a stereo WAV at 48 kHz."
         },
         {
           "title": "Creator",
-          "body": "$9 a month. Save your settings so you can revisit a chord progression (a sequence of chords). Usage per month: 100. Saved recipes: 25. Tracks per job: 1."
+          "body": "$9 a month. Save settings for the next episode. 25 saved recipes. 100 jobs per month. 1 track per job."
         },
         {
           "title": "Creator (yearly)",
-          "body": "$7.50/month equivalent. Billed $90 yearly. Save 17% versus monthly. Recipe saving. Usage per month: 100. Saved recipes: 25. Tracks per job: 1."
+          "body": "$7.50/month equivalent. Billed $90 yearly. Save 17% versus monthly. 25 saved recipes. 100 jobs per month. 1 track per job."
         },
         {
           "title": "Studio",
-          "body": "$15 a month. Keep alternate versions for review. Usage per month: 400. Saved recipes: 100. Tracks per job: 4. Saved versions: 100."
+          "body": "$15 a month. Keep alternate cuts for review. 100 saved recipes. 400 jobs per month. 4 tracks per job. 100 saved versions."
         },
         {
           "title": "Studio (yearly)",
-          "body": "$12.50/month equivalent. Billed $150 yearly. Save 17% versus monthly. Version saving. Usage per month: 400. Saved recipes: 100. Tracks per job: 4. Saved versions: 100."
+          "body": "$12.50/month equivalent. Billed $150 yearly. Save 17% versus monthly. 100 saved recipes. 400 jobs per month. 4 tracks per job. 100 saved versions."
         }
       ]
     },
     {
       "id": "comparison",
       "title": "Compare workflows",
-      "body": "Choose by how you work across edits.",
+      "body": "Free works today. Here’s how the planned subscriptions would change the way you return to a cut.",
       "table": {
         "caption": "What each plan is for",
         "columns": [
@@ -94,16 +94,16 @@
   ],
   "faq": [
     {
-      "question": "When does a subscription renew?",
-      "answer": "It renews at the end of the billing period you chose unless you cancel. Check the total and billing interval at checkout before confirming."
+      "question": "Will my free WAV start a subscription?",
+      "answer": "No. The free composer never asks for payment details. Creator and Studio aren’t on sale yet."
     },
     {
-      "question": "How do I stop renewal?",
-      "answer": "Cancel before your next renewal to avoid the next charge. If you need help finding the subscription, use the [billing contact form](/contact/)."
+      "question": "How can I return to a free composition?",
+      "answer": "Write down the mood, genre, duration, tempo and seed. Note which parts you muted and whether you enabled looping. Keep a copy of the WAV with your project."
     },
     {
-      "question": "How do I ask for a refund?",
-      "answer": "See the [refund policy](/refund/) for what to send with your request."
+      "question": "Where do I send a billing question?",
+      "answer": "Send the receipt reference through the [contact form](/contact/). See the [refund policy](/refund/) for details about payment disputes."
     }
   ],
   "schema": {

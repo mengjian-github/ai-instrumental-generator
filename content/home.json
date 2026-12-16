@@ -14,109 +14,109 @@
     {
       "id": "make-a-track",
       "title": "Fit music to your cut",
-      "body": "Make a cue for 15, 30 or 60 seconds, or use a custom duration when the cut falls between those lengths. Start with the point where the music should enter and the point where it should end.",
+      "body": "Choose 15, 30 or 60 seconds for a standard spot. If you’ve already cut the picture, work from two points on your timeline: where the music should enter and where it should give way to the next sound.",
       "steps": [
         {
           "title": "Measure the gap",
-          "body": "For a title sequence that begins at 4 seconds and hands off to an interview at 27.25, use 23.25 seconds. Measuring from the music entrance instead of the beginning of the video leaves the spoken opening alone."
+          "body": "Say a title comes in at 4 seconds and the interview starts at 27.25. Subtract the entrance time, choose a custom length and enter 23.25 seconds. Custom cues can run from 1 to 120 seconds."
         },
         {
           "title": "Choose a musical direction",
-          "body": "Set a mood that matches the scene and a genre that suits the project. For a tutorial, try a restrained feel; for a reveal after the instructions, try a brighter cue."
+          "body": "Pick a mood for the scene and a genre for the backing. To compare lo-fi with ambient against the same picture, keep the mood and duration fixed and change just the genre."
         },
         {
-          "title": "Set the pace",
-          "body": "BPM means beats per minute. Try a slower pace for held shots or a quicker pace for a montage. Changing tempo alters the spacing between beats, not the length you set for the file."
+          "title": "Count the cuts",
+          "body": "Open More options to set the tempo from 40 to 240 beats per minute. At 120 BPM, a beat falls every half second. Try that for a montage that cuts once a second, then listen for where the accents land."
         }
       ]
     },
     {
       "id": "edit-and-export",
       "title": "Listen before you export",
-      "body": "Use the preview to judge the arrangement rather than the waveform alone. Listen from the first beat through the ending, particularly if you want the last note to make room for the next scene.",
+      "body": "The waveform shows peaks in the current mix. Use it to find a loud passage, then play the preview to hear what’s making that peak. A prominent melody can draw the ear even when the drums look louder.",
       "steps": [
         {
           "title": "Strip back the mix",
-          "body": "Mute tracks to hear what each part contributes. If percussion competes with consonants or the tune pulls attention from a key line, compare the passage with that part out."
+          "body": "Try Mute melody to make space for an interview. Bring it back and try dropping the drums instead. You can also mute the chords or bass to hear what each adds to the arrangement."
         },
         {
           "title": "Compare another take",
-          "body": "Regenerate a variation if the overall direction is right but the notes or rhythms are not. The composer keeps your settings and uses a new seed, the value that guides its musical choices."
+          "body": "Regenerate variation keeps the musical direction but changes the seed that guides the notes and rhythms. Write down a favorite seed from More options along with the other settings before you move on."
         },
         {
           "title": "Check the join",
-          "body": "Audition a seamless loop if the cue needs to repeat. Listen across several joins, counting the beat through the transition; a join can sound awkward rhythmically even when there is no audible click."
+          "body": "Turn on Seamless loop for a repeating bed. Listen through several repeats and count the beat across the join. A transition can feel rushed even when you don’t hear a click."
         },
         {
           "title": "Take the current mix",
-          "body": "The WAV download contains your chosen mix, with muted parts left out. Import it in place of a temporary soundtrack to hear how the new arrangement sits against your edit."
+          "body": "Export WAV saves a stereo file at 48 kHz. The muted parts stay out of the download. Keep the file with the edit so you can return to this take without rebuilding it."
         }
       ]
     },
     {
       "id": "how-it-works",
       "title": "How it composes",
-      "body": "The composer uses musical rules, not a trained model. Unlike a drum machine that makes a beat, it builds a full cue from a seeded chord progression, with bass, drums and melody across an intro, a build and an outro.",
+      "body": "The composer follows musical rules rather than running a trained model. A seed guides the chord progression, and the arrangement brings in bass, drums and melody. Listen for how the texture changes between the opening, the build and the ending.",
       "items": [
         {
-          "title": "Synthesized sounds",
-          "body": "Notes and drum hits are synthesized from scratch rather than pulled from a sample library. There are no vocals, and you do not supply a recording for the tool to transform."
+          "title": "Where the sounds come from",
+          "body": "The browser synthesizes individual notes and drum hits. You don’t need to supply a recording, and there’s no vocal track to remove or sample library to search."
         },
         {
-          "title": "Audio stays on your device",
-          "body": "Your browser [renders the audio locally](https://developer.mozilla.org/en-US/docs/Web/API/OfflineAudioContext) (reference read December 16, 2026). See the [privacy policy](/privacy/) for what the site handles separately."
+          "title": "Where the audio goes",
+          "body": "The score becomes audio on your device. Playback uses the browser’s [Web Audio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API). See the [privacy policy](/privacy/) for what the site handles separately."
         },
         {
           "title": "Who runs the site",
           "body": "AI Instrumental Generator is an independent site run by its owner."
         },
         {
-          "title": "Work after the first load",
-          "body": "Once the page and its offline resources are ready, you can compose, edit, listen and export without a connection. If you clear site data, load the page online again before relying on it offline."
+          "title": "Working without a connection",
+          "body": "Once the composer has loaded, keep the tab open. You can change settings, listen and export while disconnected. Download the take you want before closing or refreshing the page."
         }
       ]
     },
     {
       "id": "mix-under-speech",
       "title": "Leave room for speech",
-      "body": "Judge background music against the actual voiceover, not just on its own. The [Audacity narration and music tutorial](https://manual.audacityteam.org/man/tutorial_mixing_a_narration_with_background_music.html) (read December 16, 2026) walks through lowering music during speech.",
+      "body": "Check the backing against the actual narration. The [Audacity guide to mixing narration with music](https://manual.audacityteam.org/man/tutorial_mixing_a_narration_with_background_music.html) shows how to lower the music during speech without losing the impact of the introduction.",
       "steps": [
         {
-          "title": "Place the cue under the recording",
-          "body": "Import the file onto a separate audio track in your editor. For a podcast introduction, try letting the opening play by itself, then lowering the music as the host begins speaking."
+          "title": "Line up the entrance",
+          "body": "Import the WAV onto its own track in your editor. Align its first beat with the opening title, then lower the level as the host begins speaking. Leave the voice on a separate track."
         },
         {
-          "title": "Check the quietest words",
-          "body": "Play the softest line with the music underneath it. If you have to concentrate to catch the words, lower the music there instead of setting the entire mix by its loudest section."
+          "title": "Find the quietest words",
+          "body": "Play the softest line once with music and once without. If a word disappears in the mix, lower the backing just there. A single quiet sentence needn’t set the level for the whole program."
         },
         {
-          "title": "Listen to both sides of the cut",
-          "body": "Start playback a few seconds before the music comes in and keep listening into the next scene. That pass reveals whether the entrance crowds the dialogue or the ending distracts from the handoff."
+          "title": "Play past the ending",
+          "body": "Start a few seconds before the music enters and listen into the next scene. If the final note competes with the first word of the interview, try ending the cue a little earlier."
         }
       ]
     },
     {
       "id": "return-to-tool",
       "title": "Make your cue",
-      "body": "[Compose a track](/#tool)."
+      "body": "Try a bright house beat for a quick cut or a calm ambient backing for a longer scene."
     }
   ],
   "faq": [
     {
       "question": "How precisely does the file match my cut?",
-      "answer": "The WAV is rendered to the requested duration, rounded to the nearest whole audio frame. A frame is one instant of recorded sound, so that rounding is much smaller than a video frame."
+      "answer": "The composer rounds to the nearest whole audio frame. At 48 kHz, a 23.25-second cue contains 1,116,000 stereo frames. Changing the tempo changes the beat spacing, not the file length."
     },
     {
       "question": "Can I publish a video using the music?",
-      "answer": "Check the [terms of use](/terms/) and the rules of the platform where you plan to publish. Generating a cue from scratch does not guarantee exclusive rights or prevent a platform claim."
+      "answer": "Review the [terms of service](/terms/) and the publishing rules of your chosen platform. Generating the music from scratch does not guarantee exclusive rights or rule out a platform claim."
     },
     {
       "question": "What if the preview is silent?",
-      "answer": "Start playback yourself after the track is ready. Browsers can block sound before you interact with a page. If it is still silent, check whether your tab or device is muted; if the issue persists, [report the playback problem](/contact/)."
+      "answer": "Press Play preview after the cue is ready, check the track mutes and make sure the browser tab and device have sound enabled. If you still hear nothing, [report the playback problem](/contact/) with your browser and settings."
     },
     {
-      "question": "What does a paid plan add to the composer?",
-      "answer": "Paid plans are for reusing settings or delivering several lengths together, not for a different sound or better audio quality. Compare [plans and billing](/pricing/) if you need those workflows."
+      "question": "Do I need a subscription to download?",
+      "answer": "No. You can make and export a complete mix for free, without an account. The [pricing page](/pricing/) describes planned options for reusing settings and keeping alternate versions. Paid plans aren’t available yet."
     }
   ],
   "schema": {

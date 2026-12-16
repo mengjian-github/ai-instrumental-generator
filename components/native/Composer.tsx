@@ -17,6 +17,22 @@ export function Composer({w,words,title}:{w:UiStrings;words:typeof playerWords;t
  const busy=progress!==null, seconds=form.duration==='custom'?form.seconds:form.duration
  const invalidTime=!/^\d*\.?\d+$/.test(seconds)||Number(seconds)<1||Number(seconds)>120
  const invalidTempo=!(+form.bpm>=40&&+form.bpm<=240)
+ const [cached,ready]=useState(false)
+ useEffect(()=>{
+  if(!('serviceWorker' in navigator))return
+  const sw=navigator.serviceWorker
+  function verify(){ready(false);sw.controller?.postMessage('verify')}
+  function check(event:MessageEvent){
+   if(event.source!==sw.controller||!Array.isArray(event.data))return
+   const scripts=Array.from(document.scripts).filter(s=>s.src.startsWith(location.origin+'/_next/static/'))
+   ready(scripts.length>0&&scripts.every(s=>event.data.includes(new URL(s.src).pathname)))
+  }
+  sw.addEventListener('controllerchange',verify)
+  sw.addEventListener('message',check)
+  window.addEventListener('pageshow',verify)
+  sw.register('/composer-sw.js').then(verify).catch(()=>ready(false))
+  return ()=>{sw.removeEventListener('controllerchange',verify);sw.removeEventListener('message',check);window.removeEventListener('pageshow',verify)}
+ },[])
  useEffect(()=>()=>job.current?.abort(),[])
  function change(id:Key,v:string){
   setForm({...form,[id]:v});setError('');if(mix){setMix(null);setDirty(true)}
@@ -52,6 +68,6 @@ export function Composer({w,words,title}:{w:UiStrings;words:typeof playerWords;t
   {mix&&<div ref={out}><Player key={revision} mix={mix} words={words} remix={generate} interrupt={sample}/></div>}
   {!busy&&!mix&&!example&&<button id="example" className="quiet example" type="button" onClick={()=>generate({mood:'bright',genre:'lofi',seconds:'30',bpm:96,seed:'cut',muted:[],loop:false},true)}>▶ {w.hear}</button>}
   {example&&<Player sample mix={example} words={{...words,play:w.hear,pause:w.pauseSample}}/>}
-  {!mix&&!example&&<p className="ss-hint">{w.local}</p>}
+  {!mix&&!example&&<p className="ss-hint">{w.local}{cached&&` ${w.offline}`}</p>}
  </ToolFrame></div>
 }
