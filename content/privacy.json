@@ -1,0 +1,61 @@
+{
+  "title": "AI Instrumental Generator | Privacy Policy",
+  "description": "See what happens to browser compositions, offline files, account email and payment information.",
+  "h1": "Privacy Policy",
+  "heroText": "AI Instrumental Generator is an independent site run by its owner. This policy explains which information stays on your device and which information is handled when you visit, sign in or pay.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "browser-data",
+      "title": "Composition and offline files",
+      "body": "The composer builds each arrangement in your browser. It uses the mood, genre, length, tempo and seed you choose. Save a WAV before leaving the page if you want to keep your mix.",
+      "items": [
+        {
+          "title": "Offline resources",
+          "body": "When you see “Ready for offline use”, this browser has cached the composer and the recipe for its example. Clearing site data removes that cache. It does not remove WAV files you saved separately."
+        }
+      ]
+    },
+    {
+      "id": "accounts-and-payments",
+      "title": "Sign-in and payment data",
+      "body": "The composer is free. It does not ask for an account, a payment method or your email address to generate or download a track.",
+      "items": [
+        {
+          "title": "Hosted checkout",
+          "body": "Checkout is not available. The site does not collect or store card details."
+        },
+        {
+          "title": "Cookies",
+          "body": "This site uses no tracking cookies. The [cookie policy](/cookies/) explains how aggregate counts work."
+        }
+      ]
+    },
+    {
+      "id": "privacy-requests",
+      "title": "Your privacy choices",
+      "body": "Use the [contact form](/contact/) to ask about this policy or to request access, correction or deletion of your data. Any stronger privacy rights under local law still apply.",
+      "items": [
+        {
+          "title": "Messages you send",
+          "body": "We store your message and reply address so the owner can respond. To limit spam and avoid duplicate submissions, we compare hashes of network addresses and message details for up to a day. Please leave out passwords and payment information."
+        }
+      ]
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy Policy",
+    "url": "https://aiinstrumentalgenerator.com/privacy/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Instrumental Generator"
+    }
+  }
+}

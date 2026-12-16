@@ -1,0 +1,25 @@
+{
+  "title": "Cookie Policy — AI Instrumental Generator",
+  "description": "Cookie Policy for AI Instrumental Generator: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for AI Instrumental Generator. Practices change only after this page is updated.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cookies",
+      "title": "Cookies and offline storage",
+      "body": "The composer uses no non-essential cookies. When you first visit it online, your browser can save the program, styles and sound recipes for offline use. This cache does not save your mix. Download the WAV before leaving the page. Clearing site data removes the offline copy, so open the composer online again before working without a connection.\n\nThe live site counts page views and clicks in aggregate. These counts use no cookies, session identifiers or storage on your device. They are not linked to each other or to you. Browsers that send Do Not Track or Global Privacy Control are not counted. Before introducing analytics or advertising cookies, we will update this policy and collect consent."
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Independence",
+      "body": "AI Instrumental Generator is independent. Companies whose trademarks appear on the site do not sponsor or endorse it. Those trademarks belong to their respective owners."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-16"
+  }
+}

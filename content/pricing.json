@@ -1,0 +1,143 @@
+{
+  "title": "AI Instrumental Generator Pricing",
+  "description": "Compare free browser composition with Creator and Studio subscriptions for making background music for video and podcasts.",
+  "h1": "AI Instrumental Generator Pricing",
+  "heroText": "Make background music for an edit with the free composer. Creator and Studio subscriptions are coming soon.",
+  "ctas": [
+    {
+      "label": "Make a free instrumental",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Compare monthly and yearly pricing.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. Compose without signing in. Adjust the length from 1 to 120 seconds. Mute parts and audition loops. Export a stereo WAV at 48 kHz."
+        },
+        {
+          "title": "Creator",
+          "body": "$9 a month. Save settings for the next episode. 25 saved recipes. 100 jobs per month. 1 track per job."
+        },
+        {
+          "title": "Creator (yearly)",
+          "body": "$7.50/month equivalent. Billed $90 yearly. Save 17% versus monthly. 25 saved recipes. 100 jobs per month. 1 track per job."
+        },
+        {
+          "title": "Studio",
+          "body": "$15 a month. Keep alternate cuts for review. 100 saved recipes. 400 jobs per month. 4 tracks per job. 100 saved versions."
+        },
+        {
+          "title": "Studio (yearly)",
+          "body": "$12.50/month equivalent. Billed $150 yearly. Save 17% versus monthly. 100 saved recipes. 400 jobs per month. 4 tracks per job. 100 saved versions."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "Compare workflows",
+      "body": "Free works today. Here’s how the planned subscriptions would change the way you return to a cut.",
+      "table": {
+        "caption": "What each plan is for",
+        "columns": [
+          "Workflow",
+          "Free",
+          "Creator",
+          "Studio"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Production volume",
+              "Compose on your device",
+              "Produce cues for a recurring show",
+              "Handle a larger monthly workload"
+            ]
+          },
+          {
+            "cells": [
+              "Reusing a setup",
+              "Make a cue for the current edit",
+              "Keep a recipe for the next episode",
+              "Keep separate recipes across recurring projects"
+            ]
+          },
+          {
+            "cells": [
+              "Tracks in a job",
+              "Audition a variation before export",
+              "Work on one candidate per job",
+              "Compare candidates from the same job"
+            ]
+          },
+          {
+            "cells": [
+              "Revisiting earlier cuts",
+              "Keep the export with your edit",
+              "Return to the saved settings",
+              "Go back to a saved version"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "trust",
+      "title": "Who runs the site",
+      "body": "AI Instrumental Generator is an independent site run by its owner."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Will my free WAV start a subscription?",
+      "answer": "No. The free composer never asks for payment details. Creator and Studio aren’t on sale yet."
+    },
+    {
+      "question": "How can I return to a free composition?",
+      "answer": "Write down the mood, genre, duration, tempo and seed. Note which parts you muted and whether you enabled looping. Keep a copy of the WAV with your project."
+    },
+    {
+      "question": "Where do I send a billing question?",
+      "answer": "Send the receipt reference through the [contact form](/contact/). See the [refund policy](/refund/) for details about payment disputes."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": [
+      "WebPage",
+      "FAQPage"
+    ],
+    "url": "https://aiinstrumentalgenerator.com/pricing/",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "When does a subscription renew?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It renews at the end of the billing period you chose unless you cancel. Check the total and billing interval at checkout before confirming."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I stop renewal?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Cancel before your next renewal to avoid the next charge. If you need help finding the subscription, use the billing contact form."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I ask for a refund?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "See the refund policy for what to send with your request."
+        }
+      }
+    ]
+  }
+}

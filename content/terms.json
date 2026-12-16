@@ -1,0 +1,60 @@
+{
+  "title": "Terms of Service — AI Instrumental Generator",
+  "description": "Terms of Service for AI Instrumental Generator: data practices, commitments, and how to reach the operator.",
+  "h1": "Terms of Service",
+  "heroText": "This page states the terms of service for AI Instrumental Generator. Practices change only after this page is updated.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Use the composer lawfully. Only work with content you have the right to use, and respect other people’s copyrights and other rights. Do not bypass safeguards, interfere with the site, overload it or scrape it at volume. We may block use that breaks these rules."
+    },
+    {
+      "id": "warranty-boundary",
+      "title": "Checking your instrumental",
+      "body": "We provide the site as is, without express or implied warranties, including accuracy, suitability for a particular purpose or uninterrupted availability. Listen through the exported WAV in your project before publishing. Music rules and seeds can produce similar results for different visitors. We do not guarantee a unique score."
+    },
+    {
+      "id": "liability",
+      "title": "Liability",
+      "body": "To the extent permitted by law, the operator is not responsible for indirect, incidental or consequential losses from using or being unable to use the site, including lost files or data. Keep your own copy of downloaded mixes."
+    },
+    {
+      "id": "termination",
+      "title": "Ending access",
+      "body": "You may stop using the site at any time. The operator may suspend access for violations of these terms and may change or discontinue features or the site. The refund policy governs any unused paid period."
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Independence",
+      "body": "This is an independent service. Companies or products mentioned on the site are not affiliated with it and do not sponsor or endorse it. Trademarks belong to their respective owners."
+    },
+    {
+      "id": "terms",
+      "title": "Agreement and cost",
+      "body": "Using AI Instrumental Generator means you accept these terms. If you disagree, please stop using the service. You can generate, preview, change and download a complete instrumental without paying or creating an account. No subscription is currently offered."
+    },
+    {
+      "id": "your-content",
+      "title": "Your content",
+      "body": "Your files, text and settings remain yours. We use them only for the processing you request. The composer renders audio in your browser without sending your mix to the operator. You are responsible for the content you supply and for your use of the results."
+    },
+    {
+      "id": "intellectual-property",
+      "title": "Using your WAV",
+      "body": "You may use your generated music in personal and commercial projects. This permission covers the results, not the site itself. The operator or its licensors own the site’s text, design, code and images. Do not copy or resell the site without permission."
+    },
+    {
+      "id": "changes-to-these-terms",
+      "title": "Changes to these terms",
+      "body": "We may revise these terms as the service changes. New terms take effect when published on this page. Continuing to use the composer after publication means you accept the updated terms."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms of Service",
+    "dateModified": "2026-12-16"
+  }
+}

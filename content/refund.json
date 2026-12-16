@@ -1,0 +1,39 @@
+{
+  "title": "Refund Policy — AI Instrumental Generator",
+  "description": "Refund Policy for AI Instrumental Generator: data practices, commitments, and how to reach the operator.",
+  "h1": "Refund Policy",
+  "heroText": "This page states the refund policy for AI Instrumental Generator. Practices change only after this page is updated.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "refund",
+      "title": "When to request a refund",
+      "body": "The composer and WAV downloads are free. There is no subscription to cancel today. If you see a charge you believe came from this site, send the charge date and receipt reference through the contact form. Never include card details.",
+      "items": [
+        {
+          "title": "Unused allowance",
+          "body": "For a paid plan, ask for a full refund within 14 days of a charge if you have not used the allowance it covers. Used periods or allowances are not refundable unless required by law."
+        },
+        {
+          "title": "Service failure",
+          "body": "If a fault on our side prevents you from using a paid feature, ask for a proportional refund. Your local consumer rights still apply."
+        },
+        {
+          "title": "Billing and cancellation",
+          "body": "A hosted payment provider shows the price and tax before payment. We never see or store your card details. Subscriptions bill in advance and renew until cancelled. Cancel anytime from your account to stop future charges and keep access until the paid period ends."
+        }
+      ]
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Independent service",
+      "body": "AI Instrumental Generator is independent and is not affiliated with, sponsored by or endorsed by the companies whose trademarks it mentions. Those marks belong to their respective owners. We cannot refund purchases from other music services."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refund Policy",
+    "dateModified": "2026-12-16"
+  }
+}
