@@ -23,6 +23,6 @@ export default function ContactPage({route,config,content}:NativeRouteProps){
  <PrimaryAction type="submit" disabled={busy} aria-busy={busy}>{busy?w.pending:w.send}</PrimaryAction>
  <p data-shipsite-status="" role="status" aria-live="polite">{status}</p>
  </form></Section>
- {content.sections.map((s,i)=><Section key={s.id} id={s.id} title={s.title} lead={s.body} band={i%2===0}><Points items={s.items??[]}/></Section>)}
+ {content.sections.map((s,i)=><Section key={s.id} id={s.id} title={s.title} lead={s.body} band={i%2===0}><Points items={(s.items??[]).map(item=>({...item,text:item.body}))}/></Section>)}
  </article></main><SiteFooter config={config}/></>
 }

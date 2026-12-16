@@ -44,7 +44,7 @@ export async function api(req,env){
  if(p==='/api/_site/events'){
  const {path,name,props}=data
  if(typeof name!=='string'||!/^[a-z_]{2,48}$/.test(name)||['purchase','checkout_started','refund'].includes(name))return error('invalid_event')
- const clean=Object.fromEntries(Object.entries(props||{}).filter(([k,v])=>/^(retry|probe|reason|tool|capability|operation|plan|tier|where|moment|offer|product|experiment|variant|error|duration_ms|format|source|status|step|value|count)$/.test(k)&&['string','number','boolean'].includes(typeof v)&&String(v).length<120))
+ const clean=Object.fromEntries(Object.entries(props||{}).filter(([k,v])=>/^(retry|probe|reason|tool|capability|operation|plan|tier|where|moment|plan_id|offer_id|offer|product|experiment|variant|error|duration_ms|format|source|status|step|value|count)$/.test(k)&&['string','number','boolean'].includes(typeof v)&&String(v).length<120))
  if(req.headers.has('x-shipsite-probe'))clean.probe=true
  await env.DB.prepare('INSERT INTO shipsite_events(id,name,path,props,sid,occurred_at) VALUES(?,?,?,?,?,?)').bind(crypto.randomUUID(),name,/^\/[a-z/]{0,60}$/.test(path)?path:'/',JSON.stringify(clean),'',now).run()
  return json({ok:true})

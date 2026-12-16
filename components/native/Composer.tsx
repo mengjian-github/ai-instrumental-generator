@@ -60,13 +60,13 @@ export function Composer({w,words,title}:{w:UiStrings;words:typeof playerWords;t
   }catch{if(!ac.signal.aborted)setError(w.renderError)}finally{if(job.current===ac)setProgress(null)}
  }
  const stage=progress===0?w.arrange:(progress??0)<80?w.render:w.mixing
- return <div data-tool="compose" data-capability="compose" data-operation="compose" data-state={busy?"working":error?"error":mix||example?"success":"idle"} data-error={error?"audio_render":undefined}><ToolFrame label={title} state={busy?'working':error?'error':mix||example?'success':'idle'} error="audio_render">
+ return <div data-tool="compose" data-capability="compose" data-operation="compose" data-state={busy&&!sample?"working":error&&!sample?"error":mix?"success":"idle"} data-error={error&&!sample?"audio_render":undefined}><ToolFrame label={title}>
   <Fields>{field('mood')}{field('genre')}{field('duration')}{form.duration==='custom'&&field('seconds')}</Fields>
   <details className="ss-tool-more" ref={more}><summary>{w.more}</summary><Fields>{field('bpm')}{field('seed')}</Fields></details>
   {busy?<div className="working"><strong role="status">{stage} {progress}%</strong><progress max={100} value={progress} aria-label={stage}/><button type="button" className="quiet" onClick={()=>job.current?.abort()}>{w.cancel}</button></div>:mix?<button type="button" className="quiet" onClick={()=>generate({...mix.score,seed:newSeed()})}>{words.variation}</button>:<PrimaryAction data-tool-primary data-tool-run="compose" aria-disabled={invalidTempo||invalidTime} onClick={()=>generate()}>{invalidTime?w.fixSeconds:invalidTempo?w.fixTempo:w.start}</PrimaryAction>}
   {error&&<p role="alert">{error}</p>}{dirty&&<p role="status">{w.changed}</p>}
   {mix&&<div ref={out}><Player key={revision} mix={mix} words={words} remix={generate} interrupt={sample}/></div>}
-  {!busy&&!mix&&!example&&<button id="example" className="quiet example" type="button" onClick={()=>generate({mood:'bright',genre:'lofi',seconds:'30',bpm:96,seed:'cut',muted:[],loop:false},true)}>▶ {w.hear}</button>}
+  {!busy&&!mix&&!example&&<button id="example" data-shipsite-sample="" className="quiet example" type="button" onClick={()=>generate({mood:'bright',genre:'lofi',seconds:'30',bpm:96,seed:'cut',muted:[],loop:false},true)}>▶ {w.hear}</button>}
   {example&&<Player sample mix={example} words={{...words,play:w.hear,pause:w.pauseSample}}/>}
   {!mix&&!example&&<p className="ss-hint">{w.local}{cached&&` ${w.offline}`}</p>}
  </ToolFrame></div>

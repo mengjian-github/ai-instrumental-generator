@@ -48,7 +48,7 @@
 .wordmark{gap:.55rem;flex-wrap:nowrap;line-height:1.15}.footlinks,.listen{display:grid;gap:.75rem}.ss-header [aria-current]{color:var(--accent)}.ss-header-panel,.ss-header-menu nav{background:var(--surface);border-radius:12px}
 button,select,input[type=range]{cursor:pointer}.strip{position:relative;height:86px}.strip svg{width:100%;height:100%}.strip input[type=range]{appearance:none;position:absolute;inset:0;width:100%;height:100%;margin:0;border:0;border-radius:0;background:none}.strip input::-webkit-slider-thumb{appearance:none;background:#341021;width:6px;height:84px;border-radius:4px;outline:2px solid #fff5f7}.strip input:hover{outline:2px solid #991344}.transport button{padding:.55rem 1rem;border:2px solid currentColor;border-radius:12px;font-weight:700}.transport button:last-child{margin-inline-start:auto;background:var(--accent);color:var(--on-accent);border-color:var(--accent)}.transport button:last-child:hover{background:#790d35}.transport button:last-child:active{background:#531632}.mixer input{width:24px;height:24px}.readout{justify-content:space-between}.readout strong{font-size:1.5rem}.working progress{flex:1}.ss-tool [role=alert]{color:#790d35;font-weight:bold}.ss-tool select{padding-inline-end:2.5em}.ss-tool .ss-hint{text-align:center;margin-inline:auto}.ss-tool .example{justify-self:center}.ss-tool [aria-disabled=true]{opacity:1;background:#ac506d}
 @media(max-width:650px){.wordmark{font-size:15px}.wordmark img{width:26px}.transport button:last-child{width:100%}.transport,.readout,.mixer{gap:.5rem}.readout{font-size:15px}}
-.inbox form{display:grid;gap:20px;max-width:44rem;margin-inline:auto;padding:clamp(18px,4vw,40px);border-radius:24px;background:#641339;color:white}
+.inbox form{display:grid;gap:20px;width:100%;max-width:44rem;margin-inline:auto;padding:clamp(18px,4vw,40px);border-radius:24px;background:#641339;color:white}
 .inbox form :is(input,textarea){display:block;background:white;border-radius:10px;padding:14px;width:100%;color:#421027;border:2px solid transparent}
 .inbox form :is(input,textarea):hover{border-color:#bc416f}
 .inbox form :is(input,textarea):focus-visible{outline:3px solid #ffbfaa;outline-offset:3px}
@@ -68,3 +68,6 @@ main .ss-faq,main .ss-faq-item{border:none}main .ss-faq-item{padding:12px 20px;b
 .pageintro.ss-container{padding-block-end:0}
 .pageintro p,.ss-plan.tier,.ss-plan.tier li,.pricing-questions .ss-faq-item,.pricing-questions .ss-faq-item summary,.pricing-questions .ss-faq-answer p{color:#fff3eb}
 .pricing-questions .ss-faq-item summary:is(:hover,:focus-visible){background:#521735;color:#ffcebc}
+
+#composer .ss-field select{padding-inline:16px 40px}
+#composer .ss-field input:not([type=range]){padding-inline:16px}

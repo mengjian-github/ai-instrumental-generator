@@ -30,7 +30,7 @@ export function Player({mix,words:w,remix,interrupt=false,sample=false}:{mix:Mix
   encode(0);setError('')
   try{
    const blob=await wav(buffer,encode),url=URL.createObjectURL(blob),a=document.createElement('a')
-   a.download=`${score.mood}-${score.genre}-${score.bpm}bpm-${score.seconds}s.wav`;a.href=url;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)
+   a.download=`${score.mood}-${score.genre}-${score.bpm}bpm-${score.seconds}s.wav`;a.href=url;a.dataset.shipsiteExport="wav";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)
   }catch{setError(w.downloadError)}finally{encode(null)}
  }
  const time=clock(at)+' / '+clock(length)
