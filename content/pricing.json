@@ -2,40 +2,12 @@
   "title": "AI Instrumental Generator Pricing",
   "description": "Compare free browser composition with Creator and Studio subscriptions for making background music for video and podcasts.",
   "h1": "AI Instrumental Generator Pricing",
-  "heroText": "Make background music for an edit with the free composer, or choose a subscription for recurring production work.",
+  "heroText": "Make background music for an edit with the free composer. Creator and Studio subscriptions are coming soon.",
   "ctas": [
     {
       "label": "Make a free instrumental",
       "href": "/",
       "primary": true
-    },
-    {
-      "label": "Choose Creator monthly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "creator"
-    },
-    {
-      "label": "Choose Creator yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "creator-yearly"
-    },
-    {
-      "label": "Choose Studio monthly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio"
-    },
-    {
-      "label": "Choose Studio yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio-yearly"
     }
   ],
   "sections": [

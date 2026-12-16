@@ -17,7 +17,13 @@
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
+  mood:'Mood',genre:'Genre',duration:'Duration',seconds:'Custom seconds',bpm:'Tempo (BPM)',seed:'Seed',
+  calm:'Calm',bright:'Bright',dark:'Dark',energetic:'Energetic',lofi:'Lo-fi',ambient:'Ambient',house:'House',synthwave:'Synthwave',custom:'Custom',
+  more:'More options',start:'Generate instrumental',hear:'Hear the example',pauseSample:'Pause example',cancel:'Cancel',
+  fixSeconds:'Enter a duration',fixTempo:'Check tempo',secondsError:'Enter 1 to 120 seconds, including decimals.',tempoError:'Enter a tempo from 40 to 240 BPM.',
+  changed:'Settings changed. Generate again to hear this version.',renderError:'Could not render audio. Try a shorter duration or reload the page.',
+  arrange:'Arranging parts',render:'Synthesizing audio',mixing:'Mixing tracks',local:'Composed in your browser using music rules, not a trained model.',
+  skip:'Skip to content',menu:'Menu',contact:'Contact',faq:'Frequently asked questions',
   // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
 } satisfies Record<string, string>;
 
@@ -52,3 +58,11 @@ export function formatNumber(value: number, language: string, options?: Intl.Num
 export function formatPrice(amount: number, currency: string, language: string): string {
   return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
 }
+
+export const playerWords = {
+ play:'Play preview', pause:'Pause preview',export:'Export WAV', seek:'Seek preview',loop:'Seamless loop',mute:'Mute',restore:'Restore tracks',silent:'All tracks are muted. Preview and WAV will be silent.',
+ melody:'Melody',chords:'Chords',bass:'Bass',drums:'Drums',exporting:'Encoding WAV',playError:'Could not play this track. Check your browser audio and try again.',downloadError:'Could not encode this mix. Try a shorter duration.', variation:'Regenerate variation',sample:'Sample track',mix:'Your mix', seconds:'seconds',frames:'frames'
+}
+export const inboxWords={email:'Reply email',message:'Message',send:'Send message',pending:'Sending…',ok:'Message received. We’ll reply by email.',failure:'We couldn’t save your message. Check your email and try again.',empty:'Enter a message first.',contact:'Contact',index:'On this page'}
+export const policy={home:'AI Instrumental Generator',contact:'Send a privacy request',privacy:'Privacy Policy',billing:'Contact billing support',soon:'Coming soon',period:'Billing period'}
+export const priceWords={month:'Monthly',year:'Yearly',soon:'Coming soon'}

@@ -1,29 +1,25 @@
 {
-  "title": "Cookie Policy | AI Instrumental Generator",
-  "description": "See how browser storage relates to free music editing, sign-in and checkout, and how to clear site data.",
+  "title": "Cookie Policy — AI Instrumental Generator",
+  "description": "Cookie Policy for AI Instrumental Generator: data practices, commitments, and how to reach the operator.",
   "h1": "Cookie Policy",
-  "heroText": "You can make an instrumental without signing in. This policy explains what to consider when using account features or clearing site data.",
+  "heroText": "This page states the cookie policy for AI Instrumental Generator. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "site-storage",
-      "title": "Sign-in and checkout",
-      "body": "Sign-in can use browser storage to keep your account session active. A payment service may also use cookies during checkout to keep the payment session together."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "cookie-controls",
-      "title": "Manage browser storage",
-      "body": "Use your browser's site settings to block cookies or clear stored data for this domain. Doing so may sign you out or interrupt checkout."
-    },
-    {
-      "id": "privacy",
-      "title": "Account data",
-      "body": "Read the [Privacy Policy](/privacy/) for information about data sent to the site and how to make a privacy request. AI Instrumental Generator is an independent site run by its owner."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "url": "https://aiinstrumentalgenerator.com/cookies/"
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-16"
   }
 }
