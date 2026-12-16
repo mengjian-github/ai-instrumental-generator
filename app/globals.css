@@ -60,5 +60,11 @@ main .ss-faq,main .ss-faq-item{border:none}main .ss-faq-item{padding:12px 20px;b
 .ss-scroll{overflow:auto}.ss-scroll table{min-width:680px}.ss-plan.tier{background:#74214a;border:0;padding:28px;border-radius:22px}.tier:first-child{background:#8b2655}.tier strong{font-size:1.6rem;font-weight:750;line-height:1.16}.tier h3{font-size:1.3rem;font-weight:bold}.tier ul{display:grid;gap:10px}.tier b,.tier a{margin-top:auto}.tier b{color:#ffcebc}.tier a{background:#ffb5a0;color:#521735;padding:14px;border-radius:12px;text-align:center;font-weight:bold}.tier a:hover{background:#ff9d88}
 .skip{position:absolute;top:12px;left:var(--ss-gutter);z-index:100;background:#fff3eb;color:#591030;border-radius:10px}
 .skip:focus{padding:12px 18px}
-.pageintro.ss-container{max-width:none}
+.pageintro.ss-container{grid-column:feature;inline-size:100%;max-width:none;margin:0}
+@container ss-reading (min-width:60rem){
+ .ss-section.pricing-questions[data-reading]>.ss-container{inline-size:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:var(--space-l-xl);align-items:start}
+}
 .pageintro p{max-width:76ch}
+.pageintro.ss-container{padding-block-end:0}
+.pageintro p,.ss-plan.tier,.ss-plan.tier li,.pricing-questions .ss-faq-item,.pricing-questions .ss-faq-item summary,.pricing-questions .ss-faq-answer p{color:#fff3eb}
+.pricing-questions .ss-faq-item summary:is(:hover,:focus-visible){background:#521735;color:#ffcebc}

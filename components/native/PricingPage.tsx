@@ -11,5 +11,5 @@ export default function PricingPage({content:c,config,route}:NativeRouteProps){
  return <article key={item.title} className="ss-plan tier" data-billing={i===0?undefined:i%2?'month':'year'}><h3>{item.title}</h3><strong>{price}</strong><ul>{details.map(line=><li key={line}>{line}</li>)}</ul>{i===0&&free?<a className="ss-primary" href={free.href}>{free.label}</a>:<b>{priceWords.soon}</b>}</article>
  })}</Plans>:<p>{inline(s.body)}</p>}
  {s.table&&<div className="ss-scroll"><table><thead><tr>{s.table.columns.map(h=><th key={h}>{h}</th>)}</tr></thead><tbody>{s.table.rows.map((r,i)=><tr key={i}>{r.cells.map((cell,j)=><td key={j}>{cell}</td>)}</tr>)}</tbody></table></div>}
- </Section>)}<Section title={priceWords.faq}><Faq items={c.faq??[]}/></Section></main><SiteFooter config={config}/></>
+ </Section>)}<Section className="pricing-questions" title={priceWords.faq}><Faq items={c.faq??[]}/></Section></main><SiteFooter config={config}/></>
 }
