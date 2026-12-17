@@ -65,4 +65,4 @@ export const playerWords = {
 }
 export const inboxWords={email:'Reply email',message:'Message',send:'Send message',pending:'Sending…',ok:'Message received. We’ll reply by email.',failure:'We couldn’t save your message. Check your email and try again.',empty:'Enter a message first.',contact:'Contact',index:'On this page'}
 export const policy={home:'AI Instrumental Generator',contact:'Send a privacy request',privacy:'Privacy Policy',billing:'Contact billing support',soon:'Coming soon',period:'Billing period'}
-export const priceWords={faq:'Pricing questions',month:'Monthly',year:'Yearly',soon:'Coming soon'}
+export const priceWords={faq:'Pricing questions',month:'Monthly',year:'Yearly · Save 17% versus monthly',soon:'Coming soon'}

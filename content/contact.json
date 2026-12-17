@@ -25,6 +25,11 @@
       "id": "support-scope",
       "title": "What we can cover",
       "body": "We can help with the site. We can’t edit recordings or clear music rights for you."
+    },
+    {
+      "id": "back-to-composer",
+      "title": "Back to the composer",
+      "body": "Generate, audition and export your next instrumental in the [composer](/)."
     }
   ],
   "schema": {
