@@ -20,4 +20,4 @@ _(none yet)_
 _(none yet)_
 
 ## Lessons
-_(none yet)_
+- 2026-12-17 · /privacy/ indexability lives in lib/site-config.json routes[].index (sitemap and robots meta both read it); its description must be changed in BOTH lib/site-config.json and content/privacy.json because the content file w — why: Growth task 2026-12-17 made /privacy/ index,follow in production only; editing one file left the old description rendered. Preview noindex comes from NEXT_PUBLIC_BUILD_ENV, never from the route flag. (from run_1146733d-8c2)

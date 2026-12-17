@@ -48,13 +48,13 @@
       "path": "/privacy/",
       "contentKey": "privacy",
       "title": "AI Instrumental Generator | Privacy Policy",
-      "description": "AI Instrumental Generator composes music entirely in your browser. Saved WAVs stay on your device. The site records anonymous job summaries, not your audio.",
-      "index": false,
+      "description": "See what happens to browser compositions, offline files, account email and payment information.",
+      "index": true,
       "canonical": "/privacy/",
       "navLabel": "Privacy",
       "role": "legal",
       "routeArchetype": "legal",
-      "indexPolicy": "noindex",
+      "indexPolicy": "index",
       "routeCompositionRequired": true,
       "compositionIdOrTemplateFamily": "route:/privacy/",
       "coverageMode": "inherited_template",
@@ -70,7 +70,7 @@
       "copyContractRef": "copy:7dea3f8d17800d199834a5f99b0cd633cc583a6c95b7159a4e5ec1f70a5f60fa",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-16"
+      "lastModified": "2026-12-17"
     },
     {
       "path": "/terms/",
