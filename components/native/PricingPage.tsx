@@ -8,7 +8,7 @@ export default function PricingPage({content:c,config,route}:NativeRouteProps){
  {c.sections.map(s=><Section key={s.id} id={s.id} title={s.title}>
  {s.items?<Plans periods={{month:priceWords.month,year:priceWords.year}}>{s.items.map((item,i)=>{
  const [price,...details]=item.body.split(/\. /)
- return <article key={item.title} className="ss-plan tier" data-billing={i===0?undefined:i%2?'month':'year'}><h3>{item.title}</h3><strong>{price}</strong><ul>{details.map(line=><li key={line}>{line}</li>)}</ul>{i===0&&free?<a className="ss-primary" href={free.href}>{free.label}</a>:<b>{priceWords.soon}</b>}</article>
+ return <article key={item.title} className="ss-plan tier" data-featured={i===1||i===2?'':undefined} data-billing={i===0?undefined:i%2?'month':'year'}><h3 className="ss-plan-name">{item.title}{(i===1||i===2)&&<b className="ss-plan-rec">{priceWords.rec}</b>}</h3><strong>{price}</strong><ul>{details.map(line=><li key={line}>{line}</li>)}</ul>{i===0&&free?<a className="ss-primary" href={free.href}>{free.label}</a>:<b>{priceWords.soon}</b>}</article>
  })}</Plans>:<p>{inline(s.body)}</p>}
  {s.table&&<div className="ss-scroll"><table><thead><tr>{s.table.columns.map(h=><th key={h}>{h}</th>)}</tr></thead><tbody>{s.table.rows.map((r,i)=><tr key={i}>{r.cells.map((cell,j)=><td key={j}>{cell}</td>)}</tr>)}</tbody></table></div>}
  </Section>)}<Section className="pricing-questions" title={priceWords.faq}><Faq items={c.faq??[]}/></Section></main><SiteFooter config={config}/></>
