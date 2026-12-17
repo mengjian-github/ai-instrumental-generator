@@ -1,20 +1,23 @@
+import {authConfig,authMe,googleStart,googleCallback,authLogout} from './auth.mjs'
 const json=(v,status=200)=>Response.json(v,{status,headers:{'Cache-Control':'no-store'}})
 const error=(error,status=400)=>json({error},status)
 export async function api(req,env){
  const {pathname:p,origin}=new URL(req.url)
  if(req.method==='GET'){
  switch(p){
- case '/api/auth/config':return json({enabled:false,google:false,providers:[]})
- case '/api/auth/me':return json({user:null})
+ case '/api/auth/config':return authConfig(env)
+ case '/api/auth/me':return authMe(req,env)
  case '/api/pay/status':return json({keysBound:false,mode:'test',project:env.SHIPSITE_PROJECT_ID,products:[]})
  case '/api/pay/plan':return json({tier:'free',status:'free',billing_period:null,remaining:0,reset_at:null,paid_access:false,limits:{recipes:0,versions:0,enhanced_monthly:0,batch_lengths:0}})
- case '/api/auth/google/start':case '/api/auth/google/callback':case '/api/pay/return':return Response.redirect(origin+'/',303)
+ case '/api/auth/google/start':return googleStart(req,env)
+ case '/api/auth/google/callback':return googleCallback(req,env)
+ case '/api/pay/return':return Response.redirect(origin+'/',303)
  case '/api/pay/checkout':case '/api/pay/portal':return Response.redirect(origin+'/pricing/',303)
  default:return error('not_found',404)
  }}
  if(req.method!=='POST')return error('method',405)
  if(req.headers.get('origin')&&req.headers.get('origin')!==origin)return error('invalid_origin',403)
- if(p==='/api/auth/logout')return json({ok:true})
+ if(p==='/api/auth/logout')return authLogout(req,env)
  if(p==='/api/workflow/tasks')return error('authentication_required',401)
  if(p==='/api/pay/webhook')return error('invalid_signature')
  if(Number(req.headers.get('content-length'))>24000)return error('payload_too_large',413)

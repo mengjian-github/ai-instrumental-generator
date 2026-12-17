@@ -14,10 +14,12 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
+- 2026-12-17 · Google sign-in is wired in backend/auth.mjs (start/callback/me/logout/config, D1 sessions) and GOOGLE_CLIENT_ID/SECRET are on both Workers, but there is no visible sign-in entry: the site is free-first and a repair never — why: free-first is the one rule the build check/QA follow (no data-shipsite-google-login control, no /sign-in/ or /account/ routes). Production's live /api/auth/google/start still 303s home until that release; the dev Worker proves the new flow. (from run_2809bbf1-998)
 - 2026-12-16 · 首页示例只在主动试听后出现，不改用户参数；成品图必须从当前混音峰值绘制。 — why: 用户要核对剪辑落点，固定示意波形无法反映静音、换版与实际文件。 (from run_1d655208-e38-design)
 
 ## Open issues
 _(none yet)_
 
 ## Lessons
+- 2026-12-17 · Verify Google id_tokens via oauth2.googleapis.com/tokeninfo (Google checks the signature; the Worker checks iss/aud/exp/nonce), never local JWKS: www.googleapis.com is outside this site's approved backend contract and op — why: The backend floor rejects www.googleapis.com, and Google's own auth client libraries fetch JWKS from that same unapproved host. tokeninfo is Google's documented validation endpoint on an approved host (probed live: 400 invalid_token for a forged token). (from run_2809bbf1-998)
 - 2026-12-17 · /privacy/ indexability lives in lib/site-config.json routes[].index (sitemap and robots meta both read it); its description must be changed in BOTH lib/site-config.json and content/privacy.json because the content file w — why: Growth task 2026-12-17 made /privacy/ index,follow in production only; editing one file left the old description rendered. Preview noindex comes from NEXT_PUBLIC_BUILD_ENV, never from the route flag. (from run_1146733d-8c2)
