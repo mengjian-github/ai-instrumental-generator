@@ -4,7 +4,7 @@ import {type Mix,type Score,parts,rate,wav} from './score'
 import type {playerWords} from '@/lib/ui-strings'
 
 function clock(t:number){return `${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`}
-export function Player({mix,words:w,remix,interrupt=false,sample=false}:{mix:Mix;words:typeof playerWords;remix?:(s:Score)=>void;interrupt?:boolean;sample?:boolean}){
+export function Player({mix,words:w,remix,variation,interrupt=false,sample=false}:{mix:Mix;words:typeof playerWords;remix?:(s:Score)=>void;variation?:()=>void;interrupt?:boolean;sample?:boolean}){
  const {score,buffer,peaks}=mix
  const ctx=useRef<AudioContext|null>(null),source=useRef<AudioBufferSourceNode|null>(null),base=useRef(0)
  const [playing,setPlaying]=useState(false),[at,setAt]=useState(0),[encoding,encode]=useState<number|null>(null),[error,setError]=useState('')
@@ -42,6 +42,7 @@ export function Player({mix,words:w,remix,interrupt=false,sample=false}:{mix:Mix
   </div>
   <div className="transport">
    <button type="button" aria-pressed={playing} onClick={()=>{if(playing){halt();setPlaying(false)}else start(at>=length?0:at)}}>{playing?w.pause:w.play}</button><output>{time}</output>
+   {variation&&<button className="quiet variation" type="button" onClick={variation}>{w.variation}</button>}
    {!sample&&<button type="button" disabled={encoding!==null} onClick={download}>{encoding===null?w.export:`${w.exporting} ${encoding}%`}</button>}
   </div>
   {error&&<p role="alert">{error}</p>}
