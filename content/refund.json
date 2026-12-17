@@ -11,8 +11,8 @@
       "body": "The composer and WAV downloads are free. There is no subscription to cancel today. If you see a charge you believe came from this site, send the charge date and receipt reference through the contact form. Never include card details.",
       "items": [
         {
-          "title": "Unused allowance",
-          "body": "For a paid plan, ask for a full refund within 14 days of a charge if you have not used the allowance it covers. Used periods or allowances are not refundable unless required by law."
+          "title": "Plans paid before launch",
+          "body": "Creator and Studio are not on sale yet. When they open, a plan paid for before it is ready carries the delivery date shown at checkout. If it is not delivered by that date, you get a full refund and renewal stops."
         },
         {
           "title": "Service failure",
@@ -20,7 +20,7 @@
         },
         {
           "title": "Billing and cancellation",
-          "body": "A hosted payment provider shows the price and tax before payment. We never see or store your card details. Subscriptions bill in advance and renew until cancelled. Cancel anytime from your account to stop future charges and keep access until the paid period ends."
+          "body": "A hosted payment provider shows the price and tax before payment. We never see or store your card details. Subscriptions bill in advance and renew until cancelled. Cancel anytime before your next renewal to stop future charges; you keep access until the paid period ends, and cancelling never deletes files you already downloaded."
         }
       ]
     },

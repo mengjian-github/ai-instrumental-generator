@@ -38,7 +38,7 @@ export async function api(req,env){
   query(`INSERT INTO inbox_guard(id,fingerprint,digest,ts)
     SELECT ?,?,?,? WHERE NOT EXISTS (SELECT 1 FROM inbox_guard WHERE digest=? AND ts>?)
     AND (SELECT COUNT(*) FROM inbox_guard WHERE fingerprint=? AND ts>?)<5
-    AND (SELECT COUNT(*) FROM inbox_guard WHERE fingerprint=?)<20`,id,fingerprint,digest,ts,digest,ts-300000,fingerprint,ts-600000,fingerprint),
+    AND (SELECT COUNT(*) FROM inbox_guard WHERE fingerprint=?)<100`,id,fingerprint,digest,ts,digest,ts-300000,fingerprint,ts-600000,fingerprint),
   query('INSERT INTO shipsite_contact_messages(id,path,payload,created_at) SELECT id,?,?,? FROM inbox_guard WHERE id=?','/contact/',payload,now,id)
  ])
  if(!duplicates.results.length&&!guard.meta.changes)return error('rate_limited',429)
@@ -47,9 +47,11 @@ export async function api(req,env){
  if(p==='/api/_site/events'){
  const {path,name,props}=data
  if(typeof name!=='string'||!/^[a-z_]{2,48}$/.test(name)||['purchase','checkout_started','refund'].includes(name))return error('invalid_event')
- const clean=Object.fromEntries(Object.entries(props||{}).filter(([k,v])=>/^(retry|probe|reason|tool|capability|operation|plan|tier|where|moment|plan_id|offer_id|offer|product|experiment|variant|error|duration_ms|format|source|status|step|value|count)$/.test(k)&&['string','number','boolean'].includes(typeof v)&&String(v).length<120))
+ const clean=Object.fromEntries(Object.entries(props||{}).filter(([k,v])=>/^(retry|probe|reason|tool|capability|operation|plan|tier|where|moment|plan_id|offer_id|offer|product|experiment|variant|error|duration_ms|format|source|status|step|value|count|entrance|referrer|utm_source|utm_medium|utm_campaign|attempt_id|sample_code)$/.test(k)&&['string','number','boolean'].includes(typeof v)&&String(v).length<120))
  if(req.headers.has('x-shipsite-probe'))clean.probe=true
- await env.DB.prepare('INSERT INTO shipsite_events(id,name,path,props,sid,occurred_at) VALUES(?,?,?,?,?,?)').bind(crypto.randomUUID(),name,/^\/[a-z/]{0,60}$/.test(path)?path:'/',JSON.stringify(clean),'',now).run()
+ const id='evt_'+Array.from(crypto.getRandomValues(new Uint8Array(8)),n=>n.toString(16).padStart(2,'0')).join('')
+ const sid=typeof data.sid==='string'?data.sid.slice(0,64):''
+ await env.DB.prepare('INSERT INTO shipsite_events(id,name,path,props,sid,occurred_at) VALUES(?,?,?,?,?,?)').bind(id,name,/^\/[a-z/]{0,60}$/.test(path)?path:'/',JSON.stringify(clean),sid,now).run()
  return json({ok:true})
  }
  return error('not_found',404)
