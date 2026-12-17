@@ -119,7 +119,7 @@
         "name": "When does a subscription renew?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "It renews at the end of the billing period you chose unless you cancel. Check the total and billing interval at checkout before confirming."
+          "text": "No subscription is sold today, so there is nothing to renew. When Creator and Studio launch, a plan will renew at the end of the billing period you choose unless you cancel, and checkout will show the total and billing interval before you confirm."
         }
       },
       {
@@ -127,7 +127,7 @@
         "name": "How do I stop renewal?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Cancel before your next renewal to avoid the next charge. If you need help finding the subscription, use the billing contact form."
+          "text": "There is no active subscription to stop today. When paid plans launch, you will cancel before your next renewal to avoid the next charge; the billing contact form will help if you need it."
         }
       },
       {

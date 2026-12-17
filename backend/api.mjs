@@ -30,15 +30,17 @@ export async function api(req,env){
  const id='msg_'+crypto.randomUUID().replaceAll('-','').slice(0,16),ts=Date.now()
  const payload=JSON.stringify({name:name.trim(),email:email.toLowerCase(),message:message.trim()})
  const hash=async s=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))),n=>n.toString(16).padStart(2,'0')).join('')
- const fingerprint=await hash(req.headers.get('cf-connecting-ip')||'local'),digest=await hash(payload)
+ const ip=req.headers.get('cf-connecting-ip')||'local',fingerprint=await hash(ip+'|'+email.toLowerCase()),iphash=await hash(ip),digest=await hash(payload)
  const query=(sql,...values)=>env.DB.prepare(sql).bind(...values)
  const [,duplicates,guard]=await env.DB.batch([
   query('DELETE FROM inbox_guard WHERE ts<=?',ts-86400000),
   query('SELECT 1 FROM inbox_guard WHERE digest=? AND ts>? LIMIT 1',digest,ts-300000),
-  query(`INSERT INTO inbox_guard(id,fingerprint,digest,ts)
-    SELECT ?,?,?,? WHERE NOT EXISTS (SELECT 1 FROM inbox_guard WHERE digest=? AND ts>?)
+  query(`INSERT INTO inbox_guard(id,fingerprint,ip,digest,ts)
+    SELECT ?,?,?,?,? WHERE NOT EXISTS (SELECT 1 FROM inbox_guard WHERE digest=? AND ts>?)
     AND (SELECT COUNT(*) FROM inbox_guard WHERE fingerprint=? AND ts>?)<5
-    AND (SELECT COUNT(*) FROM inbox_guard WHERE fingerprint=?)<20`,id,fingerprint,digest,ts,digest,ts-300000,fingerprint,ts-600000,fingerprint),
+    AND (SELECT COUNT(*) FROM inbox_guard WHERE fingerprint=?)<20
+    AND (SELECT COUNT(*) FROM inbox_guard WHERE ip=? AND ts>?)<10
+    AND (SELECT COUNT(*) FROM inbox_guard WHERE ip=?)<50`,id,fingerprint,iphash,digest,ts,digest,ts-300000,fingerprint,ts-600000,fingerprint,iphash,ts-600000,iphash),
   query('INSERT INTO shipsite_contact_messages(id,path,payload,created_at) SELECT id,?,?,? FROM inbox_guard WHERE id=?','/contact/',payload,now,id)
  ])
  if(!duplicates.results.length&&!guard.meta.changes)return error('rate_limited',429)

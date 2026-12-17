@@ -23,6 +23,8 @@ const primary = {
   fixSeconds:'Enter a duration',fixTempo:'Check tempo',secondsError:'Enter 1 to 120 seconds, including decimals.',tempoError:'Enter a tempo from 40 to 240 BPM.',
   changed:'Settings changed. Generate again to hear this version.',renderError:'Could not render audio. Try a shorter duration or reload the page.',
   arrange:'Arranging parts',render:'Synthesizing audio',mixing:'Mixing tracks',local:'Composed in your browser using music rules, not a trained model.',offline:'Ready for offline use.',
+  sampleParams:'Example settings: Bright mood, Lo-fi genre, 30 seconds, 96 BPM, seed “cut”.',
+  feedback:'Made a mix you like? Share what worked through the contact page.',
   skip:'Skip to content',menu:'Menu',contact:'Contact',faq:'Frequently asked questions',
   // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
 } satisfies Record<string, string>;
