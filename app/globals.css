@@ -126,3 +126,10 @@ main .ss-faq,main .ss-faq-item{border:none}main .ss-faq-item{padding:12px 20px;b
  #composer .mixer{display:flex;gap:var(--space-2xs) var(--space-m);justify-content:center}
  #composer .mixer p{flex-basis:100%;text-align:center}
 }
+
+/* Recommended badge beside a tier name: PricingPage renders .ss-plan-rec inside
+   .ss-plan-name; the kit frames the featured card, this pill names it in the
+   pricing palette (peach on plum, like the tier's own emphasis). */
+.ss-plan-name > .ss-plan-rec{display:inline-block;margin-inline-start:var(--space-2xs);padding:0 var(--space-2xs);border-radius:999px;background:#ffcebc;color:#521735;font-size:var(--step--1);font-weight:600;line-height:1.6;vertical-align:middle}
+/* The feedback invite under a finished mix reads as a link in the tool's accent. */
+.compose-result .ss-hint a{color:var(--accent,currentColor);text-decoration:underline;text-underline-offset:2px}

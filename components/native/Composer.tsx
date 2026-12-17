@@ -65,9 +65,9 @@ export function Composer({w,words,title}:{w:UiStrings;words:typeof playerWords;t
   <details className="ss-tool-more" ref={more}><summary>{w.more}</summary><Fields className="compose-tuning">{field('bpm')}{field('seed')}</Fields></details>
   {busy?<div className="working"><strong role="status">{stage} {progress}%</strong><progress max={100} value={progress} aria-label={stage}/><button type="button" className="quiet" onClick={()=>job.current?.abort()}>{w.cancel}</button></div>:mix?null:<PrimaryAction data-tool-primary data-tool-run="compose" aria-disabled={invalidTempo||invalidTime} onClick={()=>generate()}>{invalidTime?w.fixSeconds:invalidTempo?w.fixTempo:w.start}</PrimaryAction>}
   {error&&<p role="alert">{error}</p>}{dirty&&<p role="status">{w.changed}</p>}
-  {mix&&<div ref={out}><Player key={revision} mix={mix} words={words} remix={generate} interrupt={sample} variation={()=>generate({...mix.score,seed:newSeed()})}/></div>}
+  {mix&&<div ref={out} className="compose-result"><Player key={revision} mix={mix} words={words} remix={generate} interrupt={sample} variation={()=>generate({...mix.score,seed:newSeed()})}/><p className="ss-hint">{w.feedback} <a href="/contact/">{w.feedbackLink}</a></p></div>}
   {!busy&&!mix&&!example&&<button id="example" data-shipsite-sample="" className="quiet example" type="button" onClick={()=>generate({mood:'bright',genre:'lofi',seconds:'30',bpm:96,seed:'cut',muted:[],loop:false},true)}>▶ {w.hear}</button>}
-  {example&&<Player sample mix={example} words={{...words,play:w.hear,pause:w.pauseSample}}/>}
+  {example&&<><Player sample mix={example} words={{...words,play:w.hear,pause:w.pauseSample}}/><p className="ss-hint">{w.sampleRecipe}</p></>}
   {!mix&&!example&&<p className="ss-hint">{w.local}{cached&&` ${w.offline}`}</p>}
  </ToolFrame></div>
 }

@@ -38,7 +38,7 @@ export async function api(req,env){
   query(`INSERT INTO inbox_guard(id,fingerprint,digest,ts)
     SELECT ?,?,?,? WHERE NOT EXISTS (SELECT 1 FROM inbox_guard WHERE digest=? AND ts>?)
     AND (SELECT COUNT(*) FROM inbox_guard WHERE fingerprint=? AND ts>?)<5
-    AND (SELECT COUNT(*) FROM inbox_guard WHERE fingerprint=?)<20`,id,fingerprint,digest,ts,digest,ts-300000,fingerprint,ts-600000,fingerprint),
+    AND (SELECT COUNT(*) FROM inbox_guard WHERE fingerprint=?)<100`,id,fingerprint,digest,ts,digest,ts-300000,fingerprint,ts-600000,fingerprint),
   query('INSERT INTO shipsite_contact_messages(id,path,payload,created_at) SELECT id,?,?,? FROM inbox_guard WHERE id=?','/contact/',payload,now,id)
  ])
  if(!duplicates.results.length&&!guard.meta.changes)return error('rate_limited',429)
