@@ -32,8 +32,6 @@
     },
     {
       "id": "edit-and-export",
-      "title": "Listen before you export",
-      "body": "The waveform shows peaks in the current mix. Use it to find a loud passage, then play the preview to hear what’s making that peak. A prominent melody can draw the ear even when the drums look louder.",
       "steps": [
         {
           "title": "Strip back the mix",
@@ -41,11 +39,11 @@
         },
         {
           "title": "Compare another take",
-          "body": "Regenerate variation keeps the musical direction but changes the seed that guides the notes and rhythms. Write down a favorite seed from More options along with the other settings before you move on."
+          "body": "In the AI instrumental maker above, choose a mood, a genre and 15 seconds. Compose a take and note its seed under More options. Listen to the first five seconds. Choose Regenerate variation and leave every other setting unchanged. Which opening melody can you hum after one listen? To hear your pick again, enter its seed in the AI instrumental creator with the same settings and compose again."
         },
         {
-          "title": "Check the join",
-          "body": "Turn on Seamless loop for a repeating bed. Listen through several repeats and count the beat across the join. A transition can feel rushed even when you don’t hear a click."
+          "title": "Check the join: fit a loop to a 15-second cut",
+          "body": "In the AI background music generator above, choose 15 seconds and set Tempo to 96 BPM under More options. Select Generate instrumental, turn on Seamless loop and play the preview twice through. Count six groups of four beats. Does the next “one” land right on your tap, or do you have to rush or wait?"
         },
         {
           "title": "Take the current mix",
