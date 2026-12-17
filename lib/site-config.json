@@ -1000,8 +1000,10 @@
       "google_sign_in"
     ]
   },
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-TP2K143009",
+    "clarity": "zu88b1kkf8",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "aiinstrumentalgenerator.com"
