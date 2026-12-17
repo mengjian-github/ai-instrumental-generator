@@ -993,6 +993,7 @@
     }
   ],
   "footerNote": "Keep a copy of your WAV with your edit.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1000,10 +1001,10 @@
       "google_sign_in"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-TP2K143009",
     "clarity": "zu88b1kkf8",
+    "gtm": "GTM-5MGHLMW4",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "aiinstrumentalgenerator.com"
