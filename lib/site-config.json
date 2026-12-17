@@ -994,6 +994,7 @@
   ],
   "footerNote": "Keep a copy of your WAV with your edit.",
   "attribution": false,
+  "contactEmail": "hello@aiinstrumentalgenerator.com",
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [

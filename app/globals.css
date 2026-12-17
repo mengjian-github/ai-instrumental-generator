@@ -69,5 +69,60 @@ main .ss-faq,main .ss-faq-item{border:none}main .ss-faq-item{padding:12px 20px;b
 .pageintro p,.ss-plan.tier,.ss-plan.tier li,.pricing-questions .ss-faq-item,.pricing-questions .ss-faq-item summary,.pricing-questions .ss-faq-answer p{color:#fff3eb}
 .pricing-questions .ss-faq-item summary:is(:hover,:focus-visible){background:#521735;color:#ffcebc}
 
-#composer .ss-field select{padding-inline:16px 40px}
-#composer .ss-field input:not([type=range]){padding-inline:16px}
+/* One set of choices, with the optional settings and current action below. */
+#composer .ss-hero-head h1{font-size:clamp(1.35rem,6.3vw,3.55rem);font-weight:750;letter-spacing:-.05em;line-height:1.12}
+#composer .ss-hero-intro{grid-column:feature;align-items:center;text-align:center}
+#composer .ss-hero-intro p{max-inline-size:66ch;text-wrap:balance}
+#composer .ss-tool{
+ --surface:#ffe4e8;
+ background:var(--surface);border-color:#f8c0ce;
+ display:flex;flex-direction:column;align-items:stretch;gap:var(--space-xs-s);
+ padding:var(--space-m-l) var(--space-s-l)
+}
+#composer .ss-fields{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--ss-related);align-items:start}
+#composer .ss-field{display:flex;flex-direction:column;align-items:stretch;grid-column:auto;gap:var(--space-3xs);min-inline-size:0}
+#composer .ss-field-label{font-weight:700}
+#composer .ss-field :is(input,select){padding-inline:var(--space-s);min-block-size:3.1rem;background-color:#fffafa}
+#composer .ss-field select{padding-inline-end:2.5rem}
+#composer .ss-field :is(input,select):hover{border-color:var(--accent);background-color:#fff}
+#composer .ss-field-control [role=alert]{display:block;margin-block-start:var(--space-2xs);font-size:var(--step--1)}
+#composer .ss-tool-more{margin:0}
+#composer .ss-tool-more summary{display:flex;align-items:center;justify-content:center;gap:var(--space-2xs);inline-size:fit-content;margin-inline:auto;padding-inline:var(--space-xs);border-radius:.6rem;text-decoration:none;color:#702344}
+#composer .ss-tool-more summary::after{content:"";inline-size:.52em;block-size:.52em;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-.1em) rotate(45deg)}
+#composer .ss-tool-more[open] summary::after{transform:translateY(.1em) rotate(225deg)}
+#composer .ss-tool-more summary:active{color:#fff5f7}
+#composer .compose-tuning{padding-block:var(--space-xs) var(--space-2xs)}
+#composer .ss-action{align-items:center;text-align:center;margin:0}
+#composer .ss-action .ss-primary{inline-size:min(100%,21rem);padding-inline:var(--space-s);min-block-size:3.6rem}
+#composer :is(.example,.variation){inline-size:fit-content;padding-inline:var(--space-xs);border-radius:.6rem;color:#702344}
+#composer :is(.example,.variation):active{color:#fff5f7}
+#composer .example{align-self:center}
+#composer :is(.ss-hint,[role=status]){margin:0 auto;text-align:center;text-wrap:balance;color:#65384a}
+#composer .working{justify-content:center}
+#composer .working progress{min-inline-size:0;max-inline-size:21rem}
+#composer .listen{border-block-start:1px solid #c58498;padding-block-start:var(--space-s);gap:var(--space-xs-s)}
+#composer .readout{gap:var(--space-3xs) var(--space-s);color:#65384a;font-size:var(--step--1)}
+#composer .readout strong{color:var(--text);font-size:var(--step-1)}
+#composer .transport{display:grid;grid-template-columns:auto 1fr;gap:var(--space-xs);align-items:center}
+#composer .transport button{min-block-size:3rem}
+#composer .transport .variation{border:0;justify-self:center}
+#composer .transport [aria-pressed]{justify-self:start;font-size:var(--step-0)}
+#composer .transport output{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:end}
+#composer .transport > button:nth-of-type(n+2){grid-column:1 / -1}
+#composer .transport > button:last-child{width:100%}
+#composer .mixer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3xs) var(--space-2xs);font-size:var(--step--1)}
+#composer .mixer label{min-inline-size:0;overflow-wrap:anywhere}
+#composer .mixer input{flex:none;inline-size:1.2rem;block-size:1.2rem}
+#composer .mixer label:last-of-type,#composer .mixer p{grid-column:1 / -1}
+@container ss-tool (min-width:40rem){
+ #composer .compose-choices{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #composer .compose-choices .ss-field:has(#seconds){grid-column:2}
+ #composer .compose-tuning{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #composer .ss-field :is(input,select){min-block-size:3.5rem}
+ #composer .transport{grid-template-columns:auto 1fr auto auto}
+ #composer .transport output{text-align:start}
+ #composer .transport > button:nth-of-type(n+2){grid-column:auto}
+ #composer .transport > button:last-child{width:auto}
+ #composer .mixer{display:flex;gap:var(--space-2xs) var(--space-m);justify-content:center}
+ #composer .mixer p{flex-basis:100%;text-align:center}
+}
