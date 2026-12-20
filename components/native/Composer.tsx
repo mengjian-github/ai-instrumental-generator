@@ -9,8 +9,8 @@ const presets={mood:['calm','bright','dark','energetic'],genre:['lofi','ambient'
 const initial={mood:'calm',genre:'lofi',duration:'30',seconds:'',bpm:'90',seed:''}
 type Key=keyof typeof initial
 function newSeed(){return crypto.randomUUID().slice(0,8)}
-export function Composer({w,words,title}:{w:UiStrings;words:typeof playerWords;title:string}){
- const [form,setForm]=useState(initial),[mix,setMix]=useState<Mix|null>(null),[revision,setRevision]=useState(0)
+export function Composer({w,words,title,preset}:{w:UiStrings;words:typeof playerWords;title:string;preset?:Partial<typeof initial>}){
+ const [form,setForm]=useState({...initial,...preset}),[mix,setMix]=useState<Mix|null>(null),[revision,setRevision]=useState(0)
  const [progress,setProgress]=useState<number|null>(null),[error,setError]=useState(''),[dirty,setDirty]=useState(false)
  const [sample,setSample]=useState(false),[example,setExample]=useState<Mix|null>(null)
  const job=useRef<AbortController|null>(null),more=useRef<HTMLDetailsElement>(null),out=useRef<HTMLDivElement>(null)

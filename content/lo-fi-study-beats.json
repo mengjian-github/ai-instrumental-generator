@@ -1,0 +1,88 @@
+{
+  "title": "Lo-fi Study Beats — Free and Loopable in Your Browser",
+  "description": "Make free lo-fi study beats in your browser — calm, vocal-free loops that play while you study or read. No sign-in; export a WAV when one fits.",
+  "h1": "Free lo-fi study beats you can loop in your browser",
+  "heroText": "Calm, vocal-free instrumental beats that loop right in the browser while you study or read. Each beat is a short composed loop that repeats cleanly — not a streamed playlist, and no track with vocals to skip.",
+  "ctas": [
+    {
+      "label": "Make a study beat",
+      "href": "/lo-fi-study-beats/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-the-music-is-made",
+      "title": "How the music is made",
+      "body": "Every beat is composed in your browser by musical rules — chords, bass, drums and melody written together into a short form. There is no trained model and no vocal track at any point: what you hear is instrumental from the first note to the loop's end."
+    },
+    {
+      "id": "recipe",
+      "title": "The recipe for a study beat",
+      "body": "Open the [generator](/) and set it up in a minute:",
+      "items": [
+        {
+          "title": "Mood Calm, Genre Lo-fi",
+          "body": "These two choices set the relaxed harmonic bed and the laid-back rhythm lo-fi is known for."
+        },
+        {
+          "title": "Length 15 or 30 seconds",
+          "body": "Short loops repeat without drawing attention to themselves — ideal background music for reading."
+        },
+        {
+          "title": "More options → Tempo 75–90 BPM",
+          "body": "Any tempo inside the tool's 40–240 range works; this slower band keeps the pace out of the way."
+        },
+        {
+          "title": "Turn on Seamless loop",
+          "body": "With this on, the beat wraps back to its start instead of stopping."
+        }
+      ]
+    },
+    {
+      "id": "free-and-local",
+      "title": "Free, and it stays on your device",
+      "body": "No sign-in, no upload, no paid credits. Generation, playback and WAV export all run locally in your browser, with zero server metering — nothing about your study session leaves the page."
+    },
+    {
+      "id": "study-session-tips",
+      "title": "Tune it to the session",
+      "body": "Two adjustments make a beat sit better under reading:",
+      "items": [
+        {
+          "title": "Mute the Drums track",
+          "body": "A softer bed with drums silenced stays out of the way during dense reading, and you can unmute them for lighter work."
+        },
+        {
+          "title": "Regenerate variation",
+          "body": "Use Regenerate variation until a fresh melody or chord progression fits the mood of the session."
+        }
+      ]
+    },
+    {
+      "id": "check-the-loop-join",
+      "title": "Check the join",
+      "body": "Play the preview twice through and listen to the boundary where the loop wraps. The engine writes a smoothed join, so the repeat lands without a click or a pause — but your ears are the final check."
+    },
+    {
+      "id": "keep-the-music",
+      "title": "Keep the music playing",
+      "body": "For a session at the desk, leave the tab open with Seamless loop on and let it repeat. To listen offline — on a walk, on another device — Export WAV (stereo, 48 kHz) and keep the file."
+    },
+    {
+      "id": "back-to-the-beats",
+      "title": "Back to the beats",
+      "body": "Regenerate a fresh study beat in the [generator on this page](/lo-fi-study-beats/) whenever the session needs new background music."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I use these beats while reading as well as studying?",
+      "answer": "Yes — the loops are calm and vocal-free, so they work as background for reading, writing or revision. Muting the Drums track makes an even softer bed when you need maximum focus."
+    },
+    {
+      "question": "Do the beats keep looping if I lose my internet connection?",
+      "answer": "Yes. Generation, playback and export all run locally in the browser, so an open tab keeps playing without a connection."
+    }
+  ]
+}

@@ -208,6 +208,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-16"
+    },
+    {
+      "path": "/lo-fi-study-beats/",
+      "contentKey": "lo-fi-study-beats",
+      "role": "tool_adjacent",
+      "title": "Lo-fi Study Beats — Free and Loopable in Your Browser",
+      "description": "Make free lo-fi study beats in your browser — calm, vocal-free loops that play while you study or read. No sign-in; export a WAV when one fits.",
+      "index": true,
+      "navLabel": "Study beats",
+      "lastModified": "2026-12-20",
+      "canonical": "/lo-fi-study-beats/"
     }
   ],
   "nav": [
@@ -218,6 +229,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "Study beats",
+      "href": "/lo-fi-study-beats/"
     }
   ],
   "navGroups": [],
@@ -967,6 +982,10 @@
         {
           "label": "Contact",
           "href": "/contact/"
+        },
+        {
+          "label": "Study beats",
+          "href": "/lo-fi-study-beats/"
         }
       ]
     },
