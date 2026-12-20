@@ -2,7 +2,58 @@
   "title": "AI Instrumental Generator — Free Music for Your Edit",
   "description": "AI Instrumental Generator makes free background music with no vocals. Hear a complete example, compose to your runtime, and export a WAV.",
   "h1": "AI Instrumental Generator",
-  "heroText": "AI Instrumental Generator makes instrumental music for videos and podcasts. Compose and export one track at a time for free, without signing in. The example is a complete piece made with the same composer.",
+  "heroText": "Type in your mood, genre and length, preview the loop, and export a WAV. Free, no account, right in your browser.",
+  "intro": {
+    "id": "what-it-does",
+    "title": "What an AI instrumental generator does",
+    "body": "An AI instrumental generator composes an original, vocal-free track from the brief you enter: pick a mood, a genre and a length in seconds, and it hands you a background cue sized to your edit, ready to export as a WAV. That makes it an AI instrumental maker and a background music generator in one: the same composer writes loops that sit under narration or drive a montage."
+  },
+  "example": {
+    "id": "prompt-to-loop",
+    "title": "An original example: from prompt to finished loop",
+    "body": "Everything below happens in the composer at the top of this page. The settings are exact, so you can reproduce the same loop and hear it for yourself.",
+    "steps": [
+      {
+        "title": "Enter the prompt as settings",
+        "body": "Set Mood to Calm, Genre to Lo-fi and Duration to 15 seconds. Open More options and set Tempo to 96 BPM, then leave Seed empty so the composer writes a fresh one for you."
+      },
+      {
+        "title": "Compose and note the seed",
+        "body": "Press Generate instrumental. When the mix appears, open More options again: the seed you used is in the box, for example 7f3k9q2m. That seed, not a stored file, is what makes this take original and repeatable."
+      },
+      {
+        "title": "Hear it as a loop",
+        "body": "Tick Seamless loop under Your mix and let the preview run twice. At 96 BPM, fifteen seconds is six groups of four beats, so each pass should land back on the downbeat without a stumble."
+      },
+      {
+        "title": "Rebuild the same take",
+        "body": "Keep Mood, Genre, Duration and Tempo, enter the noted seed and compose again. The melody, bass and drums return note for note. Change only the seed and the composer writes a different original cue."
+      }
+    ]
+  },
+  "verify": {
+    "id": "verify-it-yourself",
+    "title": "How to verify the result yourself",
+    "body": "Trust the file, not the promise: every claim above can be checked with the mix you just made and any free audio editor.",
+    "steps": [
+      {
+        "title": "Count the loop join",
+        "body": "With Seamless loop on, tap a steady beat from the first downbeat through the second pass. If your tap and the music stay together, the join is clean at your tempo."
+      },
+      {
+        "title": "Check the mutes in the export",
+        "body": "Mute the drums, export the WAV and open it in Audacity or any editor: the drum track is genuinely absent from the file, not just turned down."
+      },
+      {
+        "title": "Measure the length",
+        "body": "A 15-second file at 48 kHz stereo holds 720,000 samples per channel, shown as frames next to the player. Compare that number with what your editor reports for the download."
+      },
+      {
+        "title": "Prove the composer is original",
+        "body": "Enter a seed you have never used and compose. A new melody over the same chord rules shows the engine is writing the music, not replaying a sample pack."
+      }
+    ]
+  },
   "ctas": [
     {
       "label": "Hear the example",

@@ -72,6 +72,9 @@ export type PageContent = {
   h1: string;
   heroText: string;
   ctas: PageCta[];
+  intro?: PageSection;
+  example?: PageSection;
+  verify?: PageSection;
   sections: PageSection[];
   faq?: { question: string; answer: string }[];
   schema?: Record<string, unknown>;
@@ -177,6 +180,25 @@ export function sanitizePageContent(page: PageContent): PageContent {
     eyebrow: page.eyebrow ? sanitizeHeading(page.eyebrow) : page.eyebrow,
     h1: sanitizeHeading(page.h1),
     heroText: sanitizeProse(page.heroText),
+    intro: page.intro
+      ? { ...page.intro, title: sanitizeHeading(page.intro.title), body: sanitizeProse(page.intro.body) }
+      : page.intro,
+    example: page.example
+      ? {
+          ...page.example,
+          title: sanitizeHeading(page.example.title),
+          body: sanitizeProse(page.example.body),
+          steps: page.example.steps?.map((step) => ({ ...step, title: sanitizeHeading(step.title), body: sanitizeProse(step.body) })),
+        }
+      : page.example,
+    verify: page.verify
+      ? {
+          ...page.verify,
+          title: sanitizeHeading(page.verify.title),
+          body: sanitizeProse(page.verify.body),
+          steps: page.verify.steps?.map((step) => ({ ...step, title: sanitizeHeading(step.title), body: sanitizeProse(step.body) })),
+        }
+      : page.verify,
     sections: (page.sections ?? []).map((section) => ({
       ...section,
       title: sanitizeHeading(section.title) || "Overview",
