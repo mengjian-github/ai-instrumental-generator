@@ -3,54 +3,49 @@
   "description": "AI Instrumental Generator makes free background music with no vocals. Hear a complete example, compose to your runtime, and export a WAV.",
   "h1": "AI Instrumental Generator",
   "heroText": "Type in your mood, genre and length, preview the loop, and export a WAV. Free, no account, right in your browser.",
-  "intro": {
-    "id": "what-it-does",
-    "title": "What an AI instrumental generator does",
-    "body": "An AI instrumental generator composes an original, vocal-free track from the brief you enter: pick a mood, a genre and a length in seconds, and it hands you a background cue sized to your edit, ready to export as a WAV. That makes it an AI instrumental maker and a background music generator in one: the same composer writes loops that sit under narration or drive a montage."
-  },
   "example": {
     "id": "prompt-to-loop",
     "title": "An original example: from prompt to finished loop",
-    "body": "Everything below happens in the composer at the top of this page. The settings are exact, so you can reproduce the same loop and hear it for yourself.",
+    "body": "Everything below happens in the composer at the top of this page; the settings are exact, so you can reproduce the same loop.",
     "steps": [
       {
         "title": "Enter the prompt as settings",
-        "body": "Set Mood to Calm, Genre to Lo-fi and Duration to 15 seconds. Open More options and set Tempo to 96 BPM, then leave Seed empty so the composer writes a fresh one for you."
+        "body": "Set Mood to Calm, Genre to Lo-fi and Duration to 15 seconds. Under More options, set Tempo to 96 BPM and leave Seed empty so the composer writes a fresh one."
       },
       {
         "title": "Compose and note the seed",
-        "body": "Press Generate instrumental. When the mix appears, open More options again: the seed you used is in the box, for example 7f3k9q2m. That seed, not a stored file, is what makes this take original and repeatable."
+        "body": "Press Generate instrumental. The seed you used (for example 7f3k9q2m) is under More options — the seed, not a stored file, makes this take original and repeatable."
       },
       {
         "title": "Hear it as a loop",
-        "body": "Tick Seamless loop under Your mix and let the preview run twice. At 96 BPM, fifteen seconds is six groups of four beats, so each pass should land back on the downbeat without a stumble."
+        "body": "Tick Seamless loop and let the preview run twice: at 96 BPM, fifteen seconds is six groups of four beats, so each pass lands back on the downbeat."
       },
       {
         "title": "Rebuild the same take",
-        "body": "Keep Mood, Genre, Duration and Tempo, enter the noted seed and compose again. The melody, bass and drums return note for note. Change only the seed and the composer writes a different original cue."
+        "body": "Keep every setting, enter the noted seed and compose again: melody, bass and drums return note for note. Change only the seed for a different cue."
       }
     ]
   },
   "verify": {
     "id": "verify-it-yourself",
     "title": "How to verify the result yourself",
-    "body": "Trust the file, not the promise: every claim above can be checked with the mix you just made and any free audio editor.",
+    "body": "Trust the file, not the promise: check every claim with the mix you just made and any free audio editor.",
     "steps": [
       {
         "title": "Count the loop join",
-        "body": "With Seamless loop on, tap a steady beat from the first downbeat through the second pass. If your tap and the music stay together, the join is clean at your tempo."
+        "body": "With Seamless loop on, tap a steady beat through the second pass: if your tap and the music stay together, the join is clean."
       },
       {
         "title": "Check the mutes in the export",
-        "body": "Mute the drums, export the WAV and open it in Audacity or any editor: the drum track is genuinely absent from the file, not just turned down."
+        "body": "Mute the drums, export the WAV and open it in any editor: the drum track is genuinely absent from the file."
       },
       {
         "title": "Measure the length",
-        "body": "A 15-second file at 48 kHz stereo holds 720,000 samples per channel, shown as frames next to the player. Compare that number with what your editor reports for the download."
+        "body": "A 15-second file at 48 kHz stereo holds 720,000 samples per channel — compare that with what your editor reports."
       },
       {
         "title": "Prove the composer is original",
-        "body": "Enter a seed you have never used and compose. A new melody over the same chord rules shows the engine is writing the music, not replaying a sample pack."
+        "body": "Enter a seed you have never used: a new melody over the same chord rules shows the engine writes the music."
       }
     ]
   },
@@ -65,19 +60,15 @@
     {
       "id": "make-a-track",
       "title": "Fit music to your cut",
-      "body": "Choose 15, 30 or 60 seconds for a standard spot. If you’ve already cut the picture, work from two points on your timeline: where the music should enter and where it should give way to the next sound.",
-      "steps": [
+      "body": "Choose 15, 30 or 60 seconds for a standard spot, or a custom length from 1 to 120 seconds: if the music should enter at 4 seconds and the interview starts at 27.25, enter 23.25 seconds.",
+      "items": [
         {
-          "title": "Measure the gap",
-          "body": "Say a title comes in at 4 seconds and the interview starts at 27.25. Subtract the entrance time, choose a custom length and enter 23.25 seconds. Custom cues can run from 1 to 120 seconds."
+          "title": "Match the tempo to the cuts",
+          "body": "At 120 BPM a beat falls every half second — try that for a montage that cuts once a second, then listen for where the accents land."
         },
         {
-          "title": "Choose a musical direction",
-          "body": "Pick a mood for the scene and a genre for the backing. To compare lo-fi with ambient against the same picture, keep the mood and duration fixed and change just the genre."
-        },
-        {
-          "title": "Count the cuts",
-          "body": "Open More options to set the tempo from 40 to 240 beats per minute. At 120 BPM, a beat falls every half second. Try that for a montage that cuts once a second, then listen for where the accents land."
+          "title": "Compare genres fairly",
+          "body": "Keep the mood and duration fixed and change just the genre to compare lo-fi with ambient against the same picture."
         }
       ]
     },
@@ -86,86 +77,60 @@
       "steps": [
         {
           "title": "Strip back the mix",
-          "body": "Try Mute melody to make space for an interview. Bring it back and try dropping the drums instead. You can also mute the chords or bass to hear what each adds to the arrangement."
+          "body": "Try Mute melody to make space for an interview, then bring it back and drop the drums instead."
         },
         {
           "title": "Compare another take",
-          "body": "Choose a mood, a genre and 15 seconds. Compose a take and note its seed under More options. Listen to the first five seconds. Choose Regenerate variation and leave every other setting unchanged. Which opening melody can you hum after one listen? To hear your pick again, enter its seed under More options, keep the same settings and compose again."
-        },
-        {
-          "title": "Check the join: fit a loop to a 15-second cut",
-          "body": "Choose 15 seconds and set Tempo to 96 BPM under More options. Select Generate instrumental, turn on Seamless loop and play the preview twice through. Count six groups of four beats. Does the next “one” land right on your tap, or do you have to rush or wait?"
+          "body": "Note your take's seed, choose Regenerate variation with every other setting unchanged — to hear your pick again, enter its seed and compose again."
         },
         {
           "title": "Take the current mix",
-          "body": "Export WAV saves a stereo file at 48 kHz. The muted parts stay out of the download. Keep the file with the edit so you can return to this take without rebuilding it."
+          "body": "Export WAV saves a stereo file at 48 kHz; the muted parts stay out of the download. Keep the file with the edit to return to this take."
         }
       ]
     },
     {
       "id": "how-it-works",
       "title": "How it composes",
-      "body": "The composer follows musical rules rather than running a trained model. A seed guides the chord progression, and the arrangement brings in bass, drums and melody. Listen for how the texture changes between the opening, the build and the ending.",
+      "body": "The composer follows musical rules rather than a trained model: a seed guides the chord progression, and the arrangement brings in bass, drums and melody.",
       "items": [
         {
           "title": "Where the sounds come from",
-          "body": "The browser synthesizes individual notes and drum hits. You don’t need to supply a recording, and there’s no vocal track to remove or sample library to search."
+          "body": "The browser synthesizes each note and drum hit — no recording to supply, no vocal track to remove or sample library to search."
         },
         {
           "title": "Where the audio goes",
-          "body": "The score becomes audio on your device. Playback uses the browser’s [Web Audio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API). See the [privacy policy](/privacy/) for what the site handles separately."
-        },
-        {
-          "title": "Who runs the site",
-          "body": "AI Instrumental Generator is an independent site run by its owner."
-        },
-        {
-          "title": "Working without a connection",
-          "body": "Once the composer has loaded, keep the tab open. You can change settings, listen and export while disconnected. Download the take you want before closing or refreshing the page."
+          "body": "The score becomes audio on your device, via the browser's [Web Audio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API). See the [privacy policy](/privacy/) for what the site handles separately."
         }
       ]
     },
     {
       "id": "mix-under-speech",
       "title": "Leave room for speech",
-      "body": "Check the backing against the actual narration. The [Audacity guide to mixing narration with music](https://manual.audacityteam.org/man/tutorial_mixing_a_narration_with_background_music.html) shows how to lower the music during speech without losing the impact of the introduction.",
-      "steps": [
-        {
-          "title": "Line up the entrance",
-          "body": "Import the WAV onto its own track in your editor. Align its first beat with the opening title, then lower the level as the host begins speaking. Leave the voice on a separate track."
-        },
-        {
-          "title": "Find the quietest words",
-          "body": "Play the softest line once with music and once without. If a word disappears in the mix, lower the backing just there. A single quiet sentence needn’t set the level for the whole program."
-        },
-        {
-          "title": "Play past the ending",
-          "body": "Start a few seconds before the music enters and listen into the next scene. If the final note competes with the first word of the interview, try ending the cue a little earlier."
-        }
-      ]
+      "body": "Check the backing against your narration. The [Audacity guide to mixing narration with music](https://manual.audacityteam.org/man/tutorial_mixing_a_narration_with_background_music.html) shows how: put the WAV on its own track, align its first beat with the opening title, and if a soft word disappears, lower the music just there."
     },
     {
       "id": "return-to-tool",
       "title": "Make your cue",
-      "body": "Try a bright house beat for a quick cut or a calm ambient backing for a longer scene.\n\nStudying or reading instead of cutting picture to music? The [free lo-fi study beats](/lo-fi-study-beats/) page sets the engine up for calm, vocal-free loops."
+      "body": "Try a bright house beat for a quick cut or a calm ambient backing for a longer scene.\n\nStudying instead of cutting picture? The [free lo-fi study beats](/lo-fi-study-beats/) page sets the engine up for calm, vocal-free loops."
     }
   ],
   "faq": [
     {
       "question": "How precisely does the file match my cut?",
-      "answer": "The composer rounds to the nearest whole audio frame. At 48 kHz, a 23.25-second cue contains 1,116,000 stereo frames. Changing the tempo changes the beat spacing, not the file length."
+      "answer": "Rounded to the nearest whole audio frame: at 48 kHz, a 23.25-second cue holds 1,116,000 stereo frames. Tempo changes beat spacing, not file length."
     },
     {
       "question": "Can I publish a video using the music?",
-      "answer": "Review the [terms of service](/terms/) and the publishing rules of your chosen platform. Generating the music from scratch does not guarantee exclusive rights or rule out a platform claim."
+      "answer": "Review the [terms of service](/terms/) and your platform's publishing rules. Generating the music from scratch does not guarantee exclusive rights or rule out a platform claim."
     },
     {
       "question": "What if the preview is silent?",
-      "answer": "Press Play preview after the cue is ready, check the track mutes and make sure the browser tab and device have sound enabled. If you still hear nothing, [report the playback problem](/contact/) with your browser and settings."
+      "answer": "Press Play preview after the cue is ready, check the track mutes and the tab's sound. If you still hear nothing, [report the playback problem](/contact/) with your browser and settings."
     },
     {
       "question": "Do I need a subscription to download?",
-      "answer": "No. You can make and export a complete mix for free, without an account. The [pricing page](/pricing/) describes planned options for reusing settings and keeping alternate versions. Paid plans aren’t available yet."
+      "answer": "No. You can make and export a complete mix for free, without an account. The [pricing page](/pricing/) describes planned options for reusing settings and keeping alternate versions. Paid plans aren't available yet."
     }
   ],
   "schema": {
