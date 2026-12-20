@@ -5,7 +5,7 @@ import {Composer} from './Composer'
 import {uiStringsFor,playerWords} from '@/lib/ui-strings'
 export default function HomePage({route,config,content}:NativeRouteProps){
  const w=uiStringsFor(config.language)
- const action = <a className="ss-primary" href="#composer">{w.start}</a>
+ const action = <a className="ss-primary" href="#composer">{w.closingStart}</a>
  return <><SiteHeader route={route} config={config}/><main id="main">
  <HeroTool title={content.h1} id="composer" lead={content.heroText}><Composer title={content.h1} w={w} words={playerWords}/></HeroTool>
  {content.intro?<Section id={content.intro.id} title={content.intro.title} lead={content.intro.body}/>:null}

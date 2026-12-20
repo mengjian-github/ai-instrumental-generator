@@ -6,7 +6,7 @@
   "example": {
     "id": "prompt-to-loop",
     "title": "An original example: from prompt to finished loop",
-    "body": "Everything below happens in the composer at the top of this page; the settings are exact, so you can reproduce the same loop.",
+    "body": "These settings are exact — reproduce the same loop in the composer at the top of this page.",
     "steps": [
       {
         "title": "Enter the prompt as settings",
@@ -41,11 +41,7 @@
       },
       {
         "title": "Measure the length",
-        "body": "A 15-second file at 48 kHz stereo holds 720,000 samples per channel — compare that with what your editor reports."
-      },
-      {
-        "title": "Prove the composer is original",
-        "body": "Enter a seed you have never used: a new melody over the same chord rules shows the engine writes the music."
+        "body": "Check the exported file's duration in your editor: it matches the duration you set, to the whole audio frame (see the FAQ below)."
       }
     ]
   },
@@ -85,7 +81,7 @@
         },
         {
           "title": "Take the current mix",
-          "body": "Export WAV saves a stereo file at 48 kHz; the muted parts stay out of the download. Keep the file with the edit to return to this take."
+          "body": "Export WAV saves the stereo file; the muted parts stay out of the download. Keep the file with the edit to return to this take."
         }
       ]
     },
@@ -95,19 +91,15 @@
       "body": "The composer follows musical rules rather than a trained model: a seed guides the chord progression, and the arrangement brings in bass, drums and melody.",
       "items": [
         {
-          "title": "Where the sounds come from",
-          "body": "The browser synthesizes each note and drum hit — no recording to supply, no vocal track to remove or sample library to search."
-        },
-        {
-          "title": "Where the audio goes",
-          "body": "The score becomes audio on your device, via the browser's [Web Audio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API). See the [privacy policy](/privacy/) for what the site handles separately."
+          "title": "Where the sounds come from and where the audio goes",
+          "body": "The browser synthesizes each note and drum hit — no recording to supply, no vocal track to remove — and the score becomes audio on your device via the [Web Audio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API). The [privacy policy](/privacy/) covers what the site handles separately."
         }
       ]
     },
     {
       "id": "mix-under-speech",
       "title": "Leave room for speech",
-      "body": "Check the backing against your narration. The [Audacity guide to mixing narration with music](https://manual.audacityteam.org/man/tutorial_mixing_a_narration_with_background_music.html) shows how: put the WAV on its own track, align its first beat with the opening title, and if a soft word disappears, lower the music just there."
+      "body": "Check the backing against your narration. The [Audacity guide to mixing narration with music](https://manual.audacityteam.org/man/tutorial_mixing_a_narration_with_background_music.html) shows how: put the WAV on its own track and lower the music under a soft word."
     },
     {
       "id": "return-to-tool",

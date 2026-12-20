@@ -19,7 +19,7 @@
 const primary = {
   mood:'Mood',genre:'Genre',duration:'Duration',seconds:'Custom seconds',bpm:'Tempo (BPM)',seed:'Seed',
   calm:'Calm',bright:'Bright',dark:'Dark',energetic:'Energetic',lofi:'Lo-fi',ambient:'Ambient',house:'House',synthwave:'Synthwave',custom:'Custom',
-  more:'More options',start:'Generate instrumental',hear:'Hear the example',pauseSample:'Pause example',cancel:'Cancel',
+  more:'More options',start:'Generate instrumental',closingStart:'Set Mood, Genre and Duration — Generate instrumental',hear:'Hear the example',pauseSample:'Pause example',cancel:'Cancel',
   fixSeconds:'Enter a duration',fixTempo:'Check tempo',secondsError:'Enter 1 to 120 seconds, including decimals.',tempoError:'Enter a tempo from 40 to 240 BPM.',
   changed:'Settings changed. Generate again to hear this version.',renderError:'Could not render audio. Try a shorter duration or reload the page.',
   arrange:'Arranging parts',render:'Synthesizing audio',mixing:'Mixing tracks',local:'Composed in your browser using music rules, not a trained model.',offline:'Ready for offline use.',
