@@ -42,7 +42,7 @@
       "copyContractRef": "copy:6b6ce6ba5432870692ec4a04a1fd767aef130aa262c61a7b9bf02fbe0768a744",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-17"
+      "lastModified": "2026-12-18"
     },
     {
       "path": "/privacy/",
@@ -1005,6 +1005,7 @@
   "analyticsTags": {
     "ga4": "G-TP2K143009",
     "clarity": "zu88b1kkf8",
+    "cloudflare": "cf748bfc53de4183ac796f3bf5818d1a",
     "gtm": "GTM-5MGHLMW4",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
