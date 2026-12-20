@@ -62,7 +62,7 @@ main .ss-faq,main .ss-faq-item{border:none}main .ss-faq-item{padding:12px 20px;b
 .skip:focus{padding:12px 18px}
 .pageintro.ss-container{grid-column:feature;inline-size:100%;max-width:none;margin:0}
 @container ss-reading (min-width:60rem){
- .ss-section.pricing-questions[data-reading]>.ss-container{inline-size:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:var(--space-l-xl);align-items:start}
+ .ss-section.pricing-questions[data-reading]>.ss-container{inline-size:min(100%,var(--ss-measure));margin-inline:auto}
 }
 .pageintro p{max-width:76ch}
 .pageintro.ss-container{padding-block-end:0}
