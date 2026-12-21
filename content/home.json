@@ -33,7 +33,6 @@
         { "cells": ["Genre", "Lo-fi", "Dusty keys, soft drums, tape-like bass"] },
         { "cells": ["Duration", "15 seconds", "Six groups of four beats at 96 BPM"] },
         { "cells": ["Tempo", "96 BPM", "Four bars every 2.5 seconds, downbeat to downbeat"] },
-        { "cells": ["Seed", "7f3k9q2m", "The same melody, bass and drums, note for note"] },
         { "cells": ["Seed", "7f3k9q2m", "The same melody, bass and drums, note for note"] }
       ]
     }
@@ -41,7 +40,7 @@
   "verify": {
     "id": "verify-it-yourself",
     "title": "How to verify the result yourself",
-    "body": "Trust the file, not the promise: check every claim with the mix you just made and any free audio editor.",
+    "body": "Trust the file, not the promise: check every claim with the mix you just made and any free audio editor. Nothing here asks you to take the AI Instrumental Generator's word: open the file and look.",
     "steps": [
       {
         "title": "Count the loop join",
@@ -68,7 +67,7 @@
     {
       "id": "make-a-track",
       "title": "Fit music to your cut",
-      "body": "Choose 15, 30 or 60 seconds for a standard spot, or a custom length from 1 to 120 seconds: if the music should enter at 4 seconds and the interview starts at 27.25, enter 23.25 seconds.",
+      "body": "Choose 15, 30 or 60 seconds for a standard spot, or a custom length from 1 to 120 seconds: if the music should enter at 4 seconds and the interview starts at 27.25, enter 23.25 seconds. A custom duration covers the odd cuts those three do not: set it and the cue comes back on the whole frame.",
       "items": [
         {
           "title": "Match the tempo to the cuts",
@@ -85,7 +84,7 @@
       "steps": [
         {
           "title": "Strip back the mix",
-          "body": "Try Mute melody to make space for an interview, then bring it back and drop the drums instead."
+          "body": "Try Mute melody to make space for an interview, then bring it back and drop the drums instead. Mute tracks one at a time to hear what each layer carries on its own."
         },
         {
           "title": "Compare another take",
@@ -100,7 +99,7 @@
     {
       "id": "how-it-works",
       "title": "How it composes",
-      "body": "The composer follows musical rules rather than a trained model: a seed guides the chord progression, and the arrangement brings in bass, drums and melody.",
+      "body": "The composer follows musical rules rather than a trained model: a seed guides the chord progression, and the arrangement brings in bass, drums and melody. Local composition means the AI Instrumental Generator builds the instrumental music note by note in your browser — nothing uploads.",
       "items": [
         {
           "title": "Where the sounds come from and where the audio goes",
@@ -109,7 +108,6 @@
       ],
       "image": {
         "src": "/images/duck.png",
-        "src": "/images/duck.png",
         "alt": "A duck on calm water, the loop starting and ending on the same beat",
         "caption": "The tool's own result view, drawn from the current mix — every mute and setting you change redraws it."
       }
@@ -117,12 +115,12 @@
     {
       "id": "mix-under-speech",
       "title": "Leave room for speech",
-      "body": "Check the backing against your narration. The [Audacity guide to mixing narration with music](https://manual.audacityteam.org/man/tutorial_mixing_a_narration_with_background_music.html) shows how: put the WAV on its own track and lower the music under a soft word."
+      "body": "Check the backing against your narration. The [Audacity guide to mixing narration with music](https://manual.audacityteam.org/man/tutorial_mixing_a_narration_with_background_music.html) shows how: put the WAV on its own track and lower the music under a soft word. The AI Instrumental Generator keeps every mix vocal-free, so a voiceover sits on top without a singer to fight."
     },
     {
       "id": "return-to-tool",
       "title": "Make your cue",
-      "body": "Try a bright house beat for a quick cut or a calm ambient backing for a longer scene.\n\nStudying instead of cutting picture? The [free lo-fi study beats](/lo-fi-study-beats/) page sets the engine up for calm, vocal-free loops."
+      "body": "Try a bright house beat for a quick cut or a calm ambient backing for a longer scene. The AI Instrumental Generator arranges chords, bass, drums and melody the same way for every genre you pick, so switching changes the arrangement, not the workflow.\n\nStudying instead of cutting picture? The [free lo-fi study beats](/lo-fi-study-beats/) page sets the engine up for calm, vocal-free loops."
     }
   ],
   "faq": [
