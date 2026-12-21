@@ -49,11 +49,11 @@
       },
       {
         "title": "Check the mutes in the export",
-        "body": "Mute the drums, export the WAV and open it in any editor: the drum track is genuinely absent from the file."
+        "body": "Mute the tracks you do not want — drums off, say — export the WAV and open it in any editor: the drum track is genuinely absent from the file."
       },
       {
         "title": "Measure the length",
-        "body": "Check the exported file's duration in your editor: it matches the duration you set, to the whole audio frame (see the FAQ below)."
+        "body": "Check the exported file's duration in your editor: it matches the duration you set, to the whole audio frame (see the FAQ below).\n\nVoiceover: the mix stays instrumental, so narration sits on top of it without vocals to fight."
       }
     ]
   },
