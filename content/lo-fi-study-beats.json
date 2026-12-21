@@ -42,7 +42,7 @@
     {
       "id": "free-and-local",
       "title": "Free, and it stays on your device",
-      "body": "No sign-in, no upload, no paid credits. Generation, playback and WAV export all run locally in your browser, with zero server metering — nothing about your study session leaves the page."
+      "body": "No sign-in, no upload, no paid credits. Generation, playback and WAV export all run locally in your browser, with zero server metering — nothing about your study session leaves the page, the same local rendering path the [Audacity manual's guide to working without server upload](https://manual.audacityteam.org/) would recognise."
     },
     {
       "id": "study-session-tips",

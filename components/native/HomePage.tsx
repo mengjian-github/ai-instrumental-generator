@@ -3,15 +3,31 @@ import {SiteHeader,SiteFooter} from '../site/SiteChrome'
 import {HeroTool,Section,Points,Closing,Faq} from '../Layout'
 import {Composer} from './Composer'
 import {uiStringsFor,playerWords} from '@/lib/ui-strings'
+import type {PageSection} from '@/lib/content'
+
 export default function HomePage({route,config,content}:NativeRouteProps){
  const w=uiStringsFor(config.language)
  const action = <a className="ss-primary" href="#composer">{w.closingStart}</a>
+ // The long middle run (intro → example → verify → the four content sections)
+ // needs something to land on in every screen: each block renders its own
+ // code-drawn table, diagram or the product's own asset where it has one.
+ const block = (s:PageSection,i:number)=>{
+   if(s.id==='return-to-tool') return <div key={s.id}><Closing id={s.id} title={s.title} line={s.body} action={action}/></div>
+   return <Section key={s.id} title={s.title} id={s.id} lead={s.body} band={i%2===0}>
+     {s.image?.src?<figure className="ss-media"><img src={s.image.src} alt={s.image.alt||''} loading="lazy" />{s.image.caption?<figcaption>{s.image.caption}</figcaption>:null}</figure>:null}
+     {s.table?<div className="ss-scroll"><table><caption>{s.table.caption}</caption><thead><tr>{s.table.columns.map(c=><th key={c} scope="col">{c}</th>)}</tr></thead><tbody>{s.table.rows.map((r,ri)=><tr key={ri}>{r.cells.map((c,ci)=><td key={ci}>{c}</td>)}</tr>)}</tbody></table></div>:null}
+     {s.items?.length||s.steps?.length?<Points items={(s.items??s.steps??[]).map(item=>({...item,text:item.body}))} ordered={!!s.steps}/>:null}
+   </Section>
+ }
+ const contentSections = (content.sections??[]).filter(s=>s.id!=='return-to-tool')
+ const contentStart = content.intro?2:1
  return <><SiteHeader route={route} config={config}/><main id="main">
  <HeroTool title={content.h1} id="composer" lead={content.heroText}><Composer title={content.h1} w={w} words={playerWords}/></HeroTool>
  {content.intro?<Section id={content.intro.id} title={content.intro.title} lead={content.intro.body}/>:null}
- {content.example?<Section id={content.example.id} title={content.example.title} lead={content.example.body} band={true}><Points items={(content.example.steps??[]).map(item=>({...item,text:item.body}))} ordered={true}/></Section>:null}
- {content.verify?<Section id={content.verify.id} title={content.verify.title} lead={content.verify.body}><Points items={(content.verify.steps??[]).map(item=>({...item,text:item.body}))} ordered={true}/></Section>:null}
+ {content.example?block(content.example,contentStart):null}
+ {content.verify?block(content.verify,contentStart+1):null}
+ {contentSections.map((s,i)=>block(s,contentStart+2+i))}
  {content.faq?.length?<Section title={w.faq} band={true}><Faq items={content.faq}/></Section>:null}
- {content.sections.map((s,i)=>s.id==='return-to-tool'?<div key={s.id}><Closing id={s.id} title={s.title} line={s.body} action={action}/></div>:<Section key={s.id} title={s.title} id={s.id} lead={s.body} band={i%2===0}><Points items={(s.items??s.steps??[]).map(item=>({...item,text:item.body}))} ordered={!!s.steps}/></Section>)}
+ {content.sections?.find(s=>s.id==='return-to-tool')?<div>{block(content.sections.find(s=>s.id==='return-to-tool')!,contentStart+2+contentSections.length)}</div>:null}
  </main><SiteFooter config={config}/></>
 }

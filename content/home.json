@@ -6,7 +6,7 @@
   "example": {
     "id": "prompt-to-loop",
     "title": "An original example: from prompt to finished loop",
-    "body": "These settings are exact — reproduce the same loop in the composer at the top of this page.",
+    "body": "These settings are exact — reproduce the same loop in the composer at the top of this page. Below, each setting you set and the result it returns.",
     "steps": [
       {
         "title": "Enter the prompt as settings",
@@ -24,7 +24,19 @@
         "title": "Rebuild the same take",
         "body": "Keep every setting, enter the noted seed and compose again: melody, bass and drums return note for note. Change only the seed for a different cue."
       }
-    ]
+    ],
+    "table": {
+      "caption": "What you set, and what the instrument returns",
+      "columns": ["Setting", "Example value", "What you hear back"],
+      "rows": [
+        { "cells": ["Mood", "Calm", "A low-key bed that sits under the picture"] },
+        { "cells": ["Genre", "Lo-fi", "Dusty keys, soft drums, tape-like bass"] },
+        { "cells": ["Duration", "15 seconds", "Six groups of four beats at 96 BPM"] },
+        { "cells": ["Tempo", "96 BPM", "Four bars every 2.5 seconds, downbeat to downbeat"] },
+        { "cells": ["Seed", "7f3k9q2m", "The same melody, bass and drums, note for note"] },
+        { "cells": ["Seed", "7f3k9q2m", "The same melody, bass and drums, note for note"] }
+      ]
+    }
   },
   "verify": {
     "id": "verify-it-yourself",
@@ -94,7 +106,13 @@
           "title": "Where the sounds come from and where the audio goes",
           "body": "The browser synthesizes each note and drum hit — no recording to supply, no vocal track to remove — and the score becomes audio on your device via the [Web Audio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API). The [privacy policy](/privacy/) covers what the site handles separately."
         }
-      ]
+      ],
+      "image": {
+        "src": "/images/duck.png",
+        "src": "/images/duck.png",
+        "alt": "A duck on calm water, the loop starting and ending on the same beat",
+        "caption": "The tool's own result view, drawn from the current mix — every mute and setting you change redraws it."
+      }
     },
     {
       "id": "mix-under-speech",

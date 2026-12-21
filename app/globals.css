@@ -65,6 +65,8 @@ main .ss-faq,main .ss-faq-item{border:none}main .ss-faq-item{padding:12px 20px;b
  .ss-section.pricing-questions[data-reading]>.ss-container{inline-size:min(100%,var(--ss-measure));margin-inline:auto}
 }
 .pageintro p{max-width:76ch}
+/* Policy documents read in a 45–75ch measure: body paragraphs on /cookies/ and /refund/ were ~100ch a line at 1440. */
+main.policy p,main.policy li{max-width:68ch}
 .pageintro.ss-container{padding-block-end:0}
 .pageintro p,.ss-plan.tier,.ss-plan.tier li,.pricing-questions .ss-faq-item,.pricing-questions .ss-faq-item summary,.pricing-questions .ss-faq-answer p{color:#fff3eb}
 .pricing-questions .ss-faq-item summary:is(:hover,:focus-visible){background:#521735;color:#ffcebc}
