@@ -1,0 +1,50 @@
+{
+  "title": "How to Add Background Music to a Podcast | AI Instrumental Generator",
+  "description": "Add background music to a podcast without drowning the voice: fit the cue to your segment, mute busy tracks, loop it, and export a WAV.",
+  "h1": "How to add background music to a podcast",
+  "heroText": "A background cue works when it ends with your segment and never fights the narration. This guide walks through four steps in the [composer](/): choose the music, fit it to the segment, mix it under your voice, and give it one final listen. Everything runs in the browser, composing is free with no account and no audio upload, and the exported WAV is created and saved on your own device.",
+  "ctas": [
+    {
+      "label": "Open the composer",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "step-1-choose-the-music",
+      "title": "Step 1: Choose the music",
+      "body": "Pick a mood, a genre and a seed in the [composer](/). The engine follows musical rules rather than a trained model, so each seed is a distinct, reproducible piece. Audition a couple of seeds until one fits the tone of your show. For a relaxed, loopable starting point, try the example on [Lo-fi study beats](/lo-fi-study-beats/)."
+    },
+    {
+      "id": "step-2-fit-the-cue-to-the-segment",
+      "title": "Step 2: Fit the cue to the segment",
+      "body": "Set the length to 15, 30 or 60 seconds, or a custom length, so the cue ends with the segment instead of being faded mid-word. Then set the tempo to the pace of the edit and note the BPM: next episode's cue can match without re-guessing. Changing tempo changes the spacing between beats, not the length of the file, so length and tempo are two separate decisions."
+    },
+    {
+      "id": "step-3-mix-it-under-narration",
+      "title": "Step 3: Mix it under the narration",
+      "body": "Keep speech clear. Mute the drums or bass track in the composer so the instrumental leaves room for the voice — the muted parts stay out of the download. If the cue still sits too close to the narration, lower the music under speech in your own editor. When the cue must run under a long segment, turn on Seamless loop and let the preview run twice to hear that the join lands clean before exporting."
+    },
+    {
+      "id": "step-4-final-listen",
+      "title": "Step 4: Final listen and export",
+      "body": "Export a WAV and drop it straight into your editor, then listen back once at normal speaking volume. Check that the cue ends where the segment ends, that no word gets buried, and that a looped join passes cleanly."
+    },
+    {
+      "id": "free-and-usage",
+      "title": "Free, local, and what you can do with it",
+      "body": "Composing is free in the browser with no account and no audio upload; the file is created and saved on your own device. Usage terms live on the [terms page](/terms/) — check them before relying on any particular use or platform outcome."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does muting a track change the length of the cue?",
+      "answer": "No. Muting removes that instrument from the arrangement and from the exported WAV; only the tempo setting changes beat spacing, and only the length setting changes how long the cue runs."
+    },
+    {
+      "question": "Can I reuse this episode's cue next time?",
+      "answer": "Note the mood, genre, seed and BPM you used. Entering the same settings in the composer reproduces the same piece, so a matching cue for the next episode is a matter of recall rather than re-guessing."
+    }
+  ]
+}

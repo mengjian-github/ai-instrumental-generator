@@ -219,6 +219,17 @@
       "navLabel": "Study beats",
       "lastModified": "2026-12-20",
       "canonical": "/lo-fi-study-beats/"
+    },
+    {
+      "path": "/background-music-workflow/",
+      "contentKey": "background-music-workflow",
+      "role": "guide",
+      "title": "How to Add Background Music to a Podcast",
+      "description": "Add background music to a podcast without drowning the voice: fit the cue to your segment, mute busy tracks, loop it, and export a WAV.",
+      "index": true,
+      "navLabel": "Podcast music",
+      "lastModified": "2026-12-21",
+      "canonical": "/background-music-workflow/"
     }
   ],
   "nav": [
@@ -233,6 +244,10 @@
     {
       "label": "Study beats",
       "href": "/lo-fi-study-beats/"
+    },
+    {
+      "label": "Podcast music",
+      "href": "/background-music-workflow/"
     }
   ],
   "navGroups": [],
@@ -986,6 +1001,10 @@
         {
           "label": "Study beats",
           "href": "/lo-fi-study-beats/"
+        },
+        {
+          "label": "Podcast music",
+          "href": "/background-music-workflow/"
         }
       ]
     },
