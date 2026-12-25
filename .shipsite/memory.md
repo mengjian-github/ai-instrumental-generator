@@ -8,7 +8,7 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
-_(none yet)_
+- 2026-12-25 · Mount the unified Google sign-in bridge and verified Stripe relay modules in worker.mjs on the current code, sharing the site's fulfilment logic, without creating pages or changing pricing. — owner's words: "Mount the platform unified Google sign-in bridge and verified Stripe relay modules in worker.mjs on the current code (exact provided files), sharing the site fulfillment logic; never create pages or change pricing." — examples, not rules: never create pages; change pricing — why: The operator wants the sign-in and payment fulfilment wired in on the existing code without new pages or pricing edits. (from owner)
 
 ## Never do
 _(none yet)_
@@ -18,7 +18,7 @@ _(none yet)_
 - 2026-12-16 · 首页示例只在主动试听后出现，不改用户参数；成品图必须从当前混音峰值绘制。 — why: 用户要核对剪辑落点，固定示意波形无法反映静音、换版与实际文件。 (from run_1d655208-e38-design)
 
 ## Open issues
-_(none yet)_
+- 2026-12-24 · 本站改动通道被仓库分支重置冲突拦住：任何 patch_site_source 都会在动文件前停止，直到仓库分支与线上版本重新对齐。 — why: 2026-12-22 至 12-24 连续六次同一失败，页面扩写无法开工；恢复前不要再重复提交同一改动。 (from dijiang:turn_2a493aca661d46398a9a)
 
 ## Lessons
 - 2026-12-17 · Free-first site: /api/pay/checkout & /api/pay/portal intentionally 303 to /pricing/ (backend/api.mjs); no official Shipsite offline checkout fixtures exist in this environment and no payment test config is bound, so an o — why: checkoutfix1217 investigation: repo has no tests/fixtures dir, wrangler.toml has only preview/production D1 (no test binding), check_backend floor/resources empty, check_site_setup ownerNotAdded=[PAYMENT_SECRET_KEY,PAYMENT_TEST_SECRET_KEY] with no products/web (from run_425140f4-e69)

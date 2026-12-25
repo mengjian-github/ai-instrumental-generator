@@ -1,4 +1,5 @@
 import {authConfig,authMe,googleStart,googleCallback,authLogout} from './auth.mjs'
+import {stripeWebhook} from './stripe-fulfill.mjs'
 const json=(v,status=200)=>Response.json(v,{status,headers:{'Cache-Control':'no-store'}})
 const error=(error,status=400)=>json({error},status)
 export async function api(req,env){
@@ -19,7 +20,7 @@ export async function api(req,env){
  if(req.headers.get('origin')&&req.headers.get('origin')!==origin)return error('invalid_origin',403)
  if(p==='/api/auth/logout')return authLogout(req,env)
  if(p==='/api/workflow/tasks')return error('authentication_required',401)
- if(p==='/api/pay/webhook')return error('invalid_signature')
+ if(p==='/api/pay/webhook')return stripeWebhook(req,env)
  if(Number(req.headers.get('content-length'))>24000)return error('payload_too_large',413)
  const data=await req.json().catch(()=>null)
  if(!data||typeof data!=='object')return error('invalid_request')

@@ -158,12 +158,12 @@ export async function googleCallback(req, env) {
 
 export async function authMe(req, env) {
   const token = cookie(req, SESSION_COOKIE);
-  if (!token) return json({ error: "authentication_required" }, 401);
+  if (!token) return json({ signedIn: false }, 401);
   const row = await env.DB.prepare(`SELECT s.user_sub, s.user_email, u.name, u.picture
     FROM shipsite_sessions s LEFT JOIN shipsite_users u ON u.sub = s.user_sub
     WHERE s.token_hash = ? AND s.expires_at > ?`)
     .bind(await sha256Hex(token), new Date().toISOString()).first();
-  if (!row) return json({ error: "authentication_required" }, 401);
+  if (!row) return json({ signedIn: false }, 401);
   return json({ signedIn: true, user: { email: row.user_email, name: row.name ?? null, picture: row.picture ?? null }, plan: "free", subscription: false });
 }
 

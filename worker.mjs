@@ -1,5 +1,6 @@
 import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
 import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
+import { fulfillStripeEvent } from "./backend/stripe-fulfill.mjs";
 import {api} from "./backend/api.mjs"
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
@@ -201,9 +202,9 @@ async function retainedStyle(request, response, env, ctx) {
 
 export default {
   async fetch(request, env, ctx) {
-    const shipsiteAuthResponse = await handleShipsiteAuth(request, env, { projectId: "prj_94814080-688" });
+    const shipsiteAuthResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
     if (shipsiteAuthResponse) return shipsiteAuthResponse;
-    const shipsiteRelayResponse = await handleShipsiteRelay(request, env, { projectId: "prj_94814080-688", fulfill: async () => ({ received: true }) });
+    const shipsiteRelayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, e) => fulfillStripeEvent(event, e) });
     if (shipsiteRelayResponse) return shipsiteRelayResponse;
 
     const response = await this.serve(request, env, ctx);
