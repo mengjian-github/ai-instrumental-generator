@@ -1,3 +1,5 @@
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
 import {api} from "./backend/api.mjs"
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
@@ -199,6 +201,11 @@ async function retainedStyle(request, response, env, ctx) {
 
 export default {
   async fetch(request, env, ctx) {
+    const shipsiteAuthResponse = await handleShipsiteAuth(request, env, { projectId: "prj_94814080-688" });
+    if (shipsiteAuthResponse) return shipsiteAuthResponse;
+    const shipsiteRelayResponse = await handleShipsiteRelay(request, env, { projectId: "prj_94814080-688", fulfill: async () => ({ received: true }) });
+    if (shipsiteRelayResponse) return shipsiteRelayResponse;
+
     const response = await this.serve(request, env, ctx);
     if (env.SHIPSITE_ENVIRONMENT === 'production' && env.NEXT_PUBLIC_SITE_URL && new URL(request.url).hostname === new URL(env.NEXT_PUBLIC_SITE_URL).hostname) return response;
     const marked = new Response(response.body, response);
