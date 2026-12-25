@@ -12,7 +12,7 @@ export default function HomePage({route,config,content}:NativeRouteProps){
  // needs something to land on in every screen: each block renders its own
  // code-drawn table, diagram or the product's own asset where it has one.
  const block = (s:PageSection,i:number)=>{
-   if(s.id==='return-to-tool') return <div key={s.id}><Closing id={s.id} title={s.title} line={s.body} action={action}/></div>
+   if(s.id==='return-to-tool') return <Closing key={s.id} id={s.id} title={s.title} line={s.body} action={action}/>
    return <Section key={s.id} title={s.title} id={s.id} lead={s.body} band={i%2===0}>
      {s.image?.src?<figure className="ss-media"><img src={s.image.src} alt={s.image.alt||''} loading="lazy" />{s.image.caption?<figcaption>{s.image.caption}</figcaption>:null}</figure>:null}
      {s.table?<div className="ss-scroll"><table><caption>{s.table.caption}</caption><thead><tr>{s.table.columns.map(c=><th key={c} scope="col">{c}</th>)}</tr></thead><tbody>{s.table.rows.map((r,ri)=><tr key={ri}>{r.cells.map((c,ci)=><td key={ci}>{c}</td>)}</tr>)}</tbody></table></div>:null}
@@ -28,6 +28,6 @@ export default function HomePage({route,config,content}:NativeRouteProps){
  {content.verify?block(content.verify,contentStart+1):null}
  {contentSections.map((s,i)=>block(s,contentStart+2+i))}
  {content.faq?.length?<Section title={w.faq} band={true}><Faq items={content.faq}/></Section>:null}
- {content.sections?.find(s=>s.id==='return-to-tool')?<div>{block(content.sections.find(s=>s.id==='return-to-tool')!,contentStart+2+contentSections.length)}</div>:null}
+ {content.sections?.find(s=>s.id==='return-to-tool')?block(content.sections.find(s=>s.id==='return-to-tool')!,contentStart+2+contentSections.length):null}
  </main><SiteFooter config={config}/></>
 }
