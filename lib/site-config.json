@@ -230,6 +230,17 @@
       "navLabel": "Podcast music",
       "lastModified": "2026-12-21",
       "canonical": "/background-music-workflow/"
+    },
+    {
+      "path": "/podcast-intro-music/",
+      "contentKey": "podcast-intro-music",
+      "role": "landing_variant",
+      "title": "Podcast Intro Music Generator: 15s or 30s Cue, Loop & WAV",
+      "description": "Make a 15 or 30 second podcast intro or outro cue: 8 or 16 bars at 128 BPM, a checked ending or seamless loop, and a WAV export cut to your slot.",
+      "index": true,
+      "navLabel": "Podcast intro music",
+      "lastModified": "2026-12-25",
+      "canonical": "/podcast-intro-music/"
     }
   ],
   "nav": [
@@ -248,6 +259,10 @@
     {
       "label": "Podcast music",
       "href": "/background-music-workflow/"
+    },
+    {
+      "label": "Podcast intro music",
+      "href": "/podcast-intro-music/"
     }
   ],
   "navGroups": [],
@@ -1005,6 +1020,10 @@
         {
           "label": "Podcast music",
           "href": "/background-music-workflow/"
+        },
+        {
+          "label": "Podcast intro music",
+          "href": "/podcast-intro-music/"
         }
       ]
     },

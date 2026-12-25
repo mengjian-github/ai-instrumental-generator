@@ -14,7 +14,7 @@
     {
       "id": "step-1-choose-the-music",
       "title": "Step 1: Choose the music",
-      "body": "Pick a mood, a genre and a seed in the [composer](/). The engine follows musical rules rather than a trained model, so each seed is a distinct, reproducible piece. Audition a couple of seeds until one fits the tone of your show. For a relaxed, loopable starting point, try the example on [Lo-fi study beats](/lo-fi-study-beats/)."
+      "body": "Pick a mood, a genre and a seed in the [composer](/). The engine follows musical rules rather than a trained model, so each seed is a distinct, reproducible piece. Audition a couple of seeds until one fits the tone of your show. For a relaxed, loopable starting point, try the example on [Lo-fi study beats](/lo-fi-study-beats/). For a short show intro or outro cue instead of a bed under narration, the [podcast intro and outro music generator](/podcast-intro-music/) walks through a checked 15 s or 30 s preset."
     },
     {
       "id": "step-2-fit-the-cue-to-the-segment",
