@@ -103,6 +103,11 @@ main.policy p,main.policy li{max-width:68ch}
 #composer .working{justify-content:center}
 #composer .working progress{min-inline-size:0;max-inline-size:21rem}
 #composer .listen{border-block-start:1px solid #c58498;padding-block-start:var(--space-s);gap:var(--space-xs-s)}
+#composer .compose-example{display:grid;gap:var(--space-2xs);justify-items:center;border-block-start:1px solid #c58498;padding-block-start:var(--space-s);color:#fff3eb}
+#composer .compose-example .working{color:#fff3eb}
+#composer .compose-example .quiet.example{color:#ffbea9}
+#composer .example-spec{margin:0;text-align:center;text-wrap:balance;color:#ffdae0;font-size:var(--step--1)}
+#composer .compose-sample{justify-items:center}
 #composer .readout{gap:var(--space-3xs) var(--space-s);color:#65384a;font-size:var(--step--1)}
 #composer .readout strong{color:var(--text);font-size:var(--step-1)}
 #composer .transport{display:grid;grid-template-columns:auto 1fr;gap:var(--space-xs);align-items:center}
