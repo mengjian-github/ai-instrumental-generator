@@ -52,7 +52,7 @@
       },
       {
         "title": "Measure the length",
-        "body": "Check the exported file's duration in your editor: it matches the duration you set, to the whole audio frame (see the FAQ below).\n\nVoiceover: the mix stays instrumental, so narration sits on top of it without vocals to fight."
+        "body": "Check the exported file's duration in your editor: it matches the duration you set, to the whole audio frame (see the FAQ below).\n\nWhat the export contains: 16-bit PCM stereo WAV with no metadata tags — your editor reports exactly the length you set, with nothing extra to strip or re-encode."
       }
     ]
   },

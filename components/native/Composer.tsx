@@ -67,7 +67,7 @@ export function Composer({w,words,title,preset}:{w:UiStrings;words:typeof player
   {error&&<p role="alert">{error}</p>}{dirty&&<p role="status">{w.changed}</p>}
   {mix&&<div ref={out} className="compose-result"><Player key={revision} mix={mix} words={words} remix={generate} interrupt={sample} variation={()=>generate({...mix.score,seed:newSeed()})}/><p className="ss-hint">{w.feedback} <a href="/contact/">{w.feedbackLink}</a></p></div>}
   {!busy&&!mix&&!example&&<button id="example" data-shipsite-sample="" className="quiet example" type="button" onClick={()=>generate({mood:'bright',genre:'lofi',seconds:'30',bpm:96,seed:'cut',muted:[],loop:false},true)}>▶ {w.hear}</button>}
-  {example&&<><Player sample mix={example} words={{...words,play:w.hear,pause:w.pauseSample}}/><p className="ss-hint">{w.sampleRecipe}</p></>}
+  {example&&<div ref={out} className="compose-result compose-sample" data-tool-output="example" data-sample="example"><p className="example-spec" role="status">Example result — Mood: {example.score.mood} · Genre: {example.score.genre==='lofi'?'Lo-fi':example.score.genre} · Length: {example.score.seconds} s · Tempo: {example.score.bpm} BPM · Seed: {example.score.seed} · Rendered locally as a 16-bit WAV you can play here.</p><Player sample mix={example} words={{...words,play:w.hear,pause:w.pauseSample}}/><p className="ss-hint">{w.sampleRecipe}</p></div>}
   {!mix&&!example&&<p className="ss-hint">{w.local}{cached&&` ${w.offline}`}</p>}
  </ToolFrame></div>
 }
