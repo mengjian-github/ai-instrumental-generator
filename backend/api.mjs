@@ -1,19 +1,129 @@
 import {authConfig,authMe,googleStart,googleCallback,authLogout} from './auth.mjs'
-import {stripeWebhook} from './stripe-fulfill.mjs'
+import {stripeWebhook,fulfillStripeEvent} from './stripe-fulfill.mjs'
+import {priceFor,amountCents,checkoutMetadata} from './pricing.mjs'
 const json=(v,status=200)=>Response.json(v,{status,headers:{'Cache-Control':'no-store'}})
 const error=(error,status=400)=>json({error},status)
+// Stripe key by deployment environment ([env.preview] charges with the owner's
+// test key, [env.production] with the live key), never by which key it finds.
+const stripeKey=env=>env.SHIPSITE_ENVIRONMENT==='production'?(env.PAYMENT_SECRET_KEY||''):(env.PAYMENT_TEST_SECRET_KEY||'')
+const stripeMode=key=>/^(sk|rk)_live_/.test(key)?'live':'test'
+const hex=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>b.toString(16).padStart(2,'0')).join('')
+const sha256Hex=async s=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))),b=>b.toString(16).padStart(2,'0')).join('')
+async function sessionUser(req,env){
+ const token=(req.headers.get('cookie')||'').match(/(?:^|;\s*)shipsite_session=([^;]*)/)?.[1]
+ if(!token)return null
+ const row=await env.DB.prepare(`SELECT s.user_sub, s.user_email FROM shipsite_sessions s WHERE s.token_hash=? AND s.expires_at>?`)
+  .bind(await sha256Hex(decodeURIComponent(token)),new Date().toISOString()).first()
+ return row||null
+}
+async function stripeApi(env,path,params){
+ const res=await fetch('https://api.stripe.com/v1/'+path,{method:'POST',headers:{Authorization:'Bearer '+stripeKey(env),'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(params).toString()})
+ const data=await res.json().catch(()=>null)
+ if(!res.ok)throw Object.assign(new Error('stripe_error'),{code:'stripe_error',provider:data&&data.error&&data.error.code,status:res.status})
+ return data
+}
+async function stripeGet(env,path){
+ const res=await fetch('https://api.stripe.com/v1/'+path,{headers:{Authorization:'Bearer '+stripeKey(env)}})
+ const data=await res.json().catch(()=>null)
+ if(!res.ok)throw Object.assign(new Error('stripe_error'),{code:'stripe_error',provider:data&&data.error&&data.error.code,status:res.status})
+ return data
+}
+function freePlan(){return {tier:'free',status:'free',billing_period:null,remaining:0,reset_at:null,paid_access:false,limits:{recipes:0,versions:0,enhanced_monthly:0,batch_lengths:0}}}
+const planLimits=tier=>tier.startsWith('studio')?{recipes:100,versions:100,enhanced_monthly:0,batch_lengths:4}:{recipes:25,versions:0,enhanced_monthly:0,batch_lengths:1}
+async function payPlan(req,env){
+ const user=await sessionUser(req,env)
+ if(!user)return json(freePlan())
+ const ent=await env.DB.prepare(`SELECT tier_id,billing_period FROM shipsite_entitlements WHERE project_id=? AND user_sub=? AND status='active' ORDER BY granted_at DESC LIMIT 1`)
+  .bind(env.SHIPSITE_PROJECT_ID,user.user_sub).first()
+ if(!ent)return json(freePlan())
+ return json({tier:ent.tier_id,status:'active',billing_period:ent.billing_period,remaining:0,reset_at:null,paid_access:true,limits:planLimits(ent.tier_id)})
+}
+function payStatus(env){
+ const key=stripeKey(env)
+ let products
+ try{products=['creator','creator-year','studio','studio-year'].map(id=>priceFor(env,id,id.endsWith('-year')?'year':'month').priceId)}
+ catch{products=['creator','creator-year','studio','studio-year'].map(()=>null)}
+ return json({keysBound:!!key,mode:key?stripeMode(key):'test',project:env.SHIPSITE_PROJECT_ID,products})
+}
+async function payCheckout(req,env){
+ const url=new URL(req.url),origin=url.origin
+ const plan=url.searchParams.get('plan')||''
+ const interval=plan.endsWith('-year')?'year':'month'
+ let price
+ try{price=priceFor(env,plan,interval)}
+ catch(e){return error(e.code||'unknown_plan',400)}
+ const key=stripeKey(env)
+ if(!key)return Response.redirect(origin+'/pricing/',303)
+ const user=await sessionUser(req,env)
+ if(!user){
+  const back=encodeURIComponent(url.pathname+url.search)
+  return new Response(null,{status:303,headers:{Location:'/api/auth/google/start?returnTo='+back,'Cache-Control':'no-store'}})
+ }
+ const orderId='ord_'+hex(12)
+ const now=new Date().toISOString()
+ await env.DB.prepare('INSERT INTO shipsite_orders(order_id,project_id,user_sub,user_email,tier_id,billing_period,amount_usd_cents,currency,status,provider_ref,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)')
+  .bind(orderId,env.SHIPSITE_PROJECT_ID,user.user_sub,user.user_email,plan,interval,amountCents(plan),'usd','pending',null,now,now).run()
+ const cs=await stripeApi(env,'checkout/sessions',{
+  mode:'subscription',
+  'line_items[0][price]':price.priceId,
+  'line_items[0][quantity]':'1',
+  customer_email:user.user_email,
+  client_reference_id:orderId,
+  success_url:origin+'/api/pay/return?session_id={CHECKOUT_SESSION_ID}',
+  cancel_url:origin+'/pricing/',
+  metadata:JSON.stringify(checkoutMetadata(env,orderId,plan))
+ })
+ await env.DB.prepare('UPDATE shipsite_orders SET provider_ref=?,updated_at=? WHERE project_id=? AND order_id=?')
+  .bind(cs.id,now,env.SHIPSITE_PROJECT_ID,orderId).run()
+ return new Response(null,{status:303,headers:{Location:cs.url,'Cache-Control':'no-store'}})
+}
+async function payReturn(req,env){
+ const url=new URL(req.url)
+ const sid=url.searchParams.get('session_id')
+ const done=flag=>new Response(null,{status:303,headers:{Location:'/pricing/?paid='+flag,'Cache-Control':'no-store'}})
+ if(!sid)return done(0)
+ let cs
+ try{cs=await stripeGet(env,'checkout/sessions/'+encodeURIComponent(sid))}catch{return done(0)}
+ if(cs.payment_status!=='paid')return done(0)
+ const order=await env.DB.prepare('SELECT order_id,tier_id,amount_usd_cents FROM shipsite_orders WHERE project_id=? AND provider_ref=?')
+  .bind(env.SHIPSITE_PROJECT_ID,sid).first()
+ if(!order||!cs.metadata||cs.metadata.shipsite_project_id!==env.SHIPSITE_PROJECT_ID||cs.metadata.order_id!==order.order_id
+  ||Number(cs.amount_total)!==order.amount_usd_cents)return done(0)
+ const event={id:'return_'+cs.id,type:'checkout.session.completed',
+  livemode:stripeMode(stripeKey(env))==='live',data:{object:cs}}
+ try{await fulfillStripeEvent(event,env)}catch{return done(0)}
+ return done(1)
+}
+async function payPortal(req,env){
+ const url=new URL(req.url)
+ const user=await sessionUser(req,env)
+ if(!user){
+  const back=encodeURIComponent(url.pathname)
+  return new Response(null,{status:303,headers:{Location:'/api/auth/google/start?returnTo='+back,'Cache-Control':'no-store'}})
+ }
+ if(!stripeKey(env))return Response.redirect(url.origin+'/pricing/',303)
+ const row=await env.DB.prepare(`SELECT provider_ref FROM shipsite_orders WHERE project_id=? AND user_sub=? AND status IN ('paid','refunded') AND provider_ref IS NOT NULL ORDER BY updated_at DESC LIMIT 1`)
+  .bind(env.SHIPSITE_PROJECT_ID,user.user_sub).first()
+ if(!row)return Response.redirect(url.origin+'/pricing/',303)
+ const cs=await stripeGet(env,'checkout/sessions/'+encodeURIComponent(row.provider_ref)).catch(()=>null)
+ if(!cs||!cs.customer)return Response.redirect(url.origin+'/pricing/',303)
+ const portal=await stripeApi(env,'billing_portal/sessions',{customer:cs.customer,return_url:url.origin+'/pricing/'}).catch(()=>null)
+ if(!portal||!portal.url)return Response.redirect(url.origin+'/pricing/',303)
+ return new Response(null,{status:303,headers:{Location:portal.url,'Cache-Control':'no-store'}})
+}
 export async function api(req,env){
  const {pathname:p,origin}=new URL(req.url)
  if(req.method==='GET'){
  switch(p){
  case '/api/auth/config':return authConfig(env)
  case '/api/auth/me':return authMe(req,env)
- case '/api/pay/status':return json({keysBound:false,mode:'test',project:env.SHIPSITE_PROJECT_ID,products:[]})
- case '/api/pay/plan':return json({tier:'free',status:'free',billing_period:null,remaining:0,reset_at:null,paid_access:false,limits:{recipes:0,versions:0,enhanced_monthly:0,batch_lengths:0}})
+ case '/api/pay/status':return payStatus(req,env)
+ case '/api/pay/plan':return payPlan(req,env)
  case '/api/auth/google/start':return googleStart(req,env)
  case '/api/auth/google/callback':return googleCallback(req,env)
- case '/api/pay/return':return Response.redirect(origin+'/',303)
- case '/api/pay/checkout':case '/api/pay/portal':return Response.redirect(origin+'/pricing/',303)
+ case '/api/pay/return':return payReturn(req,env)
+ case '/api/pay/checkout':return payCheckout(req,env)
+ case '/api/pay/portal':return payPortal(req,env)
  default:return error('not_found',404)
  }}
  if(req.method!=='POST')return error('method',405)
