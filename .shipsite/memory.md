@@ -18,6 +18,7 @@ _(none yet)_
 - 2026-12-16 · 首页示例只在主动试听后出现，不改用户参数；成品图必须从当前混音峰值绘制。 — why: 用户要核对剪辑落点，固定示意波形无法反映静音、换版与实际文件。 (from run_1d655208-e38-design)
 
 ## Open issues
+- 2026-12-26 · Production serves version ecb0d58a (old script: payStatus without project/products reading), while current code + restored PAYMENT_PROVIDER/PAYMENT_SECRET_KEY live only in undeployed versions; /api/pay/status answers key — why: Turns 1–6 of run: live status contradicted active-version bindings because secret-change versions (GOOGLE_* etc.) carry an older script; sha256 of latest upload (cd52e9a5…) ≠ active version etag (31e933d8…). Signed probe unverified: OWNER_RELAY_SECRET value is (from run_1be7f6e1-6b9)
 - 2026-12-24 · 本站改动通道被仓库分支重置冲突拦住：任何 patch_site_source 都会在动文件前停止，直到仓库分支与线上版本重新对齐。 — why: 2026-12-22 至 12-24 连续六次同一失败，页面扩写无法开工；恢复前不要再重复提交同一改动。 (from dijiang:turn_2a493aca661d46398a9a)
 
 ## Lessons
