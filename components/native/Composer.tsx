@@ -69,12 +69,12 @@ export function Composer({w,words,title,preset}:{w:UiStrings;words:typeof player
   {error&&<p role="alert">{error}</p>}{dirty&&<p role="status">{w.changed}</p>}
   {mix&&<div ref={out} className="compose-result"><Player key={revision} mix={mix} words={words} remix={generate} interrupt={sample} variation={()=>generate({...mix.score,seed:newSeed()})}/><p className="ss-hint">{w.feedback} <a href="/contact/">{w.feedbackLink}</a></p></div>}
   {!busy&&!mix&&<p className="ss-hint">{w.local}{cached&&` ${w.offline}`}</p>}
- </ToolFrame>
- <div ref={ex} id="example" className="compose-example" data-example="example">
-  <p className="example-spec">{w.sampleRecipe}</p>
-  {sBusy?<div className="working"><strong role="status">{stageFor(sProgress)} {sProgress}%</strong><progress max={100} value={sProgress} aria-label={stageFor(sProgress)}/></div>
-   :example?<div className="compose-result compose-sample" data-tool-output="example" data-sample="example"><Player sample mix={example} words={{...words,play:w.hear,pause:w.pauseSample}}/></div>
-   :sError?<p role="alert">{sError}</p>
-   :<button data-shipsite-sample="" className="quiet example" type="button" onClick={()=>generate({mood:'bright',genre:'lofi',seconds:'30',bpm:96,seed:'cut',muted:[],loop:false},true)}>▶ {w.hear}</button>}
- </div></div>
+  <div ref={ex} id="example" className="compose-example" data-example="example">
+   <p className="example-spec">{w.sampleRecipe}</p>
+   {sBusy?<div className="working"><strong role="status">{stageFor(sProgress)} {sProgress}%</strong><progress max={100} value={sProgress} aria-label={stageFor(sProgress)}/></div>
+    :example?<div className="compose-result compose-sample" data-tool-output="example" data-sample="example"><Player sample mix={example} words={{...words,play:w.hear,pause:w.pauseSample}}/></div>
+    :sError?<p role="alert">{sError}</p>
+    :<button data-shipsite-sample="" className="quiet example" type="button" onClick={()=>generate({mood:'bright',genre:'lofi',seconds:'30',bpm:96,seed:'cut',muted:[],loop:false},true)}>▶ {w.hear}</button>}
+  </div>
+ </ToolFrame></div>
 }
