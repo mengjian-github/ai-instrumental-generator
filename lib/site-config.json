@@ -899,9 +899,9 @@
       "Compose a local vocal-free instrumental from mood, genre, BPM, seed and duration (15/30/60s or custom), preview it with track mutes, regenerate variations, audition a seamless loop and export an exact-frame WAV."
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1052,13 +1052,6 @@
   "footerNote": "Keep a copy of your WAV with your edit.",
   "attribution": false,
   "contactEmail": "hello@aiinstrumentalgenerator.com",
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-TP2K143009",
     "clarity": "zu88b1kkf8",

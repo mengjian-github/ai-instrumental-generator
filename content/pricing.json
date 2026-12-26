@@ -2,7 +2,7 @@
   "title": "AI Instrumental Generator Pricing",
   "description": "Compare free browser composition with Creator and Studio subscriptions for making background music for video and podcasts.",
   "h1": "AI Instrumental Generator Pricing",
-  "heroText": "Make background music for an edit with the free composer. Creator and Studio subscriptions are coming soon.",
+  "heroText": "Make background music for an edit with the free composer. Creator and Studio subscriptions are on sale now.",
   "ctas": [
     {
       "label": "Make a free instrumental",
@@ -41,7 +41,7 @@
     {
       "id": "comparison",
       "title": "Compare workflows",
-      "body": "Free works today. Here’s how the planned subscriptions would change the way you return to a cut.",
+      "body": "Free works today. Here’s how a subscription changes the way you return to a cut.",
       "table": {
         "caption": "What each plan is for",
         "columns": [
@@ -95,7 +95,7 @@
   "faq": [
     {
       "question": "Will my free WAV start a subscription?",
-      "answer": "No. The free composer never asks for payment details. Creator and Studio aren’t on sale yet."
+      "answer": "No. The free composer never asks for payment details. Only a Creator or Studio subscription is billed."
     },
     {
       "question": "How can I return to a free composition?",
@@ -107,11 +107,11 @@
     },
     {
       "question": "When does a subscription renew?",
-      "answer": "Creator and Studio are not on sale yet. When they open, a plan renews at the end of the billing period you chose unless you cancel. The checkout page shows the total and billing interval before you confirm."
+      "answer": "A plan renews at the end of the billing period you chose unless you cancel. The checkout page shows the total and billing interval before you confirm."
     },
     {
       "question": "How do I stop renewal?",
-      "answer": "Cancel before your next renewal to avoid the next charge. You keep access until the paid period ends. If you need help finding the subscription, use the [contact form](/contact/)."
+      "answer": "Use the \"Manage or cancel subscription\" link on the pricing page. It opens the Stripe customer portal, where you cancel before your next renewal to avoid the next charge. You keep access until the paid period ends."
     },
     {
       "question": "How do I ask for a refund?",
@@ -131,7 +131,7 @@
         "name": "When does a subscription renew?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Creator and Studio are not on sale yet. When they open, a plan renews at the end of the billing period you chose unless you cancel. The checkout page shows the total and billing interval before you confirm."
+          "text": "A plan renews at the end of the billing period you chose unless you cancel. The checkout page shows the total and billing interval before you confirm."
         }
       },
       {
@@ -139,7 +139,7 @@
         "name": "How do I stop renewal?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Cancel before your next renewal to avoid the next charge. You keep access until the paid period ends. If you need help finding the subscription, use the contact form."
+          "text": "Use the \"Manage or cancel subscription\" link on the pricing page. It opens the Stripe customer portal, where you cancel before your next renewal to avoid the next charge. You keep access until the paid period ends."
         }
       },
       {

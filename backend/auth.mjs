@@ -61,7 +61,10 @@ const setCookie = (name, value, { maxAge, path = "/", httpOnly = false } = {}) =
 
 // Only a same-site page path may be returned to after sign-in: never another origin, never an API route.
 function safeReturnTo(value) {
-  if (typeof value !== "string" || !value.startsWith("/") || value.startsWith("//") || value.startsWith("/\\") || value.startsWith("/api/")) return "/";
+  if (typeof value !== "string" || !value.startsWith("/") || value.startsWith("//") || value.startsWith("/\\")) return "/";
+  // The checkout and billing-portal flows need to come back to their own API
+  // route after Google sign-in (same origin, GET only), everything else /api/.
+  if (value.startsWith("/api/")) return /^\/api\/pay\/(checkout|portal)(\?.*)?$/.test(value) ? value : "/";
   return value;
 }
 
@@ -164,7 +167,15 @@ export async function authMe(req, env) {
     WHERE s.token_hash = ? AND s.expires_at > ?`)
     .bind(await sha256Hex(token), new Date().toISOString()).first();
   if (!row) return json({ signedIn: false }, 401);
-  return json({ signedIn: true, user: { email: row.user_email, name: row.name ?? null, picture: row.picture ?? null }, plan: "free", subscription: false });
+  const ent = await env.DB
+    .prepare(`SELECT tier_id, billing_period FROM shipsite_entitlements
+      WHERE project_id = ? AND user_sub = ? AND status = 'active'
+      ORDER BY granted_at DESC LIMIT 1`)
+    .bind(env.SHIPSITE_PROJECT_ID, row.user_sub)
+    .first()
+    .catch(() => null);
+  const tier = ent && ent.tier_id ? ent.tier_id : "free";
+  return json({ signedIn: true, user: { email: row.user_email, name: row.name ?? null, picture: row.picture ?? null }, plan: tier, subscription: tier !== "free" });
 }
 
 export async function authLogout(req, env) {

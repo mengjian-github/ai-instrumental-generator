@@ -23,7 +23,7 @@
     {
       "id": "termination",
       "title": "Ending access",
-      "body": "You may stop using the site at any time. The operator may suspend access for violations of these terms and may change or discontinue features or the site. The refund policy governs any unused paid period."
+      "body": "You may stop using the site at any time. To cancel a paid subscription, use the \"Manage or cancel subscription\" link on the pricing page (opens /api/pay/portal, the Stripe customer portal); cancellation takes effect at the end of the current billing period. The operator may suspend access for violations of these terms and may change or discontinue features or the site. The refund policy governs any unused paid period."
     },
     {
       "id": "non-affiliation",
