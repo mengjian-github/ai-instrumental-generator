@@ -61,7 +61,10 @@ const setCookie = (name, value, { maxAge, path = "/", httpOnly = false } = {}) =
 
 // Only a same-site page path may be returned to after sign-in: never another origin, never an API route.
 function safeReturnTo(value) {
-  if (typeof value !== "string" || !value.startsWith("/") || value.startsWith("//") || value.startsWith("/\\") || value.startsWith("/api/")) return "/";
+  if (typeof value !== "string" || !value.startsWith("/") || value.startsWith("//") || value.startsWith("/\\")) return "/";
+  // The checkout and billing-portal flows need to come back to their own API
+  // route after Google sign-in (same origin, GET only), everything else /api/.
+  if (value.startsWith("/api/")) return /^\/api\/pay\/(checkout|portal)(\?.*)?$/.test(value) ? value : "/";
   return value;
 }
 

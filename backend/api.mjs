@@ -54,28 +54,47 @@ async function payCheckout(req,env){
  catch(e){return error(e.code||'unknown_plan',400)}
  const key=stripeKey(env)
  if(!key)return Response.redirect(origin+'/pricing/',303)
- const user=await sessionUser(req,env)
+ let user
+ try{user=await sessionUser(req,env)}
+ catch{return new Response(null,{status:303,headers:{Location:origin+'/pricing/?checkout_error=1','Cache-Control':'no-store'}})}
  if(!user){
   const back=encodeURIComponent(url.pathname+url.search)
   return new Response(null,{status:303,headers:{Location:'/api/auth/google/start?returnTo='+back,'Cache-Control':'no-store'}})
  }
  const orderId='ord_'+hex(12)
  const now=new Date().toISOString()
- await env.DB.prepare('INSERT INTO shipsite_orders(order_id,project_id,user_sub,user_email,tier_id,billing_period,amount_usd_cents,currency,status,provider_ref,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)')
-  .bind(orderId,env.SHIPSITE_PROJECT_ID,user.user_sub,user.user_email,plan,interval,amountCents(plan),'usd','pending',null,now,now).run()
- const cs=await stripeApi(env,'checkout/sessions',{
-  mode:'subscription',
-  'line_items[0][price]':price.priceId,
-  'line_items[0][quantity]':'1',
-  customer_email:user.user_email,
-  client_reference_id:orderId,
-  success_url:origin+'/api/pay/return?session_id={CHECKOUT_SESSION_ID}',
-  cancel_url:origin+'/pricing/',
-  metadata:JSON.stringify(checkoutMetadata(env,orderId,plan))
- })
- await env.DB.prepare('UPDATE shipsite_orders SET provider_ref=?,updated_at=? WHERE project_id=? AND order_id=?')
-  .bind(cs.id,now,env.SHIPSITE_PROJECT_ID,orderId).run()
- return new Response(null,{status:303,headers:{Location:cs.url,'Cache-Control':'no-store'}})
+ // Nothing here may escape as an unhandled Worker exception (1101): a Stripe,
+ // binding or D1 failure redirects the buyer back to pricing with an error flag
+ // and leaves no payable order behind.
+ try{
+  const meta=checkoutMetadata(env,orderId,plan)
+  await env.DB.prepare('INSERT INTO shipsite_orders(order_id,project_id,user_sub,user_email,tier_id,billing_period,amount_usd_cents,currency,status,provider_ref,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)')
+   .bind(orderId,env.SHIPSITE_PROJECT_ID,user.user_sub,user.user_email,plan,interval,amountCents(plan),'usd','pending',null,now,now).run()
+  let cs
+  try{
+   cs=await stripeApi(env,'checkout/sessions',{
+    mode:'subscription',
+    'line_items[0][price]':price.priceId,
+    'line_items[0][quantity]':'1',
+    customer_email:user.user_email,
+    client_reference_id:orderId,
+    success_url:origin+'/api/pay/return?session_id={CHECKOUT_SESSION_ID}',
+    cancel_url:origin+'/pricing/',
+    'metadata[shipsite_project_id]':meta.shipsite_project_id,
+    'metadata[order_id]':meta.order_id,
+    'metadata[shipsite_tier_id]':meta.shipsite_tier_id
+   })
+  }catch(e){
+   await env.DB.prepare("UPDATE shipsite_orders SET status='failed',updated_at=? WHERE project_id=? AND order_id=? AND status='pending'")
+    .bind(now,env.SHIPSITE_PROJECT_ID,orderId).run().catch(()=>null)
+   return new Response(null,{status:303,headers:{Location:origin+'/pricing/?checkout_error=1','Cache-Control':'no-store'}})
+  }
+  await env.DB.prepare('UPDATE shipsite_orders SET provider_ref=?,updated_at=? WHERE project_id=? AND order_id=?')
+   .bind(cs.id,now,env.SHIPSITE_PROJECT_ID,orderId).run()
+  return new Response(null,{status:303,headers:{Location:cs.url,'Cache-Control':'no-store'}})
+ }catch(e){
+  return new Response(null,{status:303,headers:{Location:origin+'/pricing/?checkout_error=1','Cache-Control':'no-store'}})
+ }
 }
 async function payReturn(req,env){
  const url=new URL(req.url)
@@ -84,6 +103,7 @@ async function payReturn(req,env){
  if(!sid)return done(0)
  let cs
  try{cs=await stripeGet(env,'checkout/sessions/'+encodeURIComponent(sid))}catch{return done(0)}
+ try{
  if(cs.payment_status!=='paid')return done(0)
  const order=await env.DB.prepare('SELECT order_id,tier_id,amount_usd_cents FROM shipsite_orders WHERE project_id=? AND provider_ref=?')
   .bind(env.SHIPSITE_PROJECT_ID,sid).first()
@@ -92,10 +112,12 @@ async function payReturn(req,env){
  const event={id:'return_'+cs.id,type:'checkout.session.completed',
   livemode:stripeMode(stripeKey(env))==='live',data:{object:cs}}
  try{await fulfillStripeEvent(event,env)}catch{return done(0)}
+ }catch{return done(0)}
  return done(1)
 }
 async function payPortal(req,env){
  const url=new URL(req.url)
+ try{
  const user=await sessionUser(req,env)
  if(!user){
   const back=encodeURIComponent(url.pathname)
@@ -110,6 +132,9 @@ async function payPortal(req,env){
  const portal=await stripeApi(env,'billing_portal/sessions',{customer:cs.customer,return_url:url.origin+'/pricing/'}).catch(()=>null)
  if(!portal||!portal.url)return Response.redirect(url.origin+'/pricing/',303)
  return new Response(null,{status:303,headers:{Location:portal.url,'Cache-Control':'no-store'}})
+ }catch{
+  return new Response(null,{status:303,headers:{Location:url.origin+'/pricing/','Cache-Control':'no-store'}})
+ }
 }
 export async function api(req,env){
  const {pathname:p,origin}=new URL(req.url)

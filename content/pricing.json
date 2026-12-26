@@ -111,7 +111,7 @@
     },
     {
       "question": "How do I stop renewal?",
-      "answer": "Cancel before your next renewal to avoid the next charge. You keep access until the paid period ends. If you need help finding the subscription, use the [contact form](/contact/)."
+      "answer": "Use the \"Manage or cancel subscription\" link on the pricing page. It opens the Stripe customer portal, where you cancel before your next renewal to avoid the next charge. You keep access until the paid period ends."
     },
     {
       "question": "How do I ask for a refund?",
@@ -139,7 +139,7 @@
         "name": "How do I stop renewal?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Cancel before your next renewal to avoid the next charge. You keep access until the paid period ends. If you need help finding the subscription, use the contact form."
+          "text": "Use the \"Manage or cancel subscription\" link on the pricing page. It opens the Stripe customer portal, where you cancel before your next renewal to avoid the next charge. You keep access until the paid period ends."
         }
       },
       {
