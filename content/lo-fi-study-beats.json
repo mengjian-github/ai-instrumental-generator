@@ -2,15 +2,49 @@
   "title": "Lo-fi Study Beats — Free and Loopable in Your Browser",
   "description": "Make free lo-fi study beats in your browser — calm, vocal-free loops that play while you study or read. No sign-in; export a WAV when one fits.",
   "h1": "Free lo-fi study beats you can loop in your browser",
-  "heroText": "Calm, vocal-free instrumental beats that loop right in the browser while you study or read. Each beat is a short composed loop that repeats cleanly — not a streamed playlist, and no track with vocals to skip.",
+  "heroText": "Pick a mood and tempo above, press Generate instrumental, and listen twice to hear the loop wrap cleanly.",
   "ctas": [
     {
-      "label": "Set Mood Calm, Genre Lo-fi and generate a study beat",
-      "href": "/lo-fi-study-beats/",
+      "label": "Jump back to the study beat generator",
+      "href": "/lo-fi-study-beats/#composer",
       "primary": true
     }
   ],
   "sections": [
+    {
+      "id": "rebuild-30s-loop",
+      "title": "A 30-second loop you can rebuild exactly",
+      "body": "The generator on this page is the full working tool, not a preview of something else. It is already set to Mood Calm, Genre Lo-fi, 30 seconds and 80 BPM. Open More options to see Tempo (BPM), Seed and the track mutes, then press Generate instrumental and use the player controls to listen. Because the music is composed in your browser from musical rules rather than a trained model, the same settings and the same seed write the same notes again. That makes a study loop something you can rebuild on another laptop or tomorrow morning instead of hoping to find it again in a playlist. For a checked reference point, try the reproducible example already noted under the player: Bright mood, Lo-fi genre, 30 seconds, 96 BPM, and seed “cut”. Enter those exact values and press Generate instrumental; when you return to your own study settings, switch Mood back to Calm and Tempo back to a slower band. Keep one small notebook of seeds that worked for you. Write down four things together — mood, genre, duration in seconds and BPM, plus the seed word — because changing any one of them changes the arrangement you hear. A seed is not a filename or a saved account item; nothing is uploaded to a server, so your notes are the reliable record. If you want to test two ideas side by side, write down the first seed before you touch Regenerate variation, then compare how the chord bed and drum pattern feel under a page of dense reading.",
+      "items": [
+        {
+          "title": "Exact reference recipe",
+          "body": "Mood Bright, Genre Lo-fi, Duration 30 seconds, Tempo 96 BPM and seed “cut” reproduce the labelled example in the tool. For calmer reading, keep the same seed and switch only Mood to Calm so you can hear what mood alone changes."
+        },
+        {
+          "title": "What reproducible means here",
+          "body": "It means the rule-based composer in this browser rebuilds the same sequence from the same inputs. It does not mean two different seeds will sound similar, and it does not save a history list for you."
+        },
+        {
+          "title": "Keep the inputs visible",
+          "body": "On a narrow phone screen keep Duration and Mood above the fold, and open More options only when you are ready to type a seed or nudge the BPM. All input stays in the tool itself at the top of this page."
+        }
+      ]
+    },
+    {
+      "id": "no-vocals-reading",
+      "title": "Why no vocals helps you keep reading",
+      "body": "A study loop works best when nothing in it competes with the sentence in front of you. This is not a taste choice: reading-comprehension research finds that lyrics measurably hurt comprehension while steady, vocal-free soundtracks interfered far less (Perham & Currie, 2014, Applied Cognitive Psychology). The engine on this page never writes a vocal track, so every beat you generate is instrumental from the first note to the loop's end.",
+      "items": [
+        {
+          "title": "Mute the Drums track",
+          "body": "A softer bed with drums silenced stays out of the way during dense reading, and you can unmute them for lighter work."
+        },
+        {
+          "title": "Regenerate variation",
+          "body": "Use Regenerate variation until a fresh melody or chord progression fits the mood of the session — and note the seed first so you can get the earlier one back."
+        }
+      ]
+    },
     {
       "id": "how-the-music-is-made",
       "title": "How the music is made",
@@ -19,7 +53,7 @@
     {
       "id": "recipe",
       "title": "The recipe for a study beat",
-      "body": "Open the [generator](/) and set it up in a minute:",
+      "body": "Open More options in the generator above and set it up in a minute:",
       "items": [
         {
           "title": "Mood Calm, Genre Lo-fi",
@@ -40,39 +74,43 @@
       ]
     },
     {
-      "id": "free-and-local",
-      "title": "Free, and it stays on your device",
-      "body": "No sign-in, no upload, no paid credits. Generation, playback and WAV export all run locally in your browser, with zero server metering — nothing about your study session leaves the page, the same local rendering path the [Audacity manual's guide to working without server upload](https://manual.audacityteam.org/) would recognise."
-    },
-    {
-      "id": "study-session-tips",
-      "title": "Tune it to the session",
-      "body": "Two adjustments make a beat sit better under reading:",
+      "id": "check-the-loop-join",
+      "title": "Check the loop before you settle in",
+      "body": "Play the preview twice through and listen to the boundary where the loop wraps. The engine writes a smoothed join, so the repeat lands without a click or a pause — but your ears are the final check. Three checks take under a minute:",
       "items": [
         {
-          "title": "Mute the Drums track",
-          "body": "A softer bed with drums silenced stays out of the way during dense reading, and you can unmute them for lighter work. Reading-comprehension research agrees the vocal-free part is what counts: lyrics measurably hurt comprehension while steady soundtracks interfered far less (Perham & Currie, 2014, [Applied Cognitive Psychology](https://onlinelibrary.wiley.com/doi/10.1002/acp.3046))."
+          "title": "Listen to the join twice",
+          "body": "With Seamless loop on, let the beat wrap at least twice and listen only to the boundary. A click or a hiccup there is a join problem, not a composition problem."
         },
         {
-          "title": "Regenerate variation",
-          "body": "Use Regenerate variation until a fresh melody or chord progression fits the mood of the session."
+          "title": "Compare Seamless on and off",
+          "body": "Turn Seamless loop off and play the last second into the first. If the off version sounds fine too, the loop is clean; if only the on version does, the smoothing is doing its job."
+        },
+        {
+          "title": "Verify the exported WAV",
+          "body": "Export WAV (stereo, 48 kHz) and play the file's own start and end before you rely on it in a session or an editor — the export is rendered from the same mix you heard, but the file is what you keep."
         }
       ]
     },
     {
-      "id": "check-the-loop-join",
-      "title": "Check the join",
-      "body": "Play the preview twice through and listen to the boundary where the loop wraps. The engine writes a smoothed join, so the repeat lands without a click or a pause — but your ears are the final check."
-    },
-    {
-      "id": "keep-the-music",
-      "title": "Keep the music playing",
-      "body": "For a session at the desk, leave the tab open with Seamless loop on and let it repeat. To listen offline — on a walk, on another device — Export WAV (stereo, 48 kHz) and keep the file. If the session is a recording rather than a study block, [how to add background music to a podcast](/background-music-workflow/) walks through fitting a cue under narration, and the [podcast intro and outro music generator](/podcast-intro-music/) turns the same loop engine into a checked 15 s or 30 s show intro."
+      "id": "troubleshooting",
+      "title": "If a beat will not play or export",
+      "body": "Everything here runs locally in your browser — no upload, no server, no paid credits — so most problems are solved in the tab itself. Generation, playback and export all keep working without an internet connection once the page is open. If the player is silent, check the tab is not muted and the browser's own audio is not; if Export WAV produces nothing, try a shorter duration once to confirm the engine still renders. When a bug survives that, send the browser name and the exact settings — mood, genre, duration, BPM and seed — through the contact page, and the same seed reproduces the same notes for whoever reads it.",
+      "items": [
+        {
+          "title": "No sound at all",
+          "body": "Browsers block audio until you interact with the page: press Generate instrumental or the play control once, then check the tab and system volume."
+        },
+        {
+          "title": "Export gives an empty or unplayable file",
+          "body": "Render a shorter loop once (15 seconds) to confirm the engine works, then retry your setting; if it still fails, note the browser, the settings and the seed and report it on the contact page."
+        }
+      ]
     },
     {
       "id": "back-to-the-beats",
       "title": "Back to the beats",
-      "body": "Regenerate a fresh study beat in the [generator on this page](/lo-fi-study-beats/) whenever the session needs new background music."
+      "body": "Regenerate a fresh study beat in the generator on this page whenever the session needs new background music. If your next project is a podcast, the [podcast intro and outro music generator](/podcast-intro-music/) builds a matching 15-second cue on the same rule-based engine."
     }
   ],
   "faq": [
