@@ -140,3 +140,65 @@ main.policy p,main.policy li{max-width:68ch}
 .ss-plan-name > .ss-plan-rec{display:inline-block;margin-inline-start:var(--space-2xs);padding:0 var(--space-2xs);border-radius:999px;background:#ffcebc;color:#521735;font-size:var(--step--1);font-weight:600;line-height:1.6;vertical-align:middle}
 /* The feedback invite under a finished mix reads as a link in the tool's accent. */
 .compose-result .ss-hint a{color:var(--accent,currentColor);text-decoration:underline;text-underline-offset:2px}
+
+/* Keep the full wordmark beside the account and menu. */
+@media (max-width: 48rem) {
+  .ss-header .ss-header-row { gap: 8px; }
+  .ss-header .ss-header-row > a.wordmark { min-inline-size: 0; gap: 6px; }
+  .ss-header .ss-header-row > a.wordmark > span {
+    white-space: normal; text-wrap: balance; line-height: 1.2;
+    overflow: visible; text-overflow: clip; font-size: 15px;
+  }
+  .ss-header .wordmark img { flex: 0 0 auto; }
+}
+@media (max-width: 23rem) {
+  .ss-header .wordmark img { display: none; }
+  .ss-header .ss-header-row > a.wordmark > span { font-size: 14px; }
+}
+
+/* One continuous reading column for guides, policies and plain instructions.
+   Leave the editor, pricing grid and side-by-side features at full width. */
+main > article:not(:has(.ss-index, .ss-body[data-aside])) > .ss-section > .ss-container,
+main#main.inbox > .ss-section > .ss-container {
+  grid-column: feature;
+  inline-size: min(100%, 48rem);
+  margin-inline: auto;
+  min-inline-size: 0;
+}
+main > article > .ss-section > .ss-container > .ss-head {
+  max-inline-size: 100%;
+}
+main > article > .ss-section .ss-head > .ss-lead,
+main#main > .ss-hero:has(.ss-tool) ~ .ss-section > .ss-container > .ss-head > .ss-lead {
+  font-size: var(--step-0); line-height: 1.6;
+}
+main > article > .ss-section + .ss-section:not(.ss-band),
+main > .ss-hero:has(.ss-tool) ~ .ss-section + .ss-section:not(.ss-band,.ss-closing) {
+  padding-block-start: 0;
+}
+main > article > .ss-section:not(.ss-band,.ss-closing) {
+  padding-block-end: clamp(36px, 4vw, 56px);
+}
+main#main > article > p.ss-hint {
+  inline-size: min(48rem, 100% - 2 * var(--ss-gutter));
+  margin: 0 auto var(--ss-group);
+}
+main#main > .ss-hero:has(.ss-tool) ~ .ss-section > .ss-container {
+  grid-column: feature;
+  inline-size: min(100%, 64rem);
+  margin-inline: auto;
+  min-inline-size: 0;
+}
+main#main > .ss-hero:has(.ss-tool) ~ .ss-section > .ss-container > .ss-head {
+  inline-size: 100%;
+  max-inline-size: 100%;
+  margin-inline: 0;
+}
+main#main > .ss-hero:has(.ss-tool) ~ .ss-section > .ss-container > .ss-head > :is(h2, .ss-lead) {
+  margin-inline: 0;
+  text-align: start;
+  max-inline-size: 48rem;
+}
+main#main > .ss-hero:has(.ss-tool) ~ .ss-section > .ss-container > .ss-head > h2 {
+  font-size: var(--step-2); line-height: 1.22;
+}
