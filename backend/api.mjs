@@ -1,6 +1,7 @@
 import {authConfig,authMe,googleStart,googleCallback,authLogout} from './auth.mjs'
 import {stripeWebhook,fulfillStripeEvent} from './stripe-fulfill.mjs'
 import {priceFor,amountCents,checkoutMetadata} from './pricing.mjs'
+import {settleTrialTask} from './trial-task.mjs'
 const json=(v,status=200)=>Response.json(v,{status,headers:{'Cache-Control':'no-store'}})
 const error=(error,status=400)=>json({error},status)
 // Stripe key by deployment environment ([env.preview] charges with the owner's
@@ -182,12 +183,18 @@ export async function api(req,env){
  }
  if(p==='/api/_site/events'){
  const {path,name,props}=data
- if(typeof name!=='string'||!/^[a-z_]{2,48}$/.test(name)||['purchase','checkout_started','refund'].includes(name))return error('invalid_event')
+ if(typeof name!=='string'||!/^[a-z_]{2,48}$/.test(name)||['purchase','checkout_started','refund','trial_task'].includes(name))return error('invalid_event')
  const clean=Object.fromEntries(Object.entries(props||{}).filter(([k,v])=>/^(retry|probe|reason|tool|capability|operation|plan|tier|where|moment|plan_id|offer_id|offer|product|experiment|variant|error|duration_ms|format|source|status|step|value|count|entrance|referrer|utm_source|utm_medium|utm_campaign|attempt_id|sample_code)$/.test(k)&&['string','number','boolean'].includes(typeof v)&&String(v).length<120))
  if(req.headers.has('x-shipsite-probe'))clean.probe=true
  const id='evt_'+Array.from(crypto.getRandomValues(new Uint8Array(8)),n=>n.toString(16).padStart(2,'0')).join('')
  const sid=typeof data.sid==='string'?data.sid.slice(0,64):''
  await env.DB.prepare('INSERT INTO shipsite_events(id,name,path,props,sid,occurred_at) VALUES(?,?,?,?,?,?)').bind(id,name,/^\/[a-z/]{0,60}$/.test(path)?path:'/',JSON.stringify(clean),sid,now).run()
+ if((name==='task_complete'||name==='task_error')&&!clean.probe&&!clean.sample_code&&typeof clean.attempt_id==='string'&&/^[a-z0-9][a-z0-9-]{7,63}$/i.test(clean.attempt_id)){
+  let user=null
+  try{user=await sessionUser(req,env)}catch{}
+  try{await settleTrialTask(env,{projectId:env.SHIPSITE_PROJECT_ID,jobId:clean.attempt_id,ok:name==='task_complete',path:/^\/[a-z/]{0,60}$/.test(path)?path:'/',sid,userSub:user?user.user_sub:null})}
+  catch(e){console.error('trial_task settlement failed:',e&&e.message)}
+ }
  return json({ok:true})
  }
  return error('not_found',404)
