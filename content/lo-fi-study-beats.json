@@ -52,6 +52,7 @@
     },
     {
       "id": "recipe",
+      "anchors": ["study-session-tips"],
       "title": "The recipe for a study beat",
       "body": "Open More options in the generator above and set it up in a minute:",
       "items": [
@@ -94,6 +95,7 @@
     },
     {
       "id": "troubleshooting",
+      "anchors": ["free-and-local"],
       "title": "If a beat will not play or export",
       "body": "Everything here runs locally in your browser — no upload, no server, no paid credits — so most problems are solved in the tab itself. Generation, playback and export all keep working without an internet connection once the page is open. If the player is silent, check the tab is not muted and the browser's own audio is not; if Export WAV produces nothing, try a shorter duration once to confirm the engine still renders. When a bug survives that, send the browser name and the exact settings — mood, genre, duration, BPM and seed — through the contact page, and the same seed reproduces the same notes for whoever reads it.",
       "items": [
@@ -109,6 +111,7 @@
     },
     {
       "id": "back-to-the-beats",
+      "anchors": ["keep-the-music"],
       "title": "Back to the beats",
       "body": "Regenerate a fresh study beat in the generator on this page whenever the session needs new background music. If your next project is a podcast, the [podcast intro and outro music generator](/podcast-intro-music/) builds a matching 15-second cue on the same rule-based engine."
     }
