@@ -56,6 +56,8 @@ export type PageVideo = { src: string; title: string };
 
 export type PageSection = {
   id: string;
+  /** Extra in-page anchor ids a text link may point at alongside `id`. */
+  anchors?: string[];
   title: string;
   body: string;
   items?: { title: string; body: string }[];
