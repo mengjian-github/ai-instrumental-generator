@@ -13,6 +13,7 @@ import PricingPage from "./PricingPage";
 import PrivacyPage from "./PrivacyPage";
 import RefundPage from "./RefundPage";
 import StudyBeatsPage from "./StudyBeatsPage";
+import RoyaltyFreeInstrumentalPage from "./RoyaltyFreeInstrumentalPage";
 import TermsPage from "./TermsPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
@@ -31,6 +32,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/lo-fi-study-beats/": StudyBeatsPage,
   "/background-music-workflow/": BackgroundMusicWorkflowPage,
   "/podcast-intro-music/": PodcastIntroMusicPage,
+  "/royalty-free-ai-instrumental-generator/": RoyaltyFreeInstrumentalPage,
   "/cookies/": CookiesPage,
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
