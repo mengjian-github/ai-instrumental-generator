@@ -241,6 +241,17 @@
       "navLabel": "Podcast intro music",
       "lastModified": "2026-12-25",
       "canonical": "/podcast-intro-music/"
+    },
+    {
+      "path": "/royalty-free-ai-instrumental-generator/",
+      "contentKey": "royalty-free-ai-instrumental-generator",
+      "role": "tool_variant",
+      "title": "Royalty Free AI Instrumental Generator — Export & Rebuild",
+      "description": "Compose a vocal-free instrumental in your browser, check the terms before you publish, then export the WAV and rebuild the same take from its seed.",
+      "index": true,
+      "navLabel": "Royalty Free Instrumental",
+      "lastModified": "2026-12-27",
+      "canonical": "/royalty-free-ai-instrumental-generator/"
     }
   ],
   "nav": [
@@ -263,6 +274,10 @@
     {
       "label": "Podcast intro music",
       "href": "/podcast-intro-music/"
+    },
+    {
+      "label": "Royalty Free Instrumental",
+      "href": "/royalty-free-ai-instrumental-generator/"
     }
   ],
   "navGroups": [],
