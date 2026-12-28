@@ -65,6 +65,17 @@ export const playerWords = {
  play:'Play preview', pause:'Pause preview',export:'Export WAV', seek:'Seek preview',loop:'Seamless loop',mute:'Mute',restore:'Restore tracks',silent:'All tracks are muted. Preview and WAV will be silent.',
  melody:'Melody',chords:'Chords',bass:'Bass',drums:'Drums',exporting:'Encoding WAV',playError:'Could not play this track. Check your browser audio and try again.',downloadError:'Could not encode this mix. Try a shorter duration.', variation:'Regenerate variation',sample:'Sample track',mix:'Your mix', seconds:'seconds',frames:'frames'
 }
+// The Creator entry offer, as rendered on /pricing/: the card's button, terms
+// and checkout link reuse it verbatim; no other price or tier is sold here.
+export const paywallWords={
+ saveRecipe:'Save these settings',
+ batch:'Batch delivery',
+ title:'Pick up your sound on the next edit without rebuilding your setup.',
+ bullet1:'Save settings for the next episode.',
+ bullet2:'25 saved recipes.',
+ bullet3:'100 jobs per month.',
+ workaround:'The free download still works — nothing changes on this result.',
+}
 export const inboxWords={email:'Reply email',message:'Message',send:'Send message',pending:'Sending…',ok:'Message received. We’ll reply by email.',failure:'We couldn’t save your message. Check your email and try again.',empty:'Enter a message first.',contact:'Contact',index:'On this page'}
 export const policy={home:'AI Instrumental Generator',contact:'Send a privacy request',privacy:'Privacy Policy',billing:'Contact billing support',soon:'Coming soon',period:'Billing period'}
 export const priceWords={save:'Yearly billing is about 17% less than monthly.',month:'Monthly',year:'Yearly · Save 17% versus monthly',soon:'Coming soon',rec:'Recommended',buy:'Get {plan}',manage:'Manage or cancel subscription',manageHint:' — already a subscriber? Sign in and open the Stripe customer portal to update your payment method or cancel anytime.'}

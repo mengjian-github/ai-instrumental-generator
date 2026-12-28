@@ -140,6 +140,8 @@ main.policy p,main.policy li{max-width:68ch}
 .ss-plan-name > .ss-plan-rec{display:inline-block;margin-inline-start:var(--space-2xs);padding:0 var(--space-2xs);border-radius:999px;background:#ffcebc;color:#521735;font-size:var(--step--1);font-weight:600;line-height:1.6;vertical-align:middle}
 /* The feedback invite under a finished mix reads as a link in the tool's accent. */
 .compose-result .ss-hint a{color:var(--accent,currentColor);text-decoration:underline;text-underline-offset:2px}
+.compose-paid-actions{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.compose-paid-actions [aria-expanded='true']{font-weight:700}
 
 /* Keep the full wordmark beside the account and menu. */
 @media (max-width: 48rem) {

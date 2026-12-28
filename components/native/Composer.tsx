@@ -1,7 +1,8 @@
 'use client'
 import { useState,useRef,useEffect } from 'react'
 import {ToolFrame,Fields,Field,PrimaryAction} from '@/components/Layout'
-import {type UiStrings,type playerWords} from '@/lib/ui-strings'
+import {type UiStrings,type playerWords,paywallWords} from '@/lib/ui-strings'
+import {OfferCard} from '@/components/Paywall'
 import {Player} from './Player'
 import {renderScore,type Score,type Mix} from './score'
 
@@ -13,6 +14,7 @@ export function Composer({w,words,title,preset}:{w:UiStrings;words:typeof player
  const [form,setForm]=useState({...initial,...preset}),[mix,setMix]=useState<Mix|null>(null),[revision,setRevision]=useState(0)
  const [progress,setProgress]=useState<number|null>(null),[error,setError]=useState(''),[dirty,setDirty]=useState(false)
  const [sample,setSample]=useState(false),[example,setExample]=useState<Mix|null>(null),[sError,setSError]=useState(''),[sProgress,setSProgress]=useState<number|null>(null)
+ const [paid,setPaid]=useState<null|'recipe'|'batch'>(null)
  const job=useRef<AbortController|null>(null),more=useRef<HTMLDetailsElement>(null),out=useRef<HTMLDivElement>(null),ex=useRef<HTMLDivElement>(null)
  const busy=progress!==null, sBusy=sProgress!==null, seconds=form.duration==='custom'?form.seconds:form.duration
  const invalidTime=!/^\d*\.?\d+$/.test(seconds)||Number(seconds)<1||Number(seconds)>120
@@ -35,7 +37,7 @@ export function Composer({w,words,title,preset}:{w:UiStrings;words:typeof player
  },[])
  useEffect(()=>()=>job.current?.abort(),[])
  function change(id:Key,v:string){
-  setForm({...form,[id]:v});setError('');if(mix){setMix(null);setDirty(true)}
+  setForm({...form,[id]:v});setError('');if(mix){setMix(null);setDirty(true);setPaid(null)}
  }
  function field(id:Key){
   const attrs={id,name:id,'data-tool-input':id,value:form[id],disabled:busy,onChange:(e:React.ChangeEvent<HTMLSelectElement|HTMLInputElement>)=>change(id,e.target.value)}
@@ -49,7 +51,7 @@ export function Composer({w,words,title,preset}:{w:UiStrings;words:typeof player
    document.getElementById(invalidTime?'seconds':'bpm')?.focus();return
   }
   const s:Score=score??{mood:form.mood,genre:form.genre,seconds,bpm:+form.bpm,seed:form.seed||newSeed(),loop:false,muted:[]}
-  if(!isSample){setForm({...form,seed:s.seed});if(more.current)more.current.open=false;setMix(null)}
+  if(!isSample){setForm({...form,seed:s.seed});if(more.current)more.current.open=false;setMix(null);setPaid(null)}
   setSample(isSample);setExample(null);setError('');if(!isSample)setDirty(false)
   const setP=isSample?setSProgress:setProgress
   setP(0)
@@ -67,7 +69,15 @@ export function Composer({w,words,title,preset}:{w:UiStrings;words:typeof player
   <details className="ss-tool-more" ref={more}><summary>{w.more}</summary><Fields className="compose-tuning">{field('bpm')}{field('seed')}</Fields></details>
   {busy?<div className="working"><strong role="status">{stageFor(progress)} {progress}%</strong><progress max={100} value={progress} aria-label={stageFor(progress)}/><button type="button" className="quiet" onClick={()=>job.current?.abort()}>{w.cancel}</button></div>:mix?null:<PrimaryAction data-tool-primary data-tool-run="compose" aria-disabled={invalidTempo||invalidTime} onClick={()=>generate()}>{invalidTime?w.fixSeconds:invalidTempo?w.fixTempo:w.start}</PrimaryAction>}
   {error&&<p role="alert">{error}</p>}{dirty&&<p role="status">{w.changed}</p>}
-  {mix&&<div ref={out} className="compose-result"><Player key={revision} mix={mix} words={words} remix={generate} interrupt={sample} variation={()=>generate({...mix.score,seed:newSeed()})}/><p className="ss-hint">{w.feedback} <a href="/contact/">{w.feedbackLink}</a></p></div>}
+  {mix&&<div ref={out} className="compose-result"><Player key={revision} mix={mix} words={words} remix={generate} interrupt={sample} variation={()=>generate({...mix.score,seed:newSeed()})}/>
+   {/* Paid-side actions: free WAV download in Player stays ungated and unmarked. The offer literals
+       mirror the Creator entry offer on /pricing/ ("Get Creator — $9/month", plan=creator). */}
+   <div className="compose-paid-actions">
+    <button type="button" className="quiet" onClick={()=>setPaid(p=>p==='recipe'?null:'recipe')}>{paywallWords.saveRecipe}</button>
+    <button type="button" className="quiet" onClick={()=>setPaid(p=>p==='batch'?null:'batch')}>{paywallWords.batch}</button>
+    {paid?<OfferCard moment="result" title={paywallWords.title} bullets={[paywallWords.bullet1,paywallWords.bullet2,paywallWords.bullet3]} workaround={paywallWords.workaround} offer={{id:'creator-intro',tierId:'creator',button:'Get Creator — $9/month',terms:null,href:'/api/pay/checkout?plan=creator'}}/>:null}
+   </div>
+   <p className="ss-hint">{w.feedback} <a href="/contact/">{w.feedbackLink}</a></p></div>}
   {!busy&&!mix&&<p className="ss-hint">{w.local}{cached&&` ${w.offline}`}</p>}
   <div ref={ex} id="example" className="compose-example" data-example="example">
    <p className="example-spec">{w.sampleRecipe}</p>
