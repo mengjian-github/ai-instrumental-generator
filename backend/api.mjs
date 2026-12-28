@@ -194,12 +194,12 @@ export async function api(req,env){
  if(p==='/api/_site/events'){
  const {path,name,props}=data
  if(typeof name!=='string'||!/^[a-z_]{2,48}$/.test(name)||['purchase','checkout_started','refund','trial_task'].includes(name))return error('invalid_event')
- const clean=Object.fromEntries(Object.entries(props||{}).filter(([k,v])=>/^(retry|probe|reason|tool|capability|operation|plan|tier|where|moment|plan_id|offer_id|offer|product|experiment|variant|error|duration_ms|format|source|status|step|value|count|entrance|referrer|utm_source|utm_medium|utm_campaign|attempt_id|sample_code)$/.test(k)&&['string','number','boolean'].includes(typeof v)&&String(v).length<120))
+ const clean=Object.fromEntries(Object.entries(props||{}).filter(([k,v])=>/^(retry|probe|reason|tool|capability|operation|plan|tier|where|moment|plan_id|offer_id|offer|product|experiment|variant|error|duration_ms|format|source|status|step|value|count|entrance|referrer|utm_source|utm_medium|utm_campaign|sample_code)$/.test(k)|| (k==='attempt_id'&&name==='task_complete'||k==='attempt_id'&&name==='task_error')&&['string','number','boolean'].includes(typeof v)&&String(v).length<120))
  // A browser may claim the release that rendered it; only a well-formed
  // version id survives, anything else is dropped, never trusted.
  const claimedVersion=typeof props==='object'&&props&&typeof props.site_version_id==='string'?props.site_version_id:''
  if(/^ver_[a-zA-Z0-9_.-]{1,124}$/.test(claimedVersion))clean.site_version_id=claimedVersion
- if(req.headers.has('x-shipsite-probe'))clean.probe=true
+ if(req.headers.has('x-shipsite-probe'))clean.probe=1
  const id='evt_'+Array.from(crypto.getRandomValues(new Uint8Array(8)),n=>n.toString(16).padStart(2,'0')).join('')
  const sid=typeof data.sid==='string'?data.sid.slice(0,64):''
  await env.DB.prepare('INSERT INTO shipsite_events(id,name,path,props,sid,occurred_at) VALUES(?,?,?,?,?,?)').bind(id,name,/^\/[a-z/]{0,60}$/.test(path)?path:'/',JSON.stringify(clean),sid,now).run()
