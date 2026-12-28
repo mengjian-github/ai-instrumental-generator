@@ -161,7 +161,17 @@ function stripEvidenceMarkers(value: string): string {
 }
 
 function sanitizeProse(value: string): string {
-  const normalized = stripEvidenceMarkers(String(value ?? "")).replace(VISITOR_HEADING_PREFIX, "").replace(/\bthis shard\b/gi, "this page").trim();
+  // Paragraph breaks (\n\n) are meaningful structure the pages render as
+  // separate <p> elements; sanitize each paragraph and keep the breaks.
+  return String(value ?? "")
+    .split(/\n{2,}/)
+    .map(sanitizeProseBlock)
+    .filter(Boolean)
+    .join("\n\n");
+}
+
+function sanitizeProseBlock(value: string): string {
+  const normalized = stripEvidenceMarkers(value).replace(VISITOR_HEADING_PREFIX, "").replace(/\bthis shard\b/gi, "this page").trim();
   if (!normalized) return "";
   return (normalized.match(/[\s\S]*?(?:[.!?。！？]+(?=\s|$)|$)/g) ?? [])
     .map((sentence) => sentence.trim())

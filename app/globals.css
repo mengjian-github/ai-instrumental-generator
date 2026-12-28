@@ -183,6 +183,21 @@ main#main > article > p.ss-hint {
   inline-size: min(48rem, 100% - 2 * var(--ss-gutter));
   margin: 0 auto var(--ss-group);
 }
+/* A trio list that keeps its three items as full-width rows: the kit's
+   scoped variant needs the toolkit DOM shape, so the site re-states the
+   intended row layout for the same [data-trio="rows"] list. */
+.ss-points[data-trio="rows"] {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-s);
+}
+.ss-points[data-trio="rows"] > li + li {
+  padding-block-start: var(--space-s);
+  border-block-start: 1px solid var(--line, color-mix(in srgb, currentColor 16%, transparent));
+}
+/* Long article list items read as their own points, never packed. */
+main#main > article ul:not(.ss-points) > li + li {
+  margin-block-start: 0.5em;
+}
 main#main > .ss-hero:has(.ss-tool) ~ .ss-section > .ss-container {
   grid-column: feature;
   inline-size: min(100%, 64rem);
