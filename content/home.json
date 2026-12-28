@@ -115,7 +115,7 @@
     {
       "id": "mix-under-speech",
       "title": "Leave room for speech",
-      "body": "Check the backing against your narration. The [Audacity guide to mixing narration with music](https://manual.audacityteam.org/man/tutorial_mixing_a_narration_with_background_music.html) shows how: put the WAV on its own track and lower the music under a soft word. The AI Instrumental Generator keeps every mix vocal-free, so a voiceover sits on top without a singer to fight."
+      "body": "Check the backing against your narration. The [Audacity guide to mixing narration with music](https://manual.audacityteam.org/man/tutorial_mixing_a_narration_with_background_music.html) shows how: put the WAV on its own track and lower the music under a soft word. The AI Instrumental Generator keeps every mix vocal-free, so a voiceover sits on top without a singer to fight. For the full episode workflow — fitting the cue to the segment, looping it and checking the export — see the [podcast background music guide](/background-music-workflow/)."
     },
     {
       "id": "return-to-tool",

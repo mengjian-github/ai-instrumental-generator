@@ -19,17 +19,17 @@
     {
       "id": "step-2-fit-the-cue-to-the-segment",
       "title": "Step 2: Fit the cue to the segment",
-      "body": "Set the length to 15, 30 or 60 seconds, or a custom length, so the cue ends with the segment instead of being faded mid-word. Then set the tempo to the pace of the edit and note the BPM: next episode's cue can match without re-guessing. Changing tempo changes the spacing between beats, not the length of the file, so length and tempo are two separate decisions."
+      "body": "Set the length to 15, 30 or 60 seconds, or a custom length from 1 to 120 seconds, so the cue ends with the segment instead of being faded mid-word. The duration is exact: at 48 kHz the composer renders the WAV to the whole audio frame you asked for, so a 15-second segment gets a cue that runs 15.000 seconds — no fade-out padding to trim.\n\nThen set the tempo anywhere in the 40–240 BPM range and note the BPM: next episode's cue can match without re-guessing. Length and tempo are two separate decisions — the cue you set to 15 seconds stays 15 seconds at 60 BPM or at 200 BPM, because tempo changes only the spacing between beats, not the length of the file. Choose the tempo from the edit: around 70–90 BPM for a calm bed under dense speech, 110–140 BPM for a medium pace."
     },
     {
       "id": "step-3-mix-it-under-narration",
       "title": "Step 3: Mix it under the narration",
-      "body": "Keep speech clear. Mute the drums or bass track in the composer so the instrumental leaves room for the voice — the muted parts stay out of the download. If the cue still sits too close to the narration, lower the music under speech in your own editor — it is the step most quick guides on how to add background music to a podcast leave out, and it belongs at the edit rather than in a quieter re-composition. When the cue must run under a long segment, turn on Seamless loop and let the preview run twice to hear that the join lands clean before exporting."
+      "body": "Keep speech clear. Mute the drums or bass track in the composer so the instrumental leaves room for the voice — the muted parts stay out of the download and out of the exported WAV, not just out of the preview. If the cue still sits too close to the narration, lower the music under speech in your own editor — it is the step most quick guides on how to add background music to a podcast leave out, and it belongs at the edit rather than in a quieter re-composition. When the cue must run under a long segment, turn on Seamless loop and listen across the join twice before exporting: once as the preview rolls past the end into the start, and once straight at the join point, to hear that it lands clean with no click or lurch."
     },
     {
       "id": "step-4-final-listen",
       "title": "Step 4: Final listen and export",
-      "body": "Export a WAV and drop it straight into your editor, then listen back once at normal speaking volume. Check that the cue ends where the segment ends, that no word gets buried, and that a looped join passes cleanly."
+      "body": "Export a stereo 48 kHz WAV — the format the composer renders by default and the one every editor accepts without resampling — and drop it straight into your editor, then listen back once at normal speaking volume. Check that the cue ends where the segment ends, that no word gets buried, and that a looped join passes cleanly: listen across the join twice, once as the cue rolls into itself and once at the exact point your editor will cut, before you trust it under narration. If you want a calmer bed for a study or reading segment, the [lo-fi study beats page](/lo-fi-study-beats/) has a loopable example built for exactly that."
     },
     {
       "id": "free-and-usage",
