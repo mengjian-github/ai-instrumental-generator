@@ -143,7 +143,7 @@ export async function api(req,env){
  switch(p){
  case '/api/auth/config':return authConfig(env)
  case '/api/auth/me':return authMe(req,env)
- case '/api/pay/status':return payStatus(req,env)
+ case '/api/pay/status':return payStatus(env)
  case '/api/pay/plan':return payPlan(req,env)
  case '/api/auth/google/start':return googleStart(req,env)
  case '/api/auth/google/callback':return googleCallback(req,env)
