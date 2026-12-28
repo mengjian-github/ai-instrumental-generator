@@ -24,7 +24,17 @@
     {
       "id": "step-3-mix-it-under-narration",
       "title": "Step 3: Mix it under the narration",
-      "body": "Keep speech clear. Mute the drums or bass track in the composer so the instrumental leaves room for the voice — the muted parts stay out of the download and out of the exported WAV, not just out of the preview. If the cue still sits too close to the narration, lower the music under speech in your own editor — it is the step most quick guides on how to add background music to a podcast leave out, and it belongs at the edit rather than in a quieter re-composition. When the cue must run under a long segment, turn on Seamless loop and listen across the join twice before exporting: once as the preview rolls past the end into the start, and once straight at the join point, to hear that it lands clean with no click or lurch."
+      "body": "Keep speech clear. Mute the drums or bass track in the composer so the instrumental leaves room for the voice — the muted parts stay out of the download and out of the exported WAV, not just out of the preview.",
+      "items": [
+        {
+          "title": "Lower the music at the edit, not in a new cue",
+          "body": "If the cue still sits too close to the narration, lower the music under speech in your own editor — it is the step most quick guides on how to add background music to a podcast leave out, and it belongs at the edit rather than in a quieter re-composition."
+        },
+        {
+          "title": "Check a long cue across the loop join twice",
+          "body": "When the cue must run under a long segment, turn on Seamless loop and listen across the join twice before exporting: once as the preview rolls past the end into the start, and once straight at the join point, to hear that it lands clean with no click or lurch."
+        }
+      ]
     },
     {
       "id": "step-4-final-listen",

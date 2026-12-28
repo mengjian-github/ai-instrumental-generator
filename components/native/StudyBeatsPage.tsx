@@ -16,7 +16,7 @@ export default function StudyBeatsPage({route,config,content}:NativeRouteProps){
  {content.sections.slice(0,-1).map((s,i)=>{
    const paras=typeof s.body==='string'?s.body.split(/\n{2,}/).filter(Boolean):[]
    const lead=paras.length>1
-     ? <div className="ss-lead lead">{paras.map(p=><p key={p.slice(0,32)}>{inline(p)}</p>)}</div>
+     ? <div className="ss-lead lead ss-flow">{paras.map(p=><p key={p.slice(0,32)}>{inline(p)}</p>)}</div>
      : s.body
    return <Fragment key={s.id}>{(s.anchors??[]).map(a=><span key={a} id={a}/>)}<Section id={s.id} title={s.title} lead={lead} band={i%2===0}><Points items={(s.items??[]).map(item=>({...item,text:item.body}))}/></Section></Fragment>
  })}

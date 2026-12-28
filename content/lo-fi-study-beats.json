@@ -97,15 +97,19 @@
       "id": "troubleshooting",
       "anchors": ["free-and-local"],
       "title": "If a beat will not play or export",
-      "body": "Everything here runs locally in your browser — no upload, no server, no paid credits — so most problems are solved in the tab itself. Generation, playback and export all keep working without an internet connection once the page is open. If the player is silent, check the tab is not muted and the browser's own audio is not; if Export WAV produces nothing, try a shorter duration once to confirm the engine still renders. When a bug survives that, send the browser name and the exact settings — mood, genre, duration, BPM and seed — through the contact page, and the same seed reproduces the same notes for whoever reads it.",
+      "body": "Everything here runs locally in your browser — no upload, no server, no paid credits — so most problems are solved in the tab itself, and generation, playback and export all keep working without an internet connection once the page is open.",
       "items": [
         {
           "title": "No sound at all",
-          "body": "Browsers block audio until you interact with the page: press Generate instrumental or the play control once, then check the tab and system volume."
+          "body": "Browsers block audio until you interact with the page: press Generate instrumental or the play control once. If it is still silent, check the tab itself is not muted, and that the browser's own audio and system volume are not."
         },
         {
           "title": "Export gives an empty or unplayable file",
-          "body": "Render a shorter loop once (15 seconds) to confirm the engine works, then retry your setting; if it still fails, note the browser, the settings and the seed and report it on the contact page."
+          "body": "Render a shorter loop once (15 seconds) to confirm the engine works, then retry your setting; if it still fails, note the browser and the exact settings — mood, genre, duration, BPM and seed — and report them on the contact page."
+        },
+        {
+          "title": "Why the seed belongs in the report",
+          "body": "The same seed reproduces the same notes for whoever reads it, so a report with the seed is a reproducible fault rather than a description of one."
         }
       ]
     },
