@@ -37,7 +37,7 @@ export async function settleTrialTask(env, { projectId, jobId, userSub, ok, path
         .catch(() => null);
       if (ent && ent.tier_id) access = "paid";
     }
-    const props = JSON.stringify({
+    const eventProps = {
       access,
       outcome: ok ? "ok" : "error",
       cost_micros: 0,
@@ -45,7 +45,12 @@ export async function settleTrialTask(env, { projectId, jobId, userSub, ok, path
       hit: 0,
       covered_from: null,
       job_id: jobId,
-    });
+    };
+    // The version id is server truth only: from the validated deployment var,
+    // never a browser claim; omitted when the var is absent.
+    if (typeof env.SHIPSITE_EVENT_VERSION === "string" && /^ver_[a-zA-Z0-9_.-]{1,124}$/.test(env.SHIPSITE_EVENT_VERSION))
+      eventProps.site_version_id = env.SHIPSITE_EVENT_VERSION;
+    const props = JSON.stringify(eventProps);
     await env.DB
       .prepare("INSERT OR IGNORE INTO shipsite_events(id,name,path,props,sid,occurred_at) VALUES(?,?,?,?,?,?)")
       .bind(id, "trial_task", path || "/", props, sid || null, occurredAt || new Date().toISOString())
