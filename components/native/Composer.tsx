@@ -10,7 +10,7 @@ const presets={mood:['calm','bright','dark','energetic'],genre:['lofi','ambient'
 const initial={mood:'calm',genre:'lofi',duration:'30',seconds:'',bpm:'90',seed:''}
 type Key=keyof typeof initial
 function newSeed(){return crypto.randomUUID().slice(0,8)}
-export function Composer({w,words,title,preset}:{w:UiStrings;words:typeof playerWords;title:string;preset?:Partial<typeof initial>}){
+export function Composer({w,words,title,preset,exampleScore,sampleNote}:{w:UiStrings;words:typeof playerWords;title:string;preset?:Partial<typeof initial>;exampleScore?:Score;sampleNote?:string}){
  const [form,setForm]=useState({...initial,...preset}),[mix,setMix]=useState<Mix|null>(null),[revision,setRevision]=useState(0)
  const [progress,setProgress]=useState<number|null>(null),[error,setError]=useState(''),[dirty,setDirty]=useState(false)
  const [sample,setSample]=useState(false),[example,setExample]=useState<Mix|null>(null),[sError,setSError]=useState(''),[sProgress,setSProgress]=useState<number|null>(null)
@@ -80,11 +80,11 @@ export function Composer({w,words,title,preset}:{w:UiStrings;words:typeof player
    <p className="ss-hint">{w.feedback} <a href="/contact/">{w.feedbackLink}</a></p></div>}
   {!busy&&!mix&&<p className="ss-hint">{w.local}{cached&&` ${w.offline}`}</p>}
   <div ref={ex} id="example" className="compose-example" data-example="example">
-   <p className="example-spec">{w.sampleRecipe}</p>
+   <p className="example-spec">{sampleNote??w.sampleRecipe}</p>
    {sBusy?<div className="working"><strong role="status">{stageFor(sProgress)} {sProgress}%</strong><progress max={100} value={sProgress} aria-label={stageFor(sProgress)}/></div>
     :example?<div className="compose-result compose-sample" data-tool-output="example" data-sample="example"><Player sample mix={example} words={{...words,play:w.hear,pause:w.pauseSample}}/></div>
     :sError?<p role="alert">{sError}</p>
-    :<button data-shipsite-sample="" className="quiet example" type="button" onClick={()=>generate({mood:'bright',genre:'lofi',seconds:'30',bpm:96,seed:'cut',muted:[],loop:false},true)}>▶ {w.hear}</button>}
+    :<button data-shipsite-sample="" className="quiet example" type="button" onClick={()=>generate(exampleScore??{mood:'bright',genre:'lofi',seconds:'30',bpm:96,seed:'cut',muted:[],loop:false},true)}>▶ {w.hear}</button>}
   </div>
  </ToolFrame></div>
 }

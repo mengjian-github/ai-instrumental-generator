@@ -1,56 +1,111 @@
 {
   "title": "How to Add Background Music to a Podcast | AI Instrumental Generator",
-  "description": "Add background music to a podcast without drowning the voice: fit the cue to your segment, mute busy tracks, loop it, and export a WAV.",
+  "description": "Add podcast background music without drowning the voice: compose a bed in the browser, fit its length to the exact audio frame, mute drums and bass, loop it, and export a WAV.",
   "h1": "How to add background music to a podcast",
-  "heroText": "A background cue works when it ends with your segment and never fights the narration. This guide walks through four steps in the [composer](/): choose the music, fit it to the segment, mix it under your voice, and give it one final listen. Everything runs in the browser, composing is free with no account and no audio upload, and the exported WAV is created and saved on your own device.",
+  "heroText": "Compose podcast background music in this page's composer: pick a mood and genre, set the podcast music bed length from 1 to 120 seconds and the BPM, mute the drums and bass for background music under voice, loop it seamlessly, and export a WAV — all rendered locally in your browser.",
   "ctas": [
     {
-      "label": "Open the composer",
-      "href": "/",
+      "label": "Set your cue in the composer above",
+      "href": "#composer",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "step-1-choose-the-music",
-      "title": "Step 1: Choose the music",
-      "body": "Pick a mood, a genre and a seed in the [composer](/). The engine follows musical rules rather than a trained model, so each seed is a distinct, reproducible piece. Audition a couple of seeds until one fits the tone of your show. For a relaxed, loopable starting point, try the example on [Lo-fi study beats](/lo-fi-study-beats/). For a short show intro or outro cue instead of a bed under narration, the [podcast intro and outro music generator](/podcast-intro-music/) walks through a checked 15 s or 30 s preset."
+      "id": "open-the-composer",
+      "title": "Open the composer and pick a calm starting preset",
+      "body": "The composer at the top of this page is the same rule-based engine the homepage runs — nothing is uploaded, no account is asked for, and the audio is rendered on your own device.\n\nStart from the two pickers that shape the character of the piece. **Mood** chooses the harmonic world: Calm and Dark use a minor scale and gentler rhythms, Bright lifts the tonic and leans major, Energetic drives harder. **Genre** chooses the arrangement: Lo-fi swings and relaxes, Ambient thins everything out for long overlapping pads, House and Synthwave add steady four-on-the-floor movement. For background music under voice, Calm with Lo-fi is the preset this page loads for you, because both choices keep the midrange — where speech lives — uncrowded.\n\nLeave **Length** at 60 seconds to follow the worked example below, or set it now to match your segment; the next section covers exact lengths. Expand **More options** when you want a specific **BPM** or a **Seed**: the seed is a short text that the arrangement rules turn into one distinct, reproducible piece, so the same seed with the same settings rebuilds the same music tomorrow or next episode. A blank seed means the composer picks a fresh one for you.\n\nAudition two or three seeds before you commit. For a relaxed, loopable reference point, the example on [Lo-fi study beats](/lo-fi-study-beats/) uses the same engine at 30 seconds; for a short show intro or outro cue rather than a bed, the [podcast intro and outro music generator](/podcast-intro-music/) walks a checked 15-second preset instead."
     },
     {
-      "id": "step-2-fit-the-cue-to-the-segment",
-      "title": "Step 2: Fit the cue to the segment",
-      "body": "Set the length to 15, 30 or 60 seconds, or a custom length from 1 to 120 seconds, so the cue ends with the segment instead of being faded mid-word. The duration is exact: at 48 kHz the composer renders the WAV to the whole audio frame you asked for, so a 15-second segment gets a cue that runs 15.000 seconds — no fade-out padding to trim.\n\nThen set the tempo anywhere in the 40–240 BPM range and note the BPM: next episode's cue can match without re-guessing. Length and tempo are two separate decisions — the cue you set to 15 seconds stays 15 seconds at 60 BPM or at 200 BPM, because tempo changes only the spacing between beats, not the length of the file. Choose the tempo from the edit: around 70–90 BPM for a calm bed under dense speech, 110–140 BPM for a medium pace."
-    },
-    {
-      "id": "step-3-mix-it-under-narration",
-      "title": "Step 3: Mix it under the narration",
-      "body": "Keep speech clear. Mute the drums or bass track in the composer so the instrumental leaves room for the voice — the muted parts stay out of the download and out of the exported WAV, not just out of the preview.",
+      "id": "worked-example",
+      "title": "Worked example: a 60-second bed at 80 BPM with drums and bass muted",
+      "body": "This is the recipe the page's composer is preset to, and the **▶ hear the worked example** button inside the tool renders it for you in one click — you hear the actual result, not a recording. To rebuild it yourself with any seed you like, set:\n\n- Mood **Calm**, Genre **Lo-fi** — the minor-scale, swung arrangement that sits naturally under narration.\n- Length **60 seconds** (or **Custom**, 60) — the podcast music bed length for a typical segment.\n- More options → BPM **80**, Seed **bed** — 80 BPM gives one beat every 0.75 seconds, a walking pace that never rushes speech.\n- Generate, then in the mixer under the player tick **Mute drums** and **Mute bass**.",
       "items": [
         {
-          "title": "Lower the music at the edit, not in a new cue",
-          "body": "If the cue still sits too close to the narration, lower the music under speech in your own editor — it is the step most quick guides on how to add background music to a podcast leave out, and it belongs at the edit rather than in a quieter re-composition."
+          "title": "What the player should read out",
+          "body": "The readout above the waveform shows **60 seconds (2,880,000 frames)**. The engine schedules in audio frames at 48,000 per second, so 60 × 48,000 = 2,880,000 — the file is exactly 60.00000000 seconds long, not 59-point-something with a fade padded on."
         },
         {
-          "title": "Check a long cue across the loop join twice",
-          "body": "When the cue must run under a long segment, turn on Seamless loop and listen across the join twice before exporting: once as the preview rolls past the end into the start, and once straight at the join point, to hear that it lands clean with no click or lurch."
+          "title": "What you should and should not hear",
+          "body": "Melody and chords only. The muted parts are skipped at render time — they are absent from the preview and from the exported WAV, not merely turned down — so there is no kick, snare or bass note anywhere in the file to fight a voice."
+        },
+        {
+          "title": "What the export should weigh",
+          "body": "The download is **calm-lofi-80bpm-60s.wav**: 16-bit stereo PCM at 48 kHz, so 2,880,000 frames × 4 bytes + a 44-byte header = **11,520,044 bytes**. If your editor reports any other duration or size, the settings drifted from the recipe — check the readout before exporting."
+        },
+        {
+          "title": "Limits of this example",
+          "body": "Seed **bed** is one fixed arrangement — it will not match everyone's show, which is why the fields stay editable; change the seed and every other fact above still holds. The example leaves **Seamless loop** off, so the last ~0.23 seconds fade to silence to give the cue an ending; the loop section below covers the join when you need the music to run continuously. And the engine offers four tracks, not separate stems per instrument — muting is per track, all or nothing."
         }
       ]
     },
     {
-      "id": "step-4-final-listen",
-      "title": "Step 4: Final listen and export",
-      "body": "Export a stereo 48 kHz WAV — the format the composer renders by default and the one every editor accepts without resampling — and drop it straight into your editor, then listen back once at normal speaking volume. Check that the cue ends where the segment ends, that no word gets buried, and that a looped join passes cleanly: listen across the join twice, once as the cue rolls into itself and once at the exact point your editor will cut, before you trust it under narration. If you want a calmer bed for a study or reading segment, the [lo-fi study beats page](/lo-fi-study-beats/) has a loopable example built for exactly that."
+      "id": "fit-the-cue-length",
+      "title": "Fit the cue length to your segment to the exact audio frame",
+      "body": "A background cue should end when the segment ends. The composer's Length control takes 15, 30 or 60 seconds directly, or **Custom** for anything from 1 to 120 seconds, and the render is exact: at 48 kHz the engine renders the WAV to the whole audio frame you asked for, with no padding and no fade-out tail to trim (the only fade is the short closing fade you get when Seamless loop is off, noted above). At 80 BPM the beat stays 0.75 seconds whatever the length, because tempo changes the spacing between beats and length changes how many of them are rendered — two independent decisions.\n\nMeasure your segment first, then set the length to match. Common podcast segment lengths convert like this:\n\n- 15.000 s → 720,000 frames → 2,880,044-byte WAV\n- 22.500 s → 1,080,000 frames → 4,320,044-byte WAV\n- 30.000 s → 1,440,000 frames → 5,760,044-byte WAV\n- 60.000 s → 2,880,000 frames → 11,520,044-byte WAV\n\nType a decimal such as 22.5 into Custom and the engine rounds to the nearest whole frame — half-frames do not exist in a 48 kHz file, so 22.5 s lands on exactly 1,080,000 frames. Your editor's own readout (sample count or duration) should agree to the sample; if it shows a rounder number than you asked for, it is rounding its display, not the file."
     },
     {
-      "id": "free-and-usage",
-      "title": "Free, local, and what you can do with it",
-      "body": "Everything happens on your own device — nothing you type or export leaves it. Usage terms live on the [terms page](/terms/) — check them before relying on any particular use or platform outcome."
+      "id": "narration-first-levels",
+      "title": "Set narration-first levels and check speech clarity",
+      "body": "Background music under voice works by subtraction. In the tool: generate, then mute **drums** first — percussion owns exactly the transient range that makes consonants hard to follow — and mute **bass** next if the read-aloud test still feels crowded. What is left, melody and chords, is the part of the arrangement that carries mood without occupying the 300 Hz–3 kHz band where speech intelligibility lives.\n\nThe composer renders every take at one internally consistent loudness; it does not know how loud your voice is. So the level decision happens at the edit, in your own audio editor, and it is the step most quick guides on how to add background music to a podcast leave out: drop the music track roughly 15–20 dB below your speech level, or use your editor's ducking sidechain if it has one, so the bed dips when you talk and returns between sentences.\n\nCheck the result the way a listener will: play the segment once at your normal speaking volume, then once on laptop speakers or earbuds, where the bass you muted would have muddied the mix anyway. Listen specifically for buried consonants — T, K, S sounds at the ends of words. If any word needs rewinding to understand, lower the bed a further 3 dB and listen again; a bed you can hum along to is a bed that is 3 dB too loud for narration."
+    },
+    {
+      "id": "loop-longer-segments",
+      "title": "Loop longer segments without an audible seam",
+      "body": "When the podcast music bed length you need exceeds the 120-second maximum, or when you would rather export one short file and let the editor loop it, tick **Seamless loop** in the mixer before exporting. The engine then arranges the piece in whole measures and closes with a pickup that resolves back into the first beat, so the end leads into the start the way the eighth bar leads into the ninth. The closing fade is removed on looped takes — nothing is faded, because a fade at the join is precisely an audible seam.\n\nWork out the loop period from the tempo. At 80 BPM a measure is four beats × 0.75 s = 3 seconds, so a four-measure loop is 12 seconds, and any whole number of loops lands back on a bar line: five passes of a 12-second loop fill a 60-second segment with music that never hears its own join. The engine picks the measure count so the rendered length still matches your length setting to the frame — the loop period is the musical grid, the file length is exactly what you asked for.\n\nVerify the join twice before you trust it: once by letting the looped preview roll past the end into the start, and once by seeking straight to the join point and listening there. What you are listening for is a click (a waveform discontinuity — the engine's scheduling prevents it, but your editor's cut might not) and a lurch (the feel of a beat arriving early). If your editor's loop sounds different from the preview, make the cut on a bar line at the BPM you set: at 80 BPM, every 3 seconds."
+    },
+    {
+      "id": "export-and-verify",
+      "title": "Export the WAV and verify duration and muted tracks",
+      "body": "Press **Export WAV** under the player. The export runs in the browser and shows its encoding progress; the file is saved by your browser like any download, on your device, and nothing leaves it. You get an uncompressed **16-bit stereo PCM WAV at 48 kHz** — the sample rate every video editor, DAW and podcast host accepts without resampling — named for its settings, e.g. calm-lofi-80bpm-60s.wav.\n\nVerify the file before it enters the episode, in this order:\n\n- **Duration**: import it into your editor and read the sample count. It must equal the frames in the readout (60 s → 2,880,000). Duration to the frame is what makes a cue that ends with the segment possible at all.\n- **Size**: frames × 4 bytes + 44 = the file size in bytes. A mismatch means a partial download or a re-encoded copy, not the file the composer rendered.\n- **Muted tracks**: look at the waveform and audition. No kick or bass transient should appear anywhere. The mute was applied at render time, so a muted export is genuinely silent where those parts would have been — the check takes seconds and confirms the take you meant to export is the take that shipped.\n- **Tail**: with Seamless loop off, confirm the ~0.23-second fade at the end lands where your segment ends; with it on, confirm there is no fade at all.",
+      "items": [
+        {
+          "title": "Keep the recipe with the file",
+          "body": "The filename carries mood, genre, BPM and seconds; the seed is not in it. Note the seed beside the episode's notes — the same seed, settings and engine rebuild the identical cue for a matching intro next episode, instead of a re-guess."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Troubleshooting: music masks consonants or loop clicks",
+      "body": "The two failures visitors report with any podcast background music — the bed covering speech and a click where the loop joins — both have a cause in the settings, not a defect to work around. Diagnose in this order:",
+      "items": [
+        {
+          "title": "Consonants are getting buried",
+          "body": "Cause: drums still in the mix, or the bed is simply too loud relative to the voice. Fix: mute drums (and bass if it persists), then drop the bed 15–20 dB below speech at the edit, or add ducking. If a specific word still hides, lower 3 dB more — never re-compose a quieter cue, because level is an edit decision and the engine's output loudness is per-render consistent."
+        },
+        {
+          "title": "The loop joins with a click",
+          "body": "Cause: the cut in your editor is not on the engine's bar line, or you cut a looped file at an arbitrary point. Fix: with Seamless loop on, cut only at multiples of the measure length (at 80 BPM, every 3 seconds) and take the whole loop, first frame to last. A click mid-bar is your edit point, not the file."
+        },
+        {
+          "title": "The loop joins with a lurch",
+          "body": "Cause: Seamless loop is off, so the take ends with a resolving cadence and a fade — fine for an ending, wrong for a join. Fix: regenerate with the loop ticked; the pickup-note arrangement is only built when loop is on."
+        },
+        {
+          "title": "The bed feels busier than the episode",
+          "body": "Cause: an energetic mood or a house/synthwave arrangement under dense speech. Fix: switch to Calm and Lo-fi, or Ambient, which thins the arrangement into long overlapping pads; both keep the same length and seed reproducible."
+        },
+        {
+          "title": "The cue is shorter or longer than asked",
+          "body": "Cause: the length field was left on a preset while you meant Custom, or a decimal was mistyped. Fix: read the frames in the player's readout against the table above — the engine renders what the field says, to the frame, every time."
+        }
+      ]
+    },
+    {
+      "id": "licensing-and-next-steps",
+      "title": "Licensing and next steps",
+      "body": "Everything on this page runs on your own device: the composing, the rendering and the export. No audio file, mood choice or seed is uploaded anywhere, and the site records only an anonymous summary of each job — never your audio. What you may do with the music you export is set out on the [terms page](/terms/); read it before relying on any particular use or platform outcome.\n\nNext steps, in the order they pay off: render the worked example once so you know what a correct readout looks like; measure your real segment and set the length to its frame; build the level decision into your editing template (bed 15–20 dB under voice, drums muted) so every episode starts from the same mix; and keep a seed note beside each episode's cues. When you want a vocal-free cue for another project — a video, a game, an app — the [royalty free AI instrumental generator](/royalty-free-ai-instrumental-generator/) is the same engine with the same export and the same reproducibility."
     }
   ],
   "faq": [
     {
       "question": "Does muting a track change the length of the cue?",
-      "answer": "No. Muting removes that instrument from the arrangement and from the exported WAV; only the tempo setting changes beat spacing, and only the length setting changes how long the cue runs."
+      "answer": "No. Muting removes that instrument from the arrangement and from the exported WAV; only the length setting changes how long the cue runs, and only the tempo setting changes the spacing between beats."
+    },
+    {
+      "question": "How long can a podcast music bed be in one export?",
+      "answer": "From 1 to 120 seconds, rendered to the exact audio frame. For a longer bed, tick Seamless loop and export one short loop for your editor to repeat — at 80 BPM the measure is 3 seconds, so cuts on bar lines join without a seam."
     },
     {
       "question": "Can I reuse this episode's cue next time?",
