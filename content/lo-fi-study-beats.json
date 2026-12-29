@@ -94,6 +94,125 @@
       ]
     },
     {
+      "id": "session-loop-counts",
+      "title": "How many loops a study session needs: 25- and 50-minute blocks",
+      "body": "The lo-fi beats for studying on this page are made one loop at a time: the generator builds a single loop, not a long track, and never extends it, so a session is that loop repeated. The count is session seconds divided by loop seconds — 25 minutes is 1,500 seconds and 50 minutes is 3,000. Pick the length in [the generator above](#composer) and the numbers below follow.",
+      "items": [
+        {
+          "title": "15-second loop: 100 and 200 repeats",
+          "body": "1,500 ÷ 15 gives 100 repeats for a 25-minute block and 3,000 ÷ 15 gives 200 for a 50-minute block. The join comes round every 15 seconds, so the loop is easy to notice if you are listening for it."
+        },
+        {
+          "title": "30-second loop: 50 and 100 repeats",
+          "body": "This is the page's own preset. At 80 BPM a 30-second loop holds 40 beats — ten bars of four — so a 25-minute block is 2,000 beats and a 50-minute block is 4,000."
+        },
+        {
+          "title": "60-second loop: 25 and 50 repeats",
+          "body": "Half as many joins as the 30-second loop, for a file of about 11 MB. Choose it when the same few seconds start to stand out."
+        },
+        {
+          "title": "Custom length: divide 1,500 and 3,000 by your seconds",
+          "body": "Custom takes any length from 1 to 120 seconds, so 25 seconds gives 60 and 120 repeats, 50 seconds gives 30 and 60, and 100 seconds gives 15 and 30. A length that divides evenly ends the session on a complete repeat."
+        },
+        {
+          "title": "The tempo sets the beats, not the repeats",
+          "body": "A 30-second loop repeats 50 times in 25 minutes at any tempo; the tempo decides how many beats each repeat holds — seconds × BPM ÷ 60, rounded to the nearest beat. At 90 BPM that is 45 beats, so the last bar is a partial one; the loop still repeats exactly, but whole bars sound more settled."
+        }
+      ]
+    },
+    {
+      "id": "click-at-the-loop-join",
+      "title": "A click at the loop join: find it and fix it in three steps",
+      "body": "The engine writes a smoothed join, so a click is not expected — but if you hear one it has a cause you can find. Work through these three steps in order; each rules a cause out.",
+      "items": [
+        {
+          "title": "Locate: is it the wrap or the loop?",
+          "body": "Play the last second into the first with Seamless loop on, then switch Seamless loop off and play the last second again: the preview then plays once and stops instead of wrapping, so the join is gone. If the click goes with it, the wrap was the cause; if it is still there, it sits inside the loop, and ticking one Mute box at a time shows which track carries it."
+        },
+        {
+          "title": "Fix: the switch, the player or the render",
+          "body": "Three things cause it. Seamless loop was off when you exported: that file has no join at all — it fades over its last 0.23 seconds and restarts from silence — so turn the switch on and export again. The player adds a pause between repeats: the file is exactly the length shown, with no padding, so an app that loops with a gap will click; put the file on a timeline in an editor or use a gapless player. Or you ticked a Mute box while listening: the mix is rendered again and playback starts from the top, which sounds like a click at the moment you toggled."
+        },
+        {
+          "title": "Confirm: measure the join, then listen twice",
+          "body": "On the example under the player — Bright, Lo-fi, 30 seconds, 96 BPM, seed “cut” — with Seamless loop on, the jump from the last sample to the first is 0.0022 on the left and 0.0032 on the right, against 0.708 for the loudest drum hit: more than 200 times smaller. Open your own export in an editor, zoom to its first and last samples and compare; then let the file wrap twice while you are reading."
+        }
+      ]
+    },
+    {
+      "id": "mute-drums-comparison",
+      "title": "Worked comparison: mute the drums and keep chords and bass",
+      "body": "The example under the player is the input for this comparison: Bright mood, Lo-fi genre, 30 seconds, 96 BPM, seed “cut”. Enter the same settings in [the generator above](#composer) and press Generate instrumental, then tick Mute drums; tick Mute melody as well to leave only chords and bass. Nothing else changes — the notes, the length and the file size stay the same. The levels below are measured on that render.",
+      "items": [
+        {
+          "title": "Full mix: peak −1.7 dBFS, average −13.0 dBFS",
+          "body": "All four tracks play. The sharpest jump between two neighbouring samples is 0.707 — that is a drum hit."
+        },
+        {
+          "title": "Drums muted: peak −3.2 dBFS, average −13.6 dBFS",
+          "body": "The kick, snare and hats are gone and the sharpest jump falls to 0.062, so the waveform loses its spikes. Chords, bass and melody are untouched; only the top of the mix drops, by 1.5 dB."
+        },
+        {
+          "title": "Drums and melody muted: peak −4.8 dBFS, average −14.7 dBFS",
+          "body": "Only chords and bass remain — the softest bed this tool makes, with a sharpest jump of 0.032. Ticking the last box as well brings up “All tracks are muted. Preview and WAV will be silent.” with a Restore tracks button."
+        },
+        {
+          "title": "How to verify it yourself",
+          "body": "Three checks, none of which needs the numbers above. The readout still says 30 seconds (1,440,000 frames) and the export is still 5,760,044 bytes: muting removes sound, never time. Listen: no kick or snare in the second version, and no melody line in the third. Open the WAV in any audio editor and read its peak: −1.7, then −3.2, then −4.8 dBFS. The file name stays bright-lofi-96bpm-30s.wav, so rename each export to tell the versions apart."
+        }
+      ]
+    },
+    {
+      "id": "limits-duration-tempo-seed",
+      "title": "What this study beats generator can and cannot do: durations, tempo and seeds",
+      "body": "These are the real limits of the tool, so you can plan a session around them instead of discovering them halfway through.",
+      "items": [
+        {
+          "title": "Duration: 15, 30 or 60 seconds, or Custom from 1 to 120",
+          "body": "The Duration control offers 15, 30 and 60 seconds directly; Custom takes any length from 1 to 120 seconds, decimals included, and shows its error beside the field otherwise. The longest single render is 120 seconds — about 22 MB as a WAV — so a long session is always the loop repeated, as counted above."
+        },
+        {
+          "title": "Tempo: 40 to 240 BPM",
+          "body": "Any tempo in that range works, decimals included; outside it the field answers “Enter a tempo from 40 to 240 BPM.” The 75–90 band used for studying sits well inside it. Tempo changes the feel and the beat count, never the length of the file."
+        },
+        {
+          "title": "What a seed does",
+          "body": "It makes a beat reproducible. The same seed with the same mood, genre, duration, tempo and muted tracks gives the same notes every time, on any machine, because the music is composed in your browser by rule. Leave the box empty and the tool writes a random eight-character seed into it; Regenerate variation picks a new one. Keep the seed if you want the beat back."
+        },
+        {
+          "title": "What a seed does not do",
+          "body": "It does not save anything: there is no account and nothing is stored, so closing the tab loses the beat unless you exported it or wrote the seed down. It does not change tempo or length, and a different seed is a different piece — another key, chord sequence and melody — not a remix of the first."
+        },
+        {
+          "title": "Also not on this page",
+          "body": "The export is one stereo mix: no stems, no per-track volume, and the four tracks can only be muted. You cannot upload your own audio, and nothing about your beat is sent to a server."
+        }
+      ]
+    },
+    {
+      "id": "after-export-self-check",
+      "title": "After the export: count the beats, listen to the join, check the length",
+      "body": "Three checks take a minute and catch the mistakes that only show up once the file has left the generator.",
+      "items": [
+        {
+          "title": "Count the beats",
+          "body": "With Seamless loop on, a file holds seconds × BPM ÷ 60 beats, rounded to the nearest whole beat: 40 at 30 seconds and 80 BPM, 48 at 30 seconds and 96 BPM. Tap along for one pass and count; a count that is far off means the tempo or the length was not the one you meant."
+        },
+        {
+          "title": "Listen to the join",
+          "body": "Play the file's own last second into its first in the player you will use during the session, not only in the generator. If it loops cleanly in one and clicks in the other, the player is adding the gap."
+        },
+        {
+          "title": "Check the length and the size",
+          "body": "The export is 16-bit stereo at 48 kHz, so its size in bytes is frames × 4 + 44: 2,880,044 for 15 seconds, 5,760,044 for 30 seconds, 11,520,044 for 60 seconds. The file name carries the settings — bright-lofi-96bpm-30s.wav — so a file that is much shorter, or a few bytes off, was cut off during export."
+        },
+        {
+          "title": "Write down the recipe",
+          "body": "Mood, genre, duration, tempo, seed and the muted tracks rebuild the same calm study music loop exactly. Without the seed you get a new lofi study beats loop of the same shape, not the same one."
+        }
+      ]
+    },
+    {
       "id": "troubleshooting",
       "anchors": ["free-and-local"],
       "title": "If a beat will not play or export",
