@@ -18,7 +18,9 @@ async function sessionUser(req,env){
  return row||null
 }
 async function stripeApi(env,path,params){
- const res=await fetch('https://api.stripe.com/v1/'+path,{method:'POST',headers:{Authorization:'Bearer '+stripeKey(env),'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(params).toString()})
+ // A provider that never answers must not hold the request open: the call is
+ // bounded, and a timeout takes the same path as any other provider failure.
+ const res=await fetch('https://api.stripe.com/v1/'+path,{method:'POST',signal:AbortSignal.timeout(20000),headers:{Authorization:'Bearer '+stripeKey(env),'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(params).toString()})
  const data=await res.json().catch(()=>null)
  if(!res.ok)throw Object.assign(new Error('stripe_error'),{code:'stripe_error',provider:data&&data.error&&data.error.code,status:res.status})
  return data
@@ -71,16 +73,6 @@ async function payCheckout(req,env){
   const meta=checkoutMetadata(env,orderId,plan)
   await env.DB.prepare('INSERT INTO shipsite_orders(order_id,project_id,user_sub,user_email,tier_id,billing_period,amount_usd_cents,currency,status,provider_ref,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)')
    .bind(orderId,env.SHIPSITE_PROJECT_ID,user.user_sub,user.user_email,plan,interval,amountCents(plan),'usd','pending',null,now,now).run()
-  // First-party server event for the funnel. The version id is server truth
-  // only, from the validated deployment var; omitted when the var is absent.
-  // Measurement only: wrapped so it can never break checkout itself.
-  try{
-   const startedProps={plan,period:interval}
-   if(typeof env.SHIPSITE_EVENT_VERSION==='string'&&/^ver_[a-zA-Z0-9_.-]{1,124}$/.test(env.SHIPSITE_EVENT_VERSION))
-    startedProps.site_version_id=env.SHIPSITE_EVENT_VERSION
-   await env.DB.prepare('INSERT OR IGNORE INTO shipsite_events(id,name,path,props,sid,occurred_at) VALUES(?,?,?,?,?,?)')
-    .bind('evt_'+hex(8),'checkout_started','/pricing/',JSON.stringify(startedProps),null,now).run()
-  }catch{}
   let cs
   try{
    cs=await stripeApi(env,'checkout/sessions',{
@@ -100,8 +92,39 @@ async function payCheckout(req,env){
     .bind(now,env.SHIPSITE_PROJECT_ID,orderId).run().catch(()=>null)
    return new Response(null,{status:303,headers:{Location:origin+'/pricing/?checkout_error=1','Cache-Control':'no-store'}})
   }
-  await env.DB.prepare('UPDATE shipsite_orders SET provider_ref=?,updated_at=? WHERE project_id=? AND order_id=?')
-   .bind(cs.id,now,env.SHIPSITE_PROJECT_ID,orderId).run()
+  // A handoff is counted only for a session that answers for this stored order,
+  // in the mode this environment's key charges in, at Stripe's own hosted
+  // address: an id, a mode or a URL that does not match never becomes a payable
+  // order and never reaches the funnel.
+  const trusted=!!cs&&typeof cs.id==='string'&&/^cs_[A-Za-z0-9_]{8,}$/.test(cs.id)
+   &&cs.client_reference_id===orderId&&cs.mode==='subscription'&&cs.livemode===(stripeMode(key)==='live')
+   &&!!cs.metadata&&cs.metadata.order_id===orderId&&cs.metadata.shipsite_project_id===env.SHIPSITE_PROJECT_ID&&cs.metadata.shipsite_tier_id===plan
+   &&typeof cs.url==='string'&&/^https:\/\/checkout\.stripe\.com\//.test(cs.url)
+  if(!trusted){
+   await env.DB.prepare("UPDATE shipsite_orders SET status='failed',updated_at=? WHERE project_id=? AND order_id=? AND status='pending'")
+    .bind(now,env.SHIPSITE_PROJECT_ID,orderId).run().catch(()=>null)
+   return new Response(null,{status:303,headers:{Location:origin+'/pricing/?checkout_error=1','Cache-Control':'no-store'}})
+  }
+  // The session reference is persisted first; only then is the handoff counted.
+  let stored
+  try{stored=await env.DB.prepare("UPDATE shipsite_orders SET provider_ref=?,updated_at=? WHERE project_id=? AND order_id=? AND status='pending'")
+   .bind(cs.id,now,env.SHIPSITE_PROJECT_ID,orderId).run()}catch{stored=null}
+  if(!stored||!stored.meta||stored.meta.changes!==1){
+   await env.DB.prepare("UPDATE shipsite_orders SET status='failed',updated_at=? WHERE project_id=? AND order_id=? AND status='pending'")
+    .bind(now,env.SHIPSITE_PROJECT_ID,orderId).run().catch(()=>null)
+   return new Response(null,{status:303,headers:{Location:origin+'/pricing/?checkout_error=1','Cache-Control':'no-store'}})
+  }
+  // First-party server event for the funnel, written after the stored order and
+  // the successful session response. The version id is server truth only, from
+  // the validated deployment var; omitted when the var is absent. Measurement
+  // only: wrapped so it can never break checkout itself.
+  try{
+   const startedProps={plan,period:interval,order_id:orderId}
+   if(typeof env.SHIPSITE_EVENT_VERSION==='string'&&/^ver_[a-zA-Z0-9_.-]{1,124}$/.test(env.SHIPSITE_EVENT_VERSION))
+    startedProps.site_version_id=env.SHIPSITE_EVENT_VERSION
+   await env.DB.prepare('INSERT OR IGNORE INTO shipsite_events(id,name,path,props,sid,occurred_at) VALUES(?,?,?,?,?,?)')
+    .bind('evs_'+hex(8),'checkout_started','/pricing/',JSON.stringify(startedProps),null,new Date().toISOString()).run()
+  }catch{}
   return new Response(null,{status:303,headers:{Location:cs.url,'Cache-Control':'no-store'}})
  }catch(e){
   return new Response(null,{status:303,headers:{Location:origin+'/pricing/?checkout_error=1','Cache-Control':'no-store'}})
