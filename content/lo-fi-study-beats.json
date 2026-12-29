@@ -142,7 +142,7 @@
     {
       "id": "mute-drums-comparison",
       "title": "Worked comparison: mute the drums and keep chords and bass",
-      "body": "The example under the player is the input for this comparison: Bright mood, Lo-fi genre, 30 seconds, 96 BPM, seed “cut”. Enter the same settings in [the generator above](#composer) and press Generate instrumental, then tick Mute drums; tick Mute melody as well to leave only chords and bass. Nothing else changes — the notes, the length and the file size stay the same. The levels below are measured on that render.",
+      "body": "The example under the player is the input for this comparison. Enter its settings in [the generator above](#composer) and press Generate instrumental, then tick Mute drums; tick Mute melody as well to leave only chords and bass. Nothing else changes — the notes, the length and the file size stay the same. The levels below are measured on that render.",
       "items": [
         {
           "title": "Full mix: peak −1.7 dBFS, average −13.0 dBFS",

@@ -19,8 +19,8 @@
     },
     {
       "id": "worked-example",
-      "title": "Worked example: a 60-second bed at 80 BPM with drums and bass muted",
-      "body": "This is the recipe the page's composer is preset to, and the **▶ hear the worked example** button inside the tool renders it for you in one click — you hear the actual result, not a recording. To rebuild it yourself with any seed you like, set:\n\n- Mood **Calm**, Genre **Lo-fi** — the minor-scale, swung arrangement that sits naturally under narration.\n- Length **60 seconds** (or **Custom**, 60) — the podcast music bed length for a typical segment.\n- More options → BPM **80**, Seed **bed** — 80 BPM gives one beat every 0.75 seconds, a walking pace that never rushes speech.\n- Generate, then in the mixer under the player tick **Mute drums** and **Mute bass**.",
+      "title": "Worked example: a 60-second bed with drums and bass muted",
+      "body": "This is the recipe the page's composer is preset to, and the **▶ hear the worked example** button inside the tool renders it for you in one click — you hear the actual result, not a recording. To rebuild it yourself with any seed you like, set:\n\n- Mood **Calm**, Genre **Lo-fi** — the minor-scale, swung arrangement that sits naturally under narration.\n- Length **60 seconds** (or **Custom**, 60) — the podcast music bed length for a typical segment.\n- More options → BPM **80**, Seed **bed** — one beat every 0.75 seconds, a walking pace that never rushes speech.\n- Generate, then in the mixer under the player tick **Mute drums** and **Mute bass**.",
       "items": [
         {
           "title": "What the player should read out",
@@ -44,7 +44,7 @@
       "id": "fit-the-cue-length",
       "anchors": ["step-2-fit-the-cue-to-the-segment"],
       "title": "Fit the cue length to your segment to the exact audio frame",
-      "body": "A background cue should end when the segment ends. The composer's Length control takes 15, 30 or 60 seconds directly, or **Custom** for anything from 1 to 120 seconds, and the render is exact: at 48 kHz the engine renders the WAV to the whole audio frame you asked for, with no padding and no fade-out tail to trim (the only fade is the short closing fade you get when Seamless loop is off, noted above). At 80 BPM the beat stays 0.75 seconds whatever the length, because tempo changes the spacing between beats and length changes how many of them are rendered — two independent decisions.\n\nMeasure your segment first, then set the length to match. Common podcast segment lengths convert like this:\n\n- 15.000 s → 720,000 frames → 2,880,044-byte WAV\n- 22.500 s → 1,080,000 frames → 4,320,044-byte WAV\n- 30.000 s → 1,440,000 frames → 5,760,044-byte WAV\n- 60.000 s → 2,880,000 frames → 11,520,044-byte WAV\n\nType a decimal such as 22.5 into Custom and the engine rounds to the nearest whole frame — half-frames do not exist in a 48 kHz file, so 22.5 s lands on exactly 1,080,000 frames. Your editor's own readout (sample count or duration) should agree to the sample; if it shows a rounder number than you asked for, it is rounding its display, not the file."
+      "body": "A background cue should end when the segment ends. The composer's Length control takes 15, 30 or 60 seconds directly, or **Custom** for anything from 1 to 120 seconds, and the render is exact: at 48 kHz the engine renders the WAV to the whole audio frame you asked for, with no padding and no fade-out tail to trim (the only fade is the short closing fade you get when Seamless loop is off, noted above). The beat stays 0.75 seconds whatever the length, because tempo changes the spacing between beats and length changes how many of them are rendered — two independent decisions.\n\nMeasure your segment first, then set the length to match. Common podcast segment lengths convert like this:\n\n- 15.000 s → 720,000 frames → 2,880,044-byte WAV\n- 22.500 s → 1,080,000 frames → 4,320,044-byte WAV\n- 30.000 s → 1,440,000 frames → 5,760,044-byte WAV\n- 60.000 s → 2,880,000 frames → 11,520,044-byte WAV\n\nType a decimal such as 22.5 into Custom and the engine rounds to the nearest whole frame — half-frames do not exist in a 48 kHz file, so 22.5 s lands on exactly 1,080,000 frames. Your editor's own readout (sample count or duration) should agree to the sample; if it shows a rounder number than you asked for, it is rounding its display, not the file."
     },
     {
       "id": "narration-first-levels",
@@ -55,7 +55,7 @@
     {
       "id": "loop-longer-segments",
       "title": "Loop longer segments without an audible seam",
-      "body": "When the podcast music bed length you need exceeds the 120-second maximum, or when you would rather export one short file and let the editor loop it, tick **Seamless loop** in the mixer before exporting. The engine then arranges the piece in whole measures and closes with a pickup that resolves back into the first beat, so the end leads into the start the way the eighth bar leads into the ninth. The closing fade is removed on looped takes — nothing is faded, because a fade at the join is precisely an audible seam.\n\nWork out the loop period from the tempo. At 80 BPM a measure is four beats × 0.75 s = 3 seconds, so a four-measure loop is 12 seconds, and any whole number of loops lands back on a bar line: five passes of a 12-second loop fill a 60-second segment with music that never hears its own join. The engine picks the measure count so the rendered length still matches your length setting to the frame — the loop period is the musical grid, the file length is exactly what you asked for.\n\nVerify the join twice before you trust it: once by letting the looped preview roll past the end into the start, and once by seeking straight to the join point and listening there. What you are listening for is a click (a waveform discontinuity — the engine's scheduling prevents it, but your editor's cut might not) and a lurch (the feel of a beat arriving early). If your editor's loop sounds different from the preview, make the cut on a bar line at the BPM you set: at 80 BPM, every 3 seconds."
+      "body": "When the podcast music bed length you need exceeds the 120-second maximum, or when you would rather export one short file and let the editor loop it, tick **Seamless loop** in the mixer before exporting. The engine then arranges the piece in whole measures and closes with a pickup that resolves back into the first beat, so the end leads into the start the way the eighth bar leads into the ninth. The closing fade is removed on looped takes — nothing is faded, because a fade at the join is precisely an audible seam.\n\nWork out the loop period from the tempo. In the worked example a measure is four beats × 0.75 s = 3 seconds, so a four-measure loop is 12 seconds, and any whole number of loops lands back on a bar line: five passes of a 12-second loop fill a 60-second segment with music that never hears its own join. The engine picks the measure count so the rendered length still matches your length setting to the frame — the loop period is the musical grid, the file length is exactly what you asked for.\n\nVerify the join twice before you trust it: once by letting the looped preview roll past the end into the start, and once by seeking straight to the join point and listening there. What you are listening for is a click (a waveform discontinuity — the engine's scheduling prevents it, but your editor's cut might not) and a lurch (the feel of a beat arriving early). If your editor's loop sounds different from the preview, make the cut on a bar line at the BPM you set: every 3 seconds in the worked example."
     },
     {
       "id": "export-and-verify",
@@ -80,7 +80,7 @@
         },
         {
           "title": "The loop joins with a click",
-          "body": "Cause: the cut in your editor is not on the engine's bar line, or you cut a looped file at an arbitrary point. Fix: with Seamless loop on, cut only at multiples of the measure length (at 80 BPM, every 3 seconds) and take the whole loop, first frame to last. A click mid-bar is your edit point, not the file."
+          "body": "Cause: the cut in your editor is not on the engine's bar line, or you cut a looped file at an arbitrary point. Fix: with Seamless loop on, cut only at multiples of the measure length (every 3 seconds in the worked example) and take the whole loop, first frame to last. A click mid-bar is your edit point, not the file."
         },
         {
           "title": "The loop joins with a lurch",
@@ -110,7 +110,7 @@
     },
     {
       "question": "How long can a podcast music bed be in one export?",
-      "answer": "From 1 to 120 seconds, rendered to the exact audio frame. For a longer bed, tick Seamless loop and export one short loop for your editor to repeat — at 80 BPM the measure is 3 seconds, so cuts on bar lines join without a seam."
+      "answer": "From 1 to 120 seconds, rendered to the exact audio frame. For a longer bed, tick Seamless loop and export one short loop for your editor to repeat — in the worked example the measure is 3 seconds, so cuts on bar lines join without a seam."
     },
     {
       "question": "Can I reuse this episode's cue next time?",

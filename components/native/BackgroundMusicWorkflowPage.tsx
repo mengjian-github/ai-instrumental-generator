@@ -25,7 +25,7 @@ export default function BackgroundMusicWorkflowPage({route,config,content}:Nativ
  const w=uiStringsFor(config.language)
  const action=<a className="ss-primary" href="#composer">{content.ctas?.[0]?.label??w.start}</a>
  return <><SiteHeader route={route} config={config}/><main id="main">
- <HeroTool title={content.h1} id="composer" lead={content.heroText}><Composer title={content.h1} w={w} words={playerWords} preset={{mood:'calm',genre:'lofi',duration:'60',bpm:'80'}} exampleScore={workedExample} sampleNote="Worked example: calm · lo-fi · 60 s · 80 BPM · seed “bed” · drums and bass muted"/></HeroTool>
+ <HeroTool title={content.h1} id="composer" lead={content.heroText}><Composer title={content.h1} w={w} words={playerWords} preset={{mood:'calm',genre:'lofi',duration:'60',bpm:'80'}} exampleScore={workedExample} sampleNote="Worked example: the 60-second calm lo-fi bed from the recipe below, with drums and bass muted"/></HeroTool>
  {content.sections.map((s,i)=>{
    return <Fragment key={s.id}>{(s.anchors??[]).map(a=><span key={a} id={a}/>)}<Section id={s.id} title={s.title} lead={<div className="ss-lead lead ss-flow">{renderBody(s.body)}</div>} band={i%2===0}><Points items={(s.items??[]).map(item=>({...item,text:item.body}))}/></Section></Fragment>
  })}
