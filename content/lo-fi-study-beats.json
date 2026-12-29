@@ -135,7 +135,7 @@
         },
         {
           "title": "Confirm: measure the join, then listen twice",
-          "body": "On the example under the player — Bright, Lo-fi, 30 seconds, 96 BPM, seed “cut” — with Seamless loop on, the jump from the last sample to the first is 0.0022 on the left and 0.0032 on the right, against 0.708 for the loudest drum hit: more than 200 times smaller. Open your own export in an editor, zoom to its first and last samples and compare; then let the file wrap twice while you are reading."
+          "body": "On the example under the player, with Seamless loop on, the jump from the last sample to the first is 0.0022 on the left and 0.0032 on the right, against 0.708 for the loudest drum hit: more than 200 times smaller. Open your own export in an editor, zoom to its first and last samples and compare; then let the file wrap twice while you are reading."
         }
       ]
     },
