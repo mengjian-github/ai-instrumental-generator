@@ -13,7 +13,7 @@
   "sections": [
     {
       "id": "rebuild-30s-loop",
-      "title": "A 30-second loop you can rebuild exactly",
+      "title": "A loop you can rebuild exactly",
       "body": "The generator on this page is the full working tool, not a preview of something else. It is already set to the calm lo-fi study preset. Open More options to see Tempo (BPM), Seed and the track mutes, then press Generate instrumental and use the player controls to listen. Because the music is composed in your browser from musical rules rather than a trained model, the same settings and the same seed write the same notes again.\n\nThat makes a study loop something you can rebuild on another laptop or tomorrow morning instead of hoping to find it again in a playlist. For a checked reference point, use the reproducible example shown under the player. Enter those exact values and press Generate instrumental; when you return to your own study settings, switch Mood back to Calm and Tempo back to a slower band.\n\nKeep one small notebook of seeds that worked for you. Write down four things together — mood, genre, duration in seconds and BPM, plus the seed word — because changing any one of them changes the arrangement you hear. A seed is not a filename or a saved account item; nothing is uploaded to a server, so your notes are the reliable record.\n\nIf you want to test two ideas side by side, write down the first seed before you touch Regenerate variation, then compare how the chord bed and drum pattern feel under a page of dense reading.",
       "items": [
         {
@@ -63,7 +63,7 @@
           "body": "These two choices set the relaxed harmonic bed and the laid-back rhythm lo-fi is known for."
         },
         {
-          "title": "Length 15 or 30 seconds",
+          "title": "Choose a short length",
           "body": "Short loops repeat without drawing attention to themselves — ideal background music for reading."
         },
         {
@@ -105,12 +105,12 @@
           "body": "1,500 ÷ 15 gives 100 repeats for a 25-minute block and 3,000 ÷ 15 gives 200 for a 50-minute block. The join comes round every 15 seconds, so the loop is easy to notice if you are listening for it."
         },
         {
-          "title": "30-second loop: 50 and 100 repeats",
-          "body": "This is the page's own preset. At 80 BPM a 30-second loop holds 40 beats — ten bars of four — so a 25-minute block is 2,000 beats and a 50-minute block is 4,000."
+          "title": "Preset loop: 50 and 100 repeats",
+          "body": "This is the page's own preset. At 80 BPM it holds 40 beats — ten bars of four — so a 25-minute block is 2,000 beats and a 50-minute block is 4,000."
         },
         {
           "title": "60-second loop: 25 and 50 repeats",
-          "body": "Half as many joins as the 30-second loop, for a file of about 11 MB. Choose it when the same few seconds start to stand out."
+          "body": "Half as many joins as the preset loop, for a file of about 11 MB. Choose it when the same few seconds start to stand out."
         },
         {
           "title": "Custom length: divide 1,500 and 3,000 by your seconds",
@@ -118,7 +118,7 @@
         },
         {
           "title": "The tempo sets the beats, not the repeats",
-          "body": "A 30-second loop repeats 50 times in 25 minutes at any tempo; the tempo decides how many beats each repeat holds — seconds × BPM ÷ 60, rounded to the nearest beat. At 90 BPM that is 45 beats, so the last bar is a partial one; the loop still repeats exactly, but whole bars sound more settled."
+          "body": "The preset loop repeats 50 times in 25 minutes at any tempo; the tempo decides how many beats each repeat holds — seconds × BPM ÷ 60, rounded to the nearest beat. At 90 BPM that is 45 beats, so the last bar is a partial one; the loop still repeats exactly, but whole bars sound more settled."
         }
       ]
     },
@@ -137,14 +137,14 @@
         },
         {
           "title": "Confirm: measure the join, then listen twice",
-          "body": "On the example under the player — Bright, Lo-fi, 30 seconds, seed “cut” — with Seamless loop on, the jump from the last sample to the first is 0.0022 on the left and 0.0032 on the right, against 0.708 for the loudest drum hit: more than 200 times smaller. Open your own export in an editor, zoom to its first and last samples and compare; then let the file wrap twice while you are reading."
+          "body": "On the example under the player, with the settings listed there and Seamless loop on, the jump from the last sample to the first is 0.0022 on the left and 0.0032 on the right, against 0.708 for the loudest drum hit: more than 200 times smaller. Open your own export in an editor, zoom to its first and last samples and compare; then let the file wrap twice while you are reading."
         }
       ]
     },
     {
       "id": "mute-drums-comparison",
       "title": "Worked comparison: mute the drums and keep chords and bass",
-      "body": "The example under the player is the input for this comparison: Bright mood, Lo-fi genre, 30 seconds, seed “cut”. Enter the same settings in [the generator above](#composer) and press Generate instrumental, then tick Mute drums; tick Mute melody as well to leave only chords and bass. Nothing else changes — the notes, the length and the file size stay the same. The levels below are measured on that render.",
+      "body": "The example under the player is the input for this comparison. Enter the settings listed there in [the generator above](#composer) and press Generate instrumental, then tick Mute drums; tick Mute melody as well to leave only chords and bass. Nothing else changes — the notes, the length and the file size stay the same. The levels below are measured on that render.",
       "items": [
         {
           "title": "Full mix: peak −1.7 dBFS, average −13.0 dBFS",
@@ -160,7 +160,7 @@
         },
         {
           "title": "How to verify it yourself",
-          "body": "Three checks, none of which needs the numbers above. The readout still says 30 seconds (1,440,000 frames) and the export is still 5,760,044 bytes: muting removes sound, never time. Listen: no kick or snare in the second version, and no melody line in the third. Open the WAV in any audio editor and read its peak: −1.7, then −3.2, then −4.8 dBFS. The file name stays bright-lofi-96bpm-30s.wav, so rename each export to tell the versions apart."
+          "body": "Three checks, none of which needs the numbers above. The loop still contains 1,440,000 frames and the export is still 5,760,044 bytes: muting removes sound, never time. Listen: no kick or snare in the second version, and no melody line in the third. Open the WAV in any audio editor and read its peak: −1.7, then −3.2, then −4.8 dBFS. The file name stays bright-lofi-96bpm-30s.wav, so rename each export to tell the versions apart."
         }
       ]
     },
@@ -198,7 +198,7 @@
       "items": [
         {
           "title": "Count the beats",
-          "body": "With Seamless loop on, a file holds seconds × BPM ÷ 60 beats, rounded to the nearest whole beat: at 30 seconds and 80 BPM, that is 40 beats. Tap along for one pass and count; a count that is far off means the tempo or the length was not the one you meant."
+          "body": "With Seamless loop on, a file holds seconds × BPM ÷ 60 beats, rounded to the nearest whole beat. Tap along for one pass and count; a count that is far off means the tempo or the length was not the one you meant."
         },
         {
           "title": "Listen to the join",
@@ -206,7 +206,7 @@
         },
         {
           "title": "Check the length and the size",
-          "body": "The export is 16-bit stereo at 48 kHz, so its size in bytes is frames × 4 + 44: 2,880,044 for 15 seconds, 5,760,044 for 30 seconds, 11,520,044 for 60 seconds. The file name carries the settings — bright-lofi-96bpm-30s.wav — so a file that is much shorter, or a few bytes off, was cut off during export."
+          "body": "The export is 16-bit stereo at 48 kHz, so its size in bytes is frames × 4 + 44: 2,880,044 for 15 seconds, 5,760,044 for the page's example, 11,520,044 for 60 seconds. The file name carries the settings — bright-lofi-96bpm-30s.wav — so a file that is much shorter, or a few bytes off, was cut off during export."
         },
         {
           "title": "Write down the recipe",
