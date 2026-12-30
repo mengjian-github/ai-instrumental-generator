@@ -137,14 +137,14 @@
         },
         {
           "title": "Confirm: measure the join, then listen twice",
-          "body": "On the example under the player — Bright, Lo-fi, 30 seconds, 96 BPM, seed “cut” — with Seamless loop on, the jump from the last sample to the first is 0.0022 on the left and 0.0032 on the right, against 0.708 for the loudest drum hit: more than 200 times smaller. Open your own export in an editor, zoom to its first and last samples and compare; then let the file wrap twice while you are reading."
+          "body": "On the example under the player — Bright, Lo-fi, 30 seconds, seed “cut” — with Seamless loop on, the jump from the last sample to the first is 0.0022 on the left and 0.0032 on the right, against 0.708 for the loudest drum hit: more than 200 times smaller. Open your own export in an editor, zoom to its first and last samples and compare; then let the file wrap twice while you are reading."
         }
       ]
     },
     {
       "id": "mute-drums-comparison",
       "title": "Worked comparison: mute the drums and keep chords and bass",
-      "body": "The example under the player is the input for this comparison: Bright mood, Lo-fi genre, 30 seconds, 96 BPM, seed “cut”. Enter the same settings in [the generator above](#composer) and press Generate instrumental, then tick Mute drums; tick Mute melody as well to leave only chords and bass. Nothing else changes — the notes, the length and the file size stay the same. The levels below are measured on that render.",
+      "body": "The example under the player is the input for this comparison: Bright mood, Lo-fi genre, 30 seconds, seed “cut”. Enter the same settings in [the generator above](#composer) and press Generate instrumental, then tick Mute drums; tick Mute melody as well to leave only chords and bass. Nothing else changes — the notes, the length and the file size stay the same. The levels below are measured on that render.",
       "items": [
         {
           "title": "Full mix: peak −1.7 dBFS, average −13.0 dBFS",
@@ -198,7 +198,7 @@
       "items": [
         {
           "title": "Count the beats",
-          "body": "With Seamless loop on, a file holds seconds × BPM ÷ 60 beats, rounded to the nearest whole beat: 40 at 30 seconds and 80 BPM, 48 at 30 seconds and 96 BPM. Tap along for one pass and count; a count that is far off means the tempo or the length was not the one you meant."
+          "body": "With Seamless loop on, a file holds seconds × BPM ÷ 60 beats, rounded to the nearest whole beat: at 30 seconds and 80 BPM, that is 40 beats. Tap along for one pass and count; a count that is far off means the tempo or the length was not the one you meant."
         },
         {
           "title": "Listen to the join",
