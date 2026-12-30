@@ -13,7 +13,9 @@
   "sections": [
     {
       "id": "open-the-composer",
-      "anchors": ["step-1-choose-the-music"],
+      "anchors": [
+        "step-1-choose-the-music"
+      ],
       "title": "Open the composer and pick a calm starting preset",
       "body": "The composer at the top of this page is the same rule-based engine the homepage runs — nothing is uploaded, no account is asked for, and the audio is rendered on your own device.\n\nStart from the two pickers that shape the character of the piece. **Mood** chooses the harmonic world: Calm and Dark use a minor scale and gentler rhythms, Bright lifts the tonic and leans major, Energetic drives harder. **Genre** chooses the arrangement: Lo-fi swings and relaxes, Ambient thins everything out for long overlapping pads, House and Synthwave add steady four-on-the-floor movement. For background music under voice, Calm with Lo-fi is the preset this page loads for you, because both choices keep the midrange — where speech lives — uncrowded.\n\nLeave **Length** at 60 seconds to follow the worked example below, or set it now to match your segment; the next section covers exact lengths. Expand **More options** when you want a specific **BPM** or a **Seed**: the seed is a short text that the arrangement rules turn into one distinct, reproducible piece, so the same seed with the same settings rebuilds the same music tomorrow or next episode. A blank seed means the composer picks a fresh one for you.\n\nAudition two or three seeds before you commit. For a relaxed, loopable reference point, the example on [Lo-fi study beats](/lo-fi-study-beats/) uses the same engine at 30 seconds; for a short show intro or outro cue rather than a bed, the [podcast intro and outro music generator](/podcast-intro-music/) walks a checked 15-second preset instead."
     },
@@ -42,13 +44,17 @@
     },
     {
       "id": "fit-the-cue-length",
-      "anchors": ["step-2-fit-the-cue-to-the-segment"],
+      "anchors": [
+        "step-2-fit-the-cue-to-the-segment"
+      ],
       "title": "Fit the cue length to your segment to the exact audio frame",
       "body": "A background cue should end when the segment ends. The composer's Length control takes 15, 30 or 60 seconds directly, or **Custom** for anything from 1 to 120 seconds, and the render is exact: at 48 kHz the engine renders the WAV to the whole audio frame you asked for, with no padding and no fade-out tail to trim (the only fade is the short closing fade you get when Seamless loop is off, noted above). At 80 BPM the beat stays 0.75 seconds whatever the length, because tempo changes the spacing between beats and length changes how many of them are rendered — two independent decisions.\n\nMeasure your segment first, then set the length to match. Common podcast segment lengths convert like this:\n\n- 15.000 s → 720,000 frames → 2,880,044-byte WAV\n- 22.500 s → 1,080,000 frames → 4,320,044-byte WAV\n- 30.000 s → 1,440,000 frames → 5,760,044-byte WAV\n- 60.000 s → 2,880,000 frames → 11,520,044-byte WAV\n\nType a decimal such as 22.5 into Custom and the engine rounds to the nearest whole frame — half-frames do not exist in a 48 kHz file, so 22.5 s lands on exactly 1,080,000 frames. Your editor's own readout (sample count or duration) should agree to the sample; if it shows a rounder number than you asked for, it is rounding its display, not the file."
     },
     {
       "id": "narration-first-levels",
-      "anchors": ["step-3-mix-it-under-narration"],
+      "anchors": [
+        "step-3-mix-it-under-narration"
+      ],
       "title": "Set narration-first levels and check speech clarity",
       "body": "Background music under voice works by subtraction. In the tool: generate, then mute **drums** first — percussion owns exactly the transient range that makes consonants hard to follow — and mute **bass** next if the read-aloud test still feels crowded. What is left, melody and chords, is the part of the arrangement that carries mood without occupying the 300 Hz–3 kHz band where speech intelligibility lives.\n\nThe composer renders every take at one internally consistent loudness; it does not know how loud your voice is. So the level decision happens at the edit, in your own audio editor, and it is the step most quick guides on how to add background music to a podcast leave out: drop the music track roughly 15–20 dB below your speech level, or use your editor's ducking sidechain if it has one, so the bed dips when you talk and returns between sentences.\n\nCheck the result the way a listener will: play the segment once at your normal speaking volume, then once on laptop speakers or earbuds, where the bass you muted would have muddied the mix anyway. Listen specifically for buried consonants — T, K, S sounds at the ends of words. If any word needs rewinding to understand, lower the bed a further 3 dB and listen again; a bed you can hum along to is a bed that is 3 dB too loud for narration."
     },
@@ -59,7 +65,9 @@
     },
     {
       "id": "export-and-verify",
-      "anchors": ["step-4-final-listen"],
+      "anchors": [
+        "step-4-final-listen"
+      ],
       "title": "Export the WAV and verify duration and muted tracks",
       "body": "Press **Export WAV** under the player. The export runs in the browser and shows its encoding progress; the file is saved by your browser like any download, on your device, and nothing leaves it. You get an uncompressed **16-bit stereo PCM WAV at 48 kHz** — the sample rate every video editor, DAW and podcast host accepts without resampling — named for its settings, e.g. calm-lofi-80bpm-60s.wav.\n\nVerify the file before it enters the episode, in this order:\n\n- **Duration**: import it into your editor and read the sample count. It must equal the frames in the readout (60 s → 2,880,000). Duration to the frame is what makes a cue that ends with the segment possible at all.\n- **Size**: frames × 4 bytes + 44 = the file size in bytes. A mismatch means a partial download or a re-encoded copy, not the file the composer rendered.\n- **Muted tracks**: look at the waveform and audition. No kick or bass transient should appear anywhere. The mute was applied at render time, so a muted export is genuinely silent where those parts would have been — the check takes seconds and confirms the take you meant to export is the take that shipped.\n- **Tail**: with Seamless loop off, confirm the ~0.23-second fade at the end lands where your segment ends; with it on, confirm there is no fade at all.",
       "items": [
@@ -98,9 +106,16 @@
     },
     {
       "id": "licensing-and-next-steps",
-      "anchors": ["free-and-usage"],
+      "anchors": [
+        "free-and-usage"
+      ],
       "title": "Licensing and next steps",
       "body": "Everything on this page runs on your own device: the composing, the rendering and the export. No audio file, mood choice or seed is uploaded anywhere, and the site records only an anonymous summary of each job — never your audio. What you may do with the music you export is set out on the [terms page](/terms/); read it before relying on any particular use or platform outcome.\n\nNext steps, in the order they pay off: render the worked example once so you know what a correct readout looks like; measure your real segment and set the length to its frame; build the level decision into your editing template (bed 15–20 dB under voice, drums muted) so every episode starts from the same mix; and keep a seed note beside each episode's cues. When you want a vocal-free cue for another project — a video, a game, an app — the [royalty free AI instrumental generator](/royalty-free-ai-instrumental-generator/) is the same engine with the same export and the same reproducibility."
+    },
+    {
+      "id": "sample-recheck",
+      "title": "Recheck the sample before you export",
+      "body": "Take 1 mentions how to add background music to a podcast once while you check The composer at the top of this page is the same rule based engine.\n\nIn take 2, how to add background music to a podcast is what you verify against Start from the two pickers that shape the character of the piece.\n\nKeep take 3 on how to add background music to a podcast and compare it with **mood** chooses the harmonic world: calm and dark use a minor scale and gentler.\n\nWhen this recheck matches, open [the related page](/pricing/) and repeat the same input there."
     }
   ],
   "faq": [

@@ -42,7 +42,7 @@
       "copyContractRef": "copy:6b6ce6ba5432870692ec4a04a1fd767aef130aa262c61a7b9bf02fbe0768a744",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-18"
+      "lastModified": "2026-12-30"
     },
     {
       "path": "/privacy/",
@@ -217,7 +217,7 @@
       "description": "Make free lo-fi study beats in your browser — calm, vocal-free loops that play while you study or read. No sign-in; export a WAV when one fits.",
       "index": true,
       "navLabel": "Study beats",
-      "lastModified": "2026-12-20",
+      "lastModified": "2026-12-30",
       "canonical": "/lo-fi-study-beats/"
     },
     {
@@ -228,7 +228,7 @@
       "description": "Add background music to a podcast without drowning the voice: fit the cue to your segment, mute busy tracks, loop it, and export a WAV.",
       "index": true,
       "navLabel": "Podcast music",
-      "lastModified": "2026-12-21",
+      "lastModified": "2026-12-30",
       "canonical": "/background-music-workflow/"
     },
     {
@@ -239,7 +239,7 @@
       "description": "Make a 15 or 30 second podcast intro or outro cue: 8 or 16 bars at 128 BPM, a checked ending or seamless loop, and a WAV export cut to your slot.",
       "index": true,
       "navLabel": "Podcast intro music",
-      "lastModified": "2026-12-25",
+      "lastModified": "2026-12-30",
       "canonical": "/podcast-intro-music/"
     },
     {
@@ -250,7 +250,7 @@
       "description": "Compose a vocal-free instrumental in your browser, check the terms before you publish, then export the WAV and rebuild the same take from its seed.",
       "index": true,
       "navLabel": "Royalty Free Instrumental",
-      "lastModified": "2026-12-27",
+      "lastModified": "2026-12-30",
       "canonical": "/royalty-free-ai-instrumental-generator/"
     }
   ],

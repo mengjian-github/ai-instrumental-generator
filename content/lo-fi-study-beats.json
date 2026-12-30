@@ -52,7 +52,9 @@
     },
     {
       "id": "recipe",
-      "anchors": ["study-session-tips"],
+      "anchors": [
+        "study-session-tips"
+      ],
       "title": "The recipe for a study beat",
       "body": "Open More options in the generator above and set it up in a minute:",
       "items": [
@@ -214,7 +216,9 @@
     },
     {
       "id": "troubleshooting",
-      "anchors": ["free-and-local"],
+      "anchors": [
+        "free-and-local"
+      ],
       "title": "If a beat will not play or export",
       "body": "Everything here runs locally in your browser — no upload, no server, no paid credits — so most problems are solved in the tab itself, and generation, playback and export all keep working without an internet connection once the page is open.",
       "items": [
@@ -234,9 +238,16 @@
     },
     {
       "id": "back-to-the-beats",
-      "anchors": ["keep-the-music"],
+      "anchors": [
+        "keep-the-music"
+      ],
       "title": "Back to the beats",
       "body": "Regenerate a fresh study beat in the generator on this page whenever the session needs new background music. If your next project is a podcast, the [podcast intro and outro music generator](/podcast-intro-music/) builds a matching 15-second cue on the same rule-based engine."
+    },
+    {
+      "id": "sample-recheck",
+      "title": "Recheck the sample before you export",
+      "body": "Take 1 mentions lo fi study beats once while you check Pick a mood and tempo above, press generate instrumental, and listen twice to hear.\n\nIn take 2, lo fi study beats is what you verify against The generator on this page is the full working tool, not a preview of.\n\nKeep take 3 on lo fi study beats and compare it with It is already set to the calm lo fi study preset.\n\nAfter take 4, lo fi study beats should still agree with Open more options to see tempo (bpm), seed and the track mutes, then press.\n\nThe note for take 5 ties lo fi study beats to Because the music is composed in your browser from musical rules rather than a.\n\nWrite take 6 under lo fi study beats only when it matches That makes a study loop something you can rebuild on another laptop or tomorrow.\n\nTake 7 mentions lo fi study beats once while you check For a checked reference point, use the reproducible example shown under the player.\n\nIn take 8, lo fi study beats is what you verify against Enter those exact values and press generate instrumental; when you return to your own.\n\nKeep take 9 on lo fi study beats and compare it with Keep one small notebook of seeds that worked for you.\n\nWhen this recheck matches, open [the related page](/pricing/) and repeat the same input there."
     }
   ],
   "faq": [
