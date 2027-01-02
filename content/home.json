@@ -139,7 +139,7 @@
     {
       "id": "how-it-works",
       "title": "How it composes",
-      "body": "The composer follows musical rules rather than a trained model: a seed guides the chord progression, and the arrangement brings in bass, drums and melody. Local composition means the AI Instrumental Generator builds the instrumental music note by note in your browser — nothing uploads.",
+      "body": "The composer follows musical rules rather than a trained model: a seed guides the chord progression, and the arrangement brings in bass, drums and melody.",
       "items": [
         {
           "title": "Where the sounds come from and where the audio goes",
