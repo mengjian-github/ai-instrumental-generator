@@ -2,6 +2,7 @@
   "title": "AI Instrumental Generator — Free Music for Your Edit",
   "description": "AI Instrumental Generator makes free background music with no vocals. Hear a complete example, compose to your runtime, and export a WAV.",
   "h1": "AI Instrumental Generator",
+  "answer": "AI Instrumental Generator is a free browser tool that composes original, vocal-free instrumental music — choose a mood, genre and exact length, then export a WAV for your video or podcast, no account required.",
   "heroText": "Choose a mood, genre and duration in the AI Instrumental Generator. Listen to the mix, mute individual parts and export a WAV in your browser. The composer uses musical rules. You can test the core controls without an account.",
   "example": {
     "id": "prompt-to-loop",
@@ -70,6 +71,11 @@
         }
       ]
     }
+  },
+  "checkByHand": {
+    "id": "check-by-hand",
+    "title": "A 60-second example you can check by hand",
+    "body": "At 120 BPM the composer plays 2 beats every second, so 60 seconds is exactly 120 beats = 30 bars of 4/4. Set Duration to 60 seconds, Tempo to 120 BPM, tick Seamless loop and press Generate instrumental; the loop's second pass lands back on the downbeat, and the same seed rebuilds the same take."
   },
   "verify": {
     "id": "verify-it-yourself",

@@ -21,13 +21,15 @@ export default function HomePage({route,config,content}:NativeRouteProps){
  }
  const contentSections = (content.sections??[]).filter(s=>s.id!=='return-to-tool')
  const contentStart = content.intro?2:1
+ const lead = content.answer ? <><p>{content.answer}</p><p>{content.heroText}</p></> : content.heroText
  return <><SiteHeader route={route} config={config}/><main id="main">
- <HeroTool title={content.h1} id="composer" lead={content.heroText}><Composer title={content.h1} w={w} words={playerWords}/></HeroTool>
+ <HeroTool title={content.h1} id="composer" lead={lead}><Composer title={content.h1} w={w} words={playerWords}/></HeroTool>
  {content.intro?<Section id={content.intro.id} title={content.intro.title} lead={content.intro.body}/>:null}
  {content.example?block(content.example,contentStart):null}
- {content.verify?block(content.verify,contentStart+1):null}
- {contentSections.map((s,i)=>block(s,contentStart+2+i))}
+ {content.checkByHand?block(content.checkByHand,contentStart+1):null}
+ {content.verify?block(content.verify,contentStart+2):null}
+ {contentSections.map((s,i)=>block(s,contentStart+3+i))}
  {content.faq?.length?<Section title={w.faq} band={true}><Faq items={content.faq}/></Section>:null}
- {content.sections?.find(s=>s.id==='return-to-tool')?block(content.sections.find(s=>s.id==='return-to-tool')!,contentStart+2+contentSections.length):null}
+ {content.sections?.find(s=>s.id==='return-to-tool')?block(content.sections.find(s=>s.id==='return-to-tool')!,contentStart+3+contentSections.length):null}
  </main><SiteFooter config={config}/></>
 }
