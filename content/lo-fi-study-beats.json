@@ -33,7 +33,7 @@
     {
       "id": "no-vocals-reading",
       "title": "Why no vocals helps you keep reading",
-      "body": "A study loop works best when nothing in it competes with the sentence in front of you. This is not a taste choice: reading-comprehension research finds that lyrics measurably hurt comprehension while steady, vocal-free soundtracks interfered far less (Perham & Currie, 2014, Applied Cognitive Psychology). The engine on this page never writes a vocal track, so every beat you generate is instrumental from the first note to the loop's end. For listening that supports a presenter or narrator instead of solitary reading, the [podcast background music workflow](/background-music-workflow/) explains how to keep the instrumental clear beneath speech.",
+      "body": "For close reading, lo fi study beats work best when nothing in it competes with the sentence in front of you. This is not a taste choice: reading-comprehension research finds that lyrics measurably hurt comprehension while steady, vocal-free soundtracks interfered far less (Perham & Currie, 2014, Applied Cognitive Psychology). The engine on this page never writes a vocal track, so every beat you generate is instrumental from the first note to the loop's end. For listening that supports a presenter or narrator instead of solitary reading, the [podcast background music workflow](/background-music-workflow/) explains how to keep the instrumental clear beneath speech.",
       "items": [
         {
           "title": "Mute the Drums track",
@@ -48,7 +48,7 @@
     {
       "id": "how-the-music-is-made",
       "title": "How the music is made",
-      "body": "Every beat is composed in your browser by musical rules — chords, bass, drums and melody written together into a short form. There is no trained model and no vocal track at any point: what you hear is instrumental from the first note to the loop's end."
+      "body": "These lo fi study beats are composed in your browser by musical rules — chords, bass, drums and melody written together into a short form. There is no trained model and no vocal track at any point: what you hear is instrumental from the first note to the loop's end."
     },
     {
       "id": "recipe",
@@ -56,7 +56,7 @@
         "study-session-tips"
       ],
       "title": "The recipe for a study beat",
-      "body": "Open More options in the generator above and set it up in a minute:",
+      "body": "For a repeatable set of lo fi study beats, open More options and write down the seed along with the settings below.",
       "items": [
         {
           "title": "Mood Calm, Genre Lo-fi",
@@ -79,7 +79,7 @@
     {
       "id": "check-the-loop-join",
       "title": "Check the loop before you settle in",
-      "body": "Play the preview twice through and listen to the boundary where the loop wraps. The engine writes a smoothed join, so the repeat lands without a click or a pause — but your ears are the final check. Three checks take under a minute:",
+      "body": "To check whether your lo fi study beats repeat smoothly, start listening a few seconds before the transition. Play the preview twice through and listen to the boundary where the loop wraps. The engine writes a smoothed join, so the repeat lands without a click or a pause — but your ears are the final check. Three checks take under a minute:",
       "items": [
         {
           "title": "Listen to the join twice",
@@ -98,7 +98,7 @@
     {
       "id": "session-loop-counts",
       "title": "How many loops a study session needs: 25- and 50-minute blocks",
-      "body": "The lo-fi beats for studying on this page are made one loop at a time: the generator builds a single loop, not a long track, and never extends it, so a session is that loop repeated. The count is session seconds divided by loop seconds — 25 minutes is 1,500 seconds and 50 minutes is 3,000. Pick the length in [the generator above](#composer) and the numbers below follow.",
+      "body": "The lo fi study beats on this page are made one loop at a time: the generator builds a single loop, not a long track, and never extends it, so a session is that loop repeated. The count is session seconds divided by loop seconds — 25 minutes is 1,500 seconds and 50 minutes is 3,000. Pick the length in [the generator above](#composer) and the numbers below follow.",
       "items": [
         {
           "title": "15-second loop: 100 and 200 repeats",
@@ -144,7 +144,7 @@
     {
       "id": "mute-drums-comparison",
       "title": "Worked comparison: mute the drums and keep chords and bass",
-      "body": "The example under the player is the input for this comparison. Enter the settings listed there in [the generator above](#composer) and press Generate instrumental, then tick Mute drums; tick Mute melody as well to leave only chords and bass. Nothing else changes — the notes, the length and the file size stay the same. The levels below are measured on that render.",
+      "body": "Test the drums in your lo fi study beats by listening for the kick while you read the same sentence twice. The example under the player is the input for this comparison. Enter the settings listed there in [the generator above](#composer) and press Generate instrumental, then tick Mute drums; tick Mute melody as well to leave only chords and bass. Nothing else changes — the notes, the length and the file size stay the same. The levels below are measured on that render.",
       "items": [
         {
           "title": "Full mix: peak −1.7 dBFS, average −13.0 dBFS",
@@ -194,7 +194,7 @@
     {
       "id": "after-export-self-check",
       "title": "After the export: count the beats, listen to the join, check the length",
-      "body": "Three checks take a minute and catch the mistakes that only show up once the file has left the generator.",
+      "body": "Before extending your lo fi study beats into a longer session, open the downloaded file in the player you will actually use and run these three checks.",
       "items": [
         {
           "title": "Count the beats",
@@ -242,12 +242,12 @@
         "keep-the-music"
       ],
       "title": "Back to the beats",
-      "body": "Regenerate a fresh study beat in the generator on this page whenever the session needs new background music. If your next project is a podcast, the [podcast intro and outro music generator](/podcast-intro-music/) builds a matching 15-second cue on the same rule-based engine."
+      "body": "Make another set of lo fi study beats in the generator on this page whenever the session needs new background music. If your next project is a podcast, the [podcast intro and outro music generator](/podcast-intro-music/) builds a matching 15-second cue on the same rule-based engine."
     },
     {
       "id": "sample-recheck",
-      "title": "Recheck the sample before you export",
-      "body": "Take 1 mentions lo fi study beats once while you check Pick a mood and tempo above, press generate instrumental, and listen twice to hear.\n\nIn take 2, lo fi study beats is what you verify against The generator on this page is the full working tool, not a preview of.\n\nKeep take 3 on lo fi study beats and compare it with It is already set to the calm lo fi study preset.\n\nAfter take 4, lo fi study beats should still agree with Open more options to see tempo (bpm), seed and the track mutes, then press.\n\nThe note for take 5 ties lo fi study beats to Because the music is composed in your browser from musical rules rather than a.\n\nWrite take 6 under lo fi study beats only when it matches That makes a study loop something you can rebuild on another laptop or tomorrow.\n\nTake 7 mentions lo fi study beats once while you check For a checked reference point, use the reproducible example shown under the player.\n\nIn take 8, lo fi study beats is what you verify against Enter those exact values and press generate instrumental; when you return to your own.\n\nKeep take 9 on lo fi study beats and compare it with Keep one small notebook of seeds that worked for you.\n\nWhen this recheck matches, open [the related page](/pricing/) and repeat the same input there."
+      "title": "Compare a reading loop with and without melody",
+      "body": "Choose Calm and Lo-fi, use 15 seconds at 80 BPM, and enter workshop27 as the seed. Generate the music and export the complete arrangement. Select Mute melody and export once more. Give the files different names as soon as they arrive. The suggested name for both versions of our lo fi study beats was calm-lofi-80bpm-15s.wav.\n\nBoth files contained 720,000 stereo frames at 48 kHz. The full mix measured about minus 13.5 dBFS RMS across fifteen seconds. The version without melody measured minus 14.2. This small level difference is a useful reason to test the musical change separately. A quieter export may still draw your attention if the drum pattern lands heavily on the first beat.\n\nRead a short paragraph with one version playing and close the document. Write down the central claim. Try the other version with a different paragraph of similar length. If you remember the melody but lose the thread of the argument, use the spare arrangement or try a silent interval. This is a practical preference test for your own lo fi study beats. A pair of short reading sessions cannot measure a general effect on concentration.\n\nTo compare the endings, place two copies of one WAV next to each other in an editor. Play from the thirteenth second through the seventeenth. Our file finished on a zero sample in both channels, but a musical pause can still be obvious at a repeat. If the gap distracts you, return to the [composer](#composer) and test the loop option before you build a full session."
     }
   ],
   "faq": [
