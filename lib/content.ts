@@ -72,10 +72,12 @@ export type PageContent = {
   description?: string;
   eyebrow?: string;
   h1: string;
+  answer?: string;
   heroText: string;
   ctas: PageCta[];
   intro?: PageSection;
   example?: PageSection;
+  checkByHand?: PageSection;
   verify?: PageSection;
   sections: PageSection[];
   faq?: { question: string; answer: string }[];
@@ -191,6 +193,7 @@ export function sanitizePageContent(page: PageContent): PageContent {
     title: page.title,
     eyebrow: page.eyebrow ? sanitizeHeading(page.eyebrow) : page.eyebrow,
     h1: sanitizeHeading(page.h1),
+    answer: page.answer ? sanitizeProse(page.answer) : page.answer,
     heroText: sanitizeProse(page.heroText),
     intro: page.intro
       ? { ...page.intro, title: sanitizeHeading(page.intro.title), body: sanitizeProse(page.intro.body) }
@@ -203,6 +206,9 @@ export function sanitizePageContent(page: PageContent): PageContent {
           steps: page.example.steps?.map((step) => ({ ...step, title: sanitizeHeading(step.title), body: sanitizeProse(step.body) })),
         }
       : page.example,
+    checkByHand: page.checkByHand
+      ? { ...page.checkByHand, title: sanitizeHeading(page.checkByHand.title), body: sanitizeProse(page.checkByHand.body) }
+      : page.checkByHand,
     verify: page.verify
       ? {
           ...page.verify,
